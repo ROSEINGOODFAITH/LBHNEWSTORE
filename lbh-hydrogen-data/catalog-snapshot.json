@@ -1,0 +1,45 @@
+{
+  "_meta": {
+    "source": "Shopify Admin GraphQL — publication gid://shopify/Publication/306637373749 (LBH Hydrogen Wave 1)",
+    "fetched": "2026-07-08",
+    "note": "Reference/dev-fallback only. LIVE prices always come from Storefront API at runtime — never render these numbers directly (locked rule, July 8 2026).",
+    "productCount": 60
+  },
+  "edps": {
+    "cannoli-edp":   {"title": "Cannoli EDP",       "productId": "gid://shopify/Product/10530820129077", "v50": "gid://shopify/ProductVariant/52936035959093", "v5":  "gid://shopify/ProductVariant/52936036221237", "price": "68.00", "compareAt": "120.00", "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard2_9c3893b9-105a-4cf1-9b56-25cd9749d029.jpg?v=1755896385", "notes": "Sicilian Lemon · Cinnamon Milk · Pistachio"},
+    "e-mochi-edp":   {"title": "E-Mochi EDP",       "productId": "gid://shopify/Product/10530820948277", "v50": "gid://shopify/ProductVariant/52936041726261", "v5":  "gid://shopify/ProductVariant/52936041759029", "price": "79.99", "compareAt": "120.00", "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard27_958700fa-1551-4e1b-9edd-2fbcb3dd17d5.jpg?v=1769189124", "notes": "Mochi Marshmallow · Fig · Rice Milk"},
+    "apres-ski-edp": {"title": "Apres Ski EDP",     "productId": "gid://shopify/Product/10530819637557", "v50": "gid://shopify/ProductVariant/52936042316085", "v5":  "gid://shopify/ProductVariant/52936042348853", "price": "120.00", "compareAt": null, "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/005-4MourningWoodcopy.jpg?v=1758761722", "notes": "Whiskey & Clove · Ginger & Cold Musk · Maraschino Cherry"},
+    "not-vanilla-edp":{"title": "Not Vanilla EDP",  "productId": "gid://shopify/Product/10530818326837", "v50": "gid://shopify/ProductVariant/52936041431349", "v5":  "gid://shopify/ProductVariant/52936041464117", "price": "68.00", "compareAt": "120.00", "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/NVCOVER.jpg?v=1763597414", "notes": "Star Jasmine · Blood Orange · Golden Amber · Vanilla · Musk"},
+    "cuffed-edp":    {"title": "Cuffed EDP",        "productId": "gid://shopify/Product/10530818752821", "v50": "gid://shopify/ProductVariant/52936782151989", "v5":  "gid://shopify/ProductVariant/52936782184757", "price": "120.00", "compareAt": null, "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard1.jpg?v=1762458596", "notes": "Sun-bleached Leather · Tobacco · Raspberry"},
+    "nudie-eau-de-parfum": {"title": "Nudie Eau de Parfum", "productId": "gid://shopify/Product/10404400234805", "v50": "gid://shopify/ProductVariant/52323910418741", "v5": null, "price": "68.00", "compareAt": "120.00", "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard31_0c050931-7c28-40b6-bd54-83b624c1a8d0.png?v=1771018913", "notes": "Bergamot · Jasmine Sambac · Musk"},
+    "adaptive-eau-de-parfum": {"title": "Mourning Wood Eau de Parfum", "productId": "gid://shopify/Product/10018465022261", "v50": "gid://shopify/ProductVariant/52937484828981", "v5": "gid://shopify/ProductVariant/52937484861749", "price": "120.00", "compareAt": null, "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard4.jpg?v=1762458571", "notes": "Oud Wood · Black Rose · Upcycled Cedar"}
+  },
+  "samplers": {
+    "fine-fragrance-discovery-set": {"title": "Fine Fragrance Discovery Samplers (Core line)", "variantId": "gid://shopify/ProductVariant/50813128081717", "price": "33.00", "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard30_f00985cf-c81a-4c77-b6ed-3d67fe8ed620.jpg?v=1782071006"},
+    "fine-fragrance-discovery-set-pre-order": {"title": "Fine Fragrance Discovery Samplers (Best Sellers)", "variantId": "gid://shopify/ProductVariant/52307990380853", "price": "33.00", "inventory": 4},
+    "new-discovery-set": {"title": "Body Wash Discovery Set", "variantId": "gid://shopify/ProductVariant/51988090323253", "price": "38.99", "compareAt": "48.00"}
+  },
+  "bodyWash": {
+    "natural-body-wash": {"title": "The Original Mourning Wood", "variantId": "gid://shopify/ProductVariant/48141833797941", "price": "26.00", "compareAt": "32.00", "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/MW.jpg?v=1762458025"},
+    "cuffed": {"title": "*NEW LIGHTER SCENTED Cuffed | 2 PACK ONLY", "variantId": "gid://shopify/ProductVariant/48030466834741", "price": "41.99", "compareAt": "48.00", "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/CUFFED2PACK.png?v=1759769202"},
+    "nudie": {"title": "Nudie", "variantId": "gid://shopify/ProductVariant/50332430074165", "price": "24.00"},
+    "natural-body-wash-1": {"title": "Araki 40", "variantId": "gid://shopify/ProductVariant/48670826168629", "price": "24.00"}
+  },
+  "deodorant": {
+    "cannoli": {"title": "Cannoli (deo)", "variantId": "gid://shopify/ProductVariant/51254644965685", "price": "22.00", "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard24_85693a18-8df8-4282-8566-688d3b09c318.jpg?v=1756323077"},
+    "solid-serum-deodorant": {"title": "Cuffed (deo)", "variantId": "gid://shopify/ProductVariant/51163839332661", "price": "22.00"},
+    "e-mochi": {"title": "E-Mochi (deo)", "variantId": "gid://shopify/ProductVariant/53037386137909", "price": "22.00"},
+    "mourning-wood-deodorant": {"title": "Mourning Wood (deo)", "variantId": "gid://shopify/ProductVariant/48141725040949", "price": "22.00", "inventory": 0}
+  },
+  "bundles": {
+    "cannoli-bundle": {"title": "Cannoli Bundle", "variantId": "gid://shopify/ProductVariant/51254701130037", "price": "79.99", "compareAt": "142.00", "img": "https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Group1020.png?v=1756492321", "note": "THE real 'Full Cannoli' — use for hero PDP upsell"},
+    "1-year-supply-of-lbh": {"title": "1 Year Supply of LBH", "variantId": "gid://shopify/ProductVariant/51988100415797", "price": "199.00", "compareAt": "296.00"},
+    "cuffing-season": {"title": "CUFFING SEASON", "variantId": "gid://shopify/ProductVariant/51380090110261", "price": "99.99", "compareAt": "144.00"},
+    "layer-pack-001": {"title": "LAYER PACK 001", "variantId": "gid://shopify/ProductVariant/50730101047605", "price": "159.00", "compareAt": "240.00"},
+    "flow-state": {"title": "Flow State Bundle", "variantId": "gid://shopify/ProductVariant/52409824248117", "price": "89.00", "compareAt": "168.00"}
+  },
+  "watchouts": {
+    "stockouts": ["adaptive-eau-de-parfum-1 (Araki 40 EDP 50ml)", "eau-de-parfum-preorder (Banana Hammock, -1)", "hayyy-eau-de-parfum-pre-release (-3)"],
+    "handleCollisions": ["nudie (body wash) vs nudie-eau-de-parfum", "cannoli (deo) vs cannoli-edp", "cuffed (body wash) vs cuffed-edp"]
+  }
+}

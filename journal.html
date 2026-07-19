@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Journal — Laurel Bath House</title>
+  <meta name="description" content="Notes from the house: fragrance education, product stories, how-tos, and the occasional opinion about why personal care culture is broken." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232a2418'/><text x='4' y='22' font-family='monospace' font-size='10' fill='%23f5ecdc'>LBH</text></svg>" />
+  <style>
+    /* ── JOURNAL PAGE ── */
+    .journal-hero {
+      background: var(--cream);
+      padding: 32px 16px 24px;
+      border-bottom: 2px solid var(--ink);
+    }
+    .journal-hero__eyebrow {
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: .14em;
+      opacity: .4;
+      margin-bottom: 20px;
+    }
+    .journal-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      margin: 0 0 16px;
+    }
+    .journal-hero__title em { font-style: italic; color: var(--pink); }
+    .journal-hero__sub {
+      font-size: 1rem;
+      opacity: .6;
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
+    /* Filter row */
+    .journal-filters {
+      padding: 16px 16px;
+      border-bottom: 1px solid rgba(42,36,24,.1);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .journal-filters__label {
+      font-family: var(--font-body);
+      font-size: 8px;
+      opacity: .4;
+      margin-right: 8px;
+    }
+    .filter-pill {
+      padding: 7px 16px;
+      border: 1.5px solid rgba(42,36,24,.2);
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 7px;
+      letter-spacing: .08em;
+      cursor: pointer;
+      background: transparent;
+      transition: background .15s, border-color .15s;
+    }
+    .filter-pill:hover { border-color: var(--ink); }
+    .filter-pill.active {
+      background: var(--ink);
+      color: var(--cream);
+      border-color: var(--ink);
+    }
+
+    /* Featured article (top) */
+    .journal-featured {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid rgba(42,36,24,.1);
+    }
+    @media (max-width: 720px) { .journal-featured { grid-template-columns: 1fr; } }
+    .journal-featured__art {
+      height: 420px;
+      position: relative;
+      overflow: hidden;
+    }
+    .journal-featured__art-inner {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, #2d1a1a, #7a3545);
+    }
+    .journal-featured__art-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 6px,
+        rgba(255,255,255,.04) 6px, rgba(255,255,255,.04) 12px
+      );
+    }
+    .journal-featured__badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 1;
+      background: var(--pink);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 7px;
+      letter-spacing: .1em;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .journal-featured__body {
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .journal-featured__cat {
+      font-family: var(--font-body);
+      font-size: 8px;
+      letter-spacing: .12em;
+      color: var(--sage);
+      margin-bottom: 16px;
+    }
+    .journal-featured__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 300;
+      line-height: 1.2;
+      margin: 0 0 16px;
+    }
+    .journal-featured__title em { font-style: italic; }
+    .journal-featured__excerpt {
+      font-size: .9rem;
+      line-height: 1.7;
+      opacity: .65;
+      margin-bottom: 28px;
+    }
+    .journal-featured__meta {
+      font-family: var(--font-body);
+      font-size: 7px;
+      opacity: .35;
+      letter-spacing: .08em;
+    }
+    .journal-featured__read {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 8px;
+      letter-spacing: .1em;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 2px;
+      margin-bottom: 24px;
+      transition: opacity .15s;
+    }
+    .journal-featured__read:hover { opacity: .6; }
+
+    /* Grid */
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 0;
+    }
+
+    .journal-card {
+      border-right: 1px solid rgba(42,36,24,.1);
+      border-bottom: 1px solid rgba(42,36,24,.1);
+      overflow: hidden;
+      transition: background .15s;
+    }
+    .journal-card:hover { background: rgba(42,36,24,.02); }
+    .journal-card__art {
+      height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    .journal-card__art-inner {
+      position: absolute;
+      inset: 0;
+    }
+    .journal-card__art-inner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 5px,
+        rgba(255,255,255,.04) 5px, rgba(255,255,255,.04) 10px
+      );
+    }
+    .journal-card__body {
+      padding: 28px 28px 32px;
+    }
+    .journal-card__cat {
+      font-family: var(--font-body);
+      font-size: 7px;
+      letter-spacing: .12em;
+      color: var(--sage);
+      margin-bottom: 12px;
+    }
+    .journal-card__title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      line-height: 1.25;
+      margin: 0 0 10px;
+    }
+    .journal-card__title em { font-style: italic; }
+    .journal-card__excerpt {
+      font-size: .85rem;
+      line-height: 1.65;
+      opacity: .6;
+      margin-bottom: 20px;
+    }
+    .journal-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .journal-card__meta {
+      font-family: var(--font-body);
+      font-size: 7px;
+      opacity: .35;
+      letter-spacing: .06em;
+    }
+    .journal-card__read {
+      font-family: var(--font-body);
+      font-size: 7px;
+      letter-spacing: .08em;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1.5px solid currentColor;
+      padding-bottom: 1px;
+      opacity: .6;
+      transition: opacity .15s;
+    }
+    .journal-card__read:hover { opacity: 1; }
+
+    /* Load more */
+    .journal-more {
+      text-align: center;
+      padding: 56px 24px;
+      border-top: 1px solid rgba(42,36,24,.08);
+    }
+
+    @media (max-width: 600px) {
+      .journal-hero { padding: 40px 16px 24px; }
+        .journal-filters { padding: 16px; }
+        .journal-body { padding: 24px 16px; }
+      .journal-filters { padding: 16px 24px; }
+      .journal-featured__body { padding: 32px 24px; }
+    }
+    @media (min-width: 640px) {
+      .journal-hero { padding: 64px 48px 48px; }
+      .journal-filters { padding: 20px 48px; }
+      .journal-body { padding: 40px 48px 64px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SKIP LINK -->
+<a href="#main" class="sr-only">Skip to main content</a>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce" role="region" aria-label="Site announcement">
+  <div class="announce__track" aria-hidden="true">
+    <span>★ FREE U.S. SHIPPING OVER $75 ★</span>
+    <span>★ CANNOLI — OUR #1 BESTSELLER ★</span>
+    <span>★ DISCOVERY SET: 3 SAMPLES + $20 CREDIT ★</span>
+    <span>★ AVAILABLE AT GOOP, NORDSTROM &amp; FWRD ★</span>
+    <span>★ FREE U.S. SHIPPING OVER $75 ★</span>
+    <span>★ CANNOLI — OUR #1 BESTSELLER ★</span>
+    <span>★ DISCOVERY SET: 3 SAMPLES + $20 CREDIT ★</span>
+    <span>★ AVAILABLE AT GOOP, NORDSTROM &amp; FWRD ★</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo" aria-label="Laurel Bath House home">
+      <svg viewBox="0 0 260 28" width="200" height="22" aria-hidden="true">
+        <text x="0" y="18" font-family="'Geist',system-ui,sans-serif" font-size="11" fill="currentColor" letter-spacing="1">LAUREL BATH HOUSE</text>
+      </svg>
+    </a>
+    <nav class="nav__links" aria-label="Primary navigation">
+      <a href="shop.html">Shop</a>
+      <a href="collections/functional-fragrance.html">Fragrance</a>
+      <a href="build-your-house.html">Bundles</a>
+      <a href="the-house.html">The House</a>
+      <a href="journal.html" aria-current="page">Journal</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__hamburger" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="quiz.html" class="nav__icon" aria-label="Find your scent">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <button class="nav__icon" data-theme-toggle aria-label="Toggle dark mode"></button>
+      <button class="nav__cart" data-open-cart aria-label="Open cart">
+        <span>BAG</span><span class="nav__cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav__mobile" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="index.html" class="nav__mobile__logo" aria-label="Laurel Bath House home">
+    <svg viewBox="0 0 260 28" width="160" height="18" aria-hidden="true">
+      <text x="0" y="18" font-family="'Geist',system-ui,sans-serif" font-size="11" fill="currentColor" letter-spacing="1">LAUREL BATH HOUSE</text>
+    </svg>
+  </a>
+  <button class="nav__mobile__close" data-menu-toggle aria-label="Close menu">✕</button>
+  <a href="shop.html">Shop</a>
+  <a href="collections/functional-fragrance.html">Fragrance</a>
+  <a href="build-your-house.html">Bundles</a>
+  <a href="the-house.html">The House</a>
+  <a href="journal.html">Journal</a>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="journal-hero" aria-label="Journal">
+    <div class="journal-hero__eyebrow">★ NOTES FROM THE HOUSE ★</div>
+    <h1 class="journal-hero__title">The <em>Journal.</em></h1>
+    <p class="journal-hero__sub">Fragrance education, product stories, how-tos, and the occasional opinion about why personal care culture is overdue for an intervention.</p>
+  </section>
+
+  <!-- FILTERS -->
+  <div class="journal-filters" role="toolbar" aria-label="Filter articles">
+    <span class="journal-filters__label">FILTER:</span>
+    <button class="filter-pill active" data-filter="all" data-filter-group="journal">ALL</button>
+    <button class="filter-pill" data-filter="fragrance" data-filter-group="journal">FRAGRANCE</button>
+    <button class="filter-pill" data-filter="howto" data-filter-group="journal">HOW-TO</button>
+    <button class="filter-pill" data-filter="brand" data-filter-group="journal">BRAND</button>
+    <button class="filter-pill" data-filter="collabs" data-filter-group="journal">COLLABS</button>
+  </div>
+
+  <!-- FEATURED ARTICLE -->
+  <article class="journal-featured" data-filter-target="fragrance">
+    <div class="journal-featured__art" aria-hidden="true">
+      <div class="journal-featured__art-inner"></div>
+      <div class="journal-featured__badge">★ LATEST</div>
+    </div>
+    <div class="journal-featured__body">
+      <div class="journal-featured__cat">FRAGRANCE EDUCATION</div>
+      <h2 class="journal-featured__title">Why Mourning Wood smells different on <em>everyone.</em></h2>
+      <p class="journal-featured__excerpt">Our bestselling EDP opens with bergamot and black pepper, evolves through oud and cedar, and lands on a base of sandalwood and musk. That journey — from skin to skin — is never exactly the same. Here's why.</p>
+      <a href="#" class="journal-featured__read">READ THE STORY →</a>
+      <div class="journal-featured__meta">MAY 2025 · 6 MIN READ</div>
+    </div>
+  </article>
+
+  <!-- ARTICLE GRID -->
+  <section class="journal-grid" aria-label="All articles">
+
+    <article class="journal-card" data-filter-target="brand">
+      <div class="journal-card__art">
+        <div class="journal-card__art-inner" style="background: linear-gradient(160deg,#3d2a14,#8b5e30)"></div>
+      </div>
+      <div class="journal-card__body">
+        <div class="journal-card__cat">BRAND</div>
+        <h2 class="journal-card__title">The naming of <em>Cuffed.</em></h2>
+        <p class="journal-card__excerpt">It started as a joke. It became our second bestseller. The story of how a scent gets named — from concept to bottle to the thing your date asks about.</p>
+        <div class="journal-card__footer">
+          <span class="journal-card__meta">APR 2025 · 4 MIN</span>
+          <a href="#" class="journal-card__read">READ →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="journal-card" data-filter-target="howto">
+      <div class="journal-card__art">
+        <div class="journal-card__art-inner" style="background: linear-gradient(160deg,#1a4d35,#c8a730)"></div>
+      </div>
+      <div class="journal-card__body">
+        <div class="journal-card__cat">HOW-TO</div>
+        <h2 class="journal-card__title">How to layer scent without <em>overdoing it.</em></h2>
+        <p class="journal-card__excerpt">Body wash → solid serum deo → EDP. The three-layer stack that makes fragrance last 8 hours and read differently at noon than it did at 9am. A practical guide.</p>
+        <div class="journal-card__footer">
+          <span class="journal-card__meta">APR 2025 · 5 MIN</span>
+          <a href="#" class="journal-card__read">READ →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="journal-card" data-filter-target="collabs">
+      <div class="journal-card__art">
+        <div class="journal-card__art-inner" style="background: linear-gradient(160deg,#f4b8c2,#e08a99)"></div>
+      </div>
+      <div class="journal-card__body">
+        <div class="journal-card__cat">COLLABS</div>
+        <h2 class="journal-card__title">ARAKI 40: how a <em>collab actually starts.</em></h2>
+        <p class="journal-card__excerpt">We don't do partnerships for the press. We do them when someone else sees the world the same way we do. SCARLXRD saw it. Araki 40 happened. Here's the full story.</p>
+        <div class="journal-card__footer">
+          <span class="journal-card__meta">MAR 2025 · 7 MIN</span>
+          <a href="#" class="journal-card__read">READ →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="journal-card" data-filter-target="fragrance">
+      <div class="journal-card__art">
+        <div class="journal-card__art-inner" style="background: linear-gradient(160deg,#12121f,#e8762a)"></div>
+      </div>
+      <div class="journal-card__body">
+        <div class="journal-card__cat">FRAGRANCE</div>
+        <h2 class="journal-card__title">Rocket Moon: what <em>Egyptian orange flower</em> actually smells like.</h2>
+        <p class="journal-card__excerpt">It's not orange. It's not floral. It's something in between that shouldn't work and does. We explain the ingredient that makes Rocket Moon a statement piece.</p>
+        <div class="journal-card__footer">
+          <span class="journal-card__meta">MAR 2025 · 5 MIN</span>
+          <a href="#" class="journal-card__read">READ →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="journal-card" data-filter-target="howto">
+      <div class="journal-card__art">
+        <div class="journal-card__art-inner" style="background: linear-gradient(160deg,#e8e0d0,#b6c4a3)"></div>
+      </div>
+      <div class="journal-card__body">
+        <div class="journal-card__cat">HOW-TO</div>
+        <h2 class="journal-card__title">The 30-second <em>morning routine</em> that actually sticks.</h2>
+        <p class="journal-card__excerpt">Nudie body wash, a pass of Banana Hammock deo, done. How to build a consistent scent routine when you have exactly no patience for routines.</p>
+        <div class="journal-card__footer">
+          <span class="journal-card__meta">FEB 2025 · 3 MIN</span>
+          <a href="#" class="journal-card__read">READ →</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="journal-card" data-filter-target="brand">
+      <div class="journal-card__art">
+        <div class="journal-card__art-inner" style="background: linear-gradient(160deg,#3d5e2a,#d4c9a8)"></div>
+      </div>
+      <div class="journal-card__body">
+        <div class="journal-card__cat">BRAND</div>
+        <h2 class="journal-card__title">Cannoli is coming. Here's <em>why it took three years.</em></h2>
+        <p class="journal-card__excerpt">Sicilian lemon, pistachio, cinnamon milk. Getting gourmand right without smelling like a dessert counter is hard. Getting it right for someone who would never describe themselves as "sweet" is harder.</p>
+        <div class="journal-card__footer">
+          <span class="journal-card__meta">JAN 2025 · 6 MIN</span>
+          <a href="#" class="journal-card__read">READ →</a>
+        </div>
+      </div>
+    </article>
+
+  </section><!-- /journal-grid -->
+
+  <!-- LOAD MORE -->
+  <div class="journal-more">
+    <button class="btn btn--outline">LOAD MORE STORIES</button>
+  </div>
+
+  <!-- EMAIL CAPTURE -->
+  <section class="capture" aria-label="Stay in the loop">
+    <div class="capture__inner">
+      <div class="capture__eyebrow">★ STAY IN THE LOOP ★</div>
+      <h2 class="capture__title">New stories. New drops. 15% off.</h2>
+      <p class="capture__sub">We don't email often. When we do, it's worth opening.</p>
+      <form class="capture__form" novalidate>
+        <input type="email" class="capture__input" placeholder="your@email.com" aria-label="Email address" autocomplete="email" />
+        <button type="submit" class="capture__btn">SUBSCRIBE</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__logo">
+      <svg viewBox="0 0 260 28" width="180" height="20" aria-hidden="true">
+        <text x="0" y="18" font-family="'Geist',system-ui,sans-serif" font-size="11" fill="currentColor" letter-spacing="1">LAUREL BATH HOUSE</text>
+      </svg>
+      <p class="foot__tagline">Clean formulas. Wild names.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Footer navigation">
+      <div class="foot__col">
+        <strong>SHOP</strong>
+        <a href="collections/functional-fragrance.html">Fine Fragrance</a>
+        <a href="collections/body-wash.html">Body Wash</a>
+        <a href="collections/solid-serum-deodorant.html">Deodorant</a>
+        <a href="products/discovery-set.html">Discovery Set</a>
+        <a href="build-your-house.html">Build Your House</a>
+      </div>
+      <div class="foot__col">
+        <strong>THE HOUSE</strong>
+        <a href="the-house.html">Our Story</a>
+        <a href="journal.html">Journal</a>
+        <a href="quiz.html">Scent Quiz</a>
+        <a href="stocklist.html">Stockists</a>
+      </div>
+      <div class="foot__col">
+        <strong>SUPPORT</strong>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping &amp; Returns</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </nav>
+    <div class="foot__bottom">
+      <p>© 2025 Laurel Bath House. All rights reserved.</p>
+      <p>Cruelty-free · Phthalate-free · Vegan · Made in California</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" aria-hidden="true"></div>
+<aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">YOUR BAG (<span data-cart-count>0</span>)</span>
+    <button class="cart-drawer__close" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-drawer__body">
+    <div class="cart-empty">
+      <p>Your bag is empty.</p>
+      <a href="shop.html" class="btn btn--outline">SHOP NOW</a>
+    </div>
+  </div>
+  <div class="cart-drawer__foot">
+    <div class="cart-subtotal">
+      <span>SUBTOTAL</span>
+      <span class="cart-subtotal__amount">$0.00</span>
+    </div>
+    <p class="cart-savings-note" style="display:none;font-family:var(--font-body);font-size:8px;color:var(--sage);padding:0 16px 8px;"></p>
+    <a href="#" class="btn btn--primary" style="display:block;text-align:center;margin:0 16px 16px;border-radius:2px;">CHECKOUT</a>
+  </div>
+</aside>
+
+<script src="js/main.js"></script>
+</body>
+</html>

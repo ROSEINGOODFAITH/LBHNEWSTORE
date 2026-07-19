@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stockists — Laurel Bath House</title>
+  <meta name="description" content="Find Laurel Bath House near you. Available at Goop, Nordstrom, FWRD, and select independent boutiques." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232a2418'/><text x='4' y='22' font-family='monospace' font-size='10' fill='%23f5ecdc'>LBH</text></svg>" />
+  <style>
+    .stock-hero {
+      background: var(--ink);
+      color: var(--cream);
+      padding: 40px 16px 32px;
+    }
+    .stock-hero__eyebrow {
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: .14em;
+      color: var(--pink);
+      margin-bottom: 20px;
+    }
+    .stock-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin: 0 0 16px;
+    }
+    .stock-hero__title em { font-style: italic; }
+    .stock-hero__sub { font-size: 1rem; line-height: 1.65; opacity: .7; max-width: 480px; }
+
+    .stock-body {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 16px 48px;
+    }
+    .stock-category {
+      margin-bottom: 56px;
+    }
+    .stock-category__head {
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: .12em;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 12px;
+      margin-bottom: 24px;
+    }
+    .stock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .stock-card {
+      padding: 20px 24px;
+      border: 1.5px solid rgba(42,36,24,.15);
+      border-radius: 4px;
+      transition: border-color .15s;
+    }
+    .stock-card:hover { border-color: var(--ink); }
+    .stock-card__name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 300;
+      margin-bottom: 4px;
+    }
+    .stock-card__location {
+      font-size: .82rem;
+      opacity: .5;
+      letter-spacing: .04em;
+      margin-bottom: 10px;
+    }
+    .stock-card__type {
+      font-family: var(--font-body);
+      font-size: 7px;
+      letter-spacing: .1em;
+      color: var(--sage);
+    }
+    .stock-card__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-body);
+      font-size: 7px;
+      letter-spacing: .08em;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1.5px solid currentColor;
+      padding-bottom: 1px;
+      margin-top: 12px;
+      opacity: .5;
+      transition: opacity .15s;
+    }
+    .stock-card__link:hover { opacity: 1; }
+
+    .stock-wholesale {
+      background: var(--sage);
+      border-radius: 4px;
+      padding: 36px 40px;
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .stock-wholesale__title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 300;
+      margin-bottom: 8px;
+    }
+    .stock-wholesale__sub { font-size: .88rem; opacity: .7; line-height: 1.5; }
+
+    @media (max-width: 600px) {
+      .stock-hero { padding: 64px 24px 48px; }
+      .stock-body { padding: 40px 24px 56px; }
+    }
+    @media (min-width: 640px) {
+        .stock-hero { padding: 64px 48px 48px; }
+        .stock-body { padding: 48px 48px 64px; }
+      }
+  </style>
+</head>
+<body>
+
+<a href="#main" class="sr-only">Skip to main content</a>
+
+<div class="announce" role="region" aria-label="Site announcement">
+  <div class="announce__track" aria-hidden="true">
+    <span>★ AVAILABLE AT GOOP, NORDSTROM &amp; FWRD ★</span>
+    <span>★ FREE U.S. SHIPPING OVER $75 ★</span>
+    <span>★ DISCOVERY SET: 3 SAMPLES + $20 CREDIT ★</span>
+    <span>★ AVAILABLE AT GOOP, NORDSTROM &amp; FWRD ★</span>
+    <span>★ FREE U.S. SHIPPING OVER $75 ★</span>
+    <span>★ DISCOVERY SET: 3 SAMPLES + $20 CREDIT ★</span>
+  </div>
+</div>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo" aria-label="Laurel Bath House home">
+      <svg viewBox="0 0 260 28" width="200" height="22" aria-hidden="true">
+        <text x="0" y="18" font-family="'Geist',system-ui,sans-serif" font-size="11" fill="currentColor" letter-spacing="1">LAUREL BATH HOUSE</text>
+      </svg>
+    </a>
+    <nav class="nav__links" aria-label="Primary navigation">
+      <a href="shop.html">Shop</a>
+      <a href="collections/functional-fragrance.html">Fragrance</a>
+      <a href="build-your-house.html">Bundles</a>
+      <a href="the-house.html">The House</a>
+      <a href="journal.html">Journal</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__hamburger" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="quiz.html" class="nav__icon" aria-label="Find your scent">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <button class="nav__icon" data-theme-toggle aria-label="Toggle dark mode"></button>
+      <button class="nav__cart" data-open-cart aria-label="Open cart">
+        <span>BAG</span><span class="nav__cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav__mobile" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="index.html" class="nav__mobile__logo" aria-label="Laurel Bath House home">
+    <svg viewBox="0 0 260 28" width="160" height="18" aria-hidden="true">
+      <text x="0" y="18" font-family="'Geist',system-ui,sans-serif" font-size="11" fill="currentColor" letter-spacing="1">LAUREL BATH HOUSE</text>
+    </svg>
+  </a>
+  <button class="nav__mobile__close" data-menu-toggle aria-label="Close menu">✕</button>
+  <a href="shop.html">Shop</a>
+  <a href="collections/functional-fragrance.html">Fragrance</a>
+  <a href="build-your-house.html">Bundles</a>
+  <a href="the-house.html">The House</a>
+  <a href="journal.html">Journal</a>
+</div>
+
+<main id="main">
+
+  <section class="stock-hero" aria-label="Stockists">
+    <div class="stock-hero__eyebrow">★ FIND US ★</div>
+    <h1 class="stock-hero__title">We're in <em>good company.</em></h1>
+    <p class="stock-hero__sub">Find Laurel Bath House at the stores that know what they're doing. We're selective about where we show up. These are the right rooms.</p>
+  </section>
+
+  <div class="stock-body">
+
+    <div class="stock-category">
+      <div class="stock-category__head">ONLINE RETAILERS</div>
+      <div class="stock-grid">
+        <div class="stock-card">
+          <div class="stock-card__name">Goop</div>
+          <div class="stock-card__location">goop.com</div>
+          <div class="stock-card__type">FULL COLLECTION</div>
+          <a href="https://goop.com" class="stock-card__link" target="_blank" rel="noopener">SHOP AT GOOP →</a>
+        </div>
+        <div class="stock-card">
+          <div class="stock-card__name">Nordstrom</div>
+          <div class="stock-card__location">nordstrom.com</div>
+          <div class="stock-card__type">FRAGRANCE + BODY</div>
+          <a href="https://nordstrom.com" class="stock-card__link" target="_blank" rel="noopener">SHOP AT NORDSTROM →</a>
+        </div>
+        <div class="stock-card">
+          <div class="stock-card__name">FWRD</div>
+          <div class="stock-card__location">fwrd.com</div>
+          <div class="stock-card__type">FRAGRANCE</div>
+          <a href="https://fwrd.com" class="stock-card__link" target="_blank" rel="noopener">SHOP AT FWRD →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="stock-category">
+      <div class="stock-category__head">BRICK &amp; MORTAR — LOS ANGELES</div>
+      <div class="stock-grid">
+        <div class="stock-card">
+          <div class="stock-card__name">Nordstrom</div>
+          <div class="stock-card__location">The Grove · 189 The Grove Dr</div>
+          <div class="stock-card__type">FRAGRANCE + BODY</div>
+        </div>
+        <div class="stock-card">
+          <div class="stock-card__name">Nordstrom</div>
+          <div class="stock-card__location">Westfield Century City · 10250 Santa Monica Blvd</div>
+          <div class="stock-card__type">FRAGRANCE + BODY</div>
+        </div>
+        <div class="stock-card">
+          <div class="stock-card__name">Goop Lab</div>
+          <div class="stock-card__location">Brentwood · 321 N Gretna Green Way</div>
+          <div class="stock-card__type">FULL COLLECTION</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stock-category">
+      <div class="stock-category__head">BRICK &amp; MORTAR — NEW YORK</div>
+      <div class="stock-grid">
+        <div class="stock-card">
+          <div class="stock-card__name">Nordstrom</div>
+          <div class="stock-card__location">Columbus Circle · 10 Columbus Circle</div>
+          <div class="stock-card__type">FRAGRANCE + BODY</div>
+        </div>
+        <div class="stock-card">
+          <div class="stock-card__name">Nordstrom Rack</div>
+          <div class="stock-card__location">Union Square · 60 E 14th St</div>
+          <div class="stock-card__type">SELECT ITEMS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wholesale CTA -->
+    <div class="stock-wholesale">
+      <div>
+        <div class="stock-wholesale__title">Want to carry LBH?</div>
+        <p class="stock-wholesale__sub">We work with stores that understand what they're selling. If that's you, get in touch — we're actively expanding our retail footprint.</p>
+      </div>
+      <a href="mailto:wholesale@laurelbathhouse.com" class="btn btn--primary">WHOLESALE INQUIRIES →</a>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__logo">
+      <svg viewBox="0 0 260 28" width="180" height="20" aria-hidden="true">
+        <text x="0" y="18" font-family="'Geist',system-ui,sans-serif" font-size="11" fill="currentColor" letter-spacing="1">LAUREL BATH HOUSE</text>
+      </svg>
+      <p class="foot__tagline">Clean formulas. Wild names.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Footer navigation">
+      <div class="foot__col">
+        <strong>SHOP</strong>
+        <a href="collections/functional-fragrance.html">Fine Fragrance</a>
+        <a href="collections/body-wash.html">Body Wash</a>
+        <a href="collections/solid-serum-deodorant.html">Deodorant</a>
+        <a href="products/discovery-set.html">Discovery Set</a>
+        <a href="build-your-house.html">Build Your House</a>
+      </div>
+      <div class="foot__col">
+        <strong>THE HOUSE</strong>
+        <a href="the-house.html">Our Story</a>
+        <a href="journal.html">Journal</a>
+        <a href="quiz.html">Scent Quiz</a>
+        <a href="stocklist.html" aria-current="page">Stockists</a>
+      </div>
+      <div class="foot__col">
+        <strong>SUPPORT</strong>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping &amp; Returns</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </nav>
+    <div class="foot__bottom">
+      <p>© 2025 Laurel Bath House. All rights reserved.</p>
+      <p>Cruelty-free · Phthalate-free · Vegan · Made in California</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cart-overlay" aria-hidden="true"></div>
+<aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">YOUR BAG (<span data-cart-count>0</span>)</span>
+    <button class="cart-drawer__close" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-drawer__body"></div>
+  <div class="cart-drawer__foot">
+    <div class="cart-subtotal"><span>SUBTOTAL</span><span class="cart-subtotal__amount">$0.00</span></div>
+    <p class="cart-savings-note" style="display:none;font-family:var(--font-body);font-size:8px;color:var(--sage);padding:0 16px 8px;"></p>
+    <a href="#" class="btn btn--primary" style="display:block;text-align:center;margin:0 16px 16px;border-radius:2px;">CHECKOUT</a>
+  </div>
+</aside>
+
+<script src="js/main.js"></script>
+</body>
+</html>

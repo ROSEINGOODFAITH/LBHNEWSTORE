@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LBH Wireframe — Concept C: Scent Worlds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a2418; --cream:#f5ecdc; --cream-deep:#ede0c8; --pink:#e08a99;
+    --sage:#6f8466; --paper:#faf6ef;
+    --muted:rgba(42,36,24,.55); --faint:rgba(42,36,24,.35); --border:rgba(42,36,24,.12);
+    --serif:'Instrument Serif',Georgia,serif; --sans:'Geist',-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#1c1811;font-family:var(--sans);color:var(--ink);min-height:100dvh}
+  .chrome{position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#1c1811;color:var(--cream);flex-wrap:wrap}
+  .chrome h1{font:italic 400 22px/1.1 var(--serif);letter-spacing:-.02em;margin-right:auto}
+  .chrome h1 span{color:var(--pink)}
+  .seg{display:flex;border:1px solid rgba(245,236,220,.3);border-radius:999px;overflow:hidden}
+  .seg button{background:none;border:0;color:var(--cream);font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;cursor:pointer;min-height:40px}
+  .seg button.on{background:var(--cream);color:var(--ink)}
+  .notes-toggle{background:none;border:1px dashed var(--pink);color:var(--pink);border-radius:999px;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;cursor:pointer;min-height:40px}
+  .notes-toggle.on{background:var(--pink);color:#1c1811;border-style:solid}
+  .stage{display:flex;justify-content:center;padding:24px 0 64px}
+  .phone{width:100%;max-width:400px;background:var(--cream);min-height:100dvh;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+  @media(min-width:520px){.phone{border-radius:40px;border:6px solid #0d0b07;min-height:auto;overflow:hidden}}
+  .screen{display:none}.screen.on{display:block}
+  .note{display:none;margin:0;padding:12px 16px;background:#241f15;color:#e8dfc9;font:400 12px/1.55 var(--sans);border-left:3px solid var(--pink)}
+  .note b{color:var(--pink);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:3px}
+  body.notes-on .note{display:block}
+
+  .marquee{overflow:hidden;background:var(--ink);color:var(--cream)}
+  .marquee__track{display:flex;gap:48px;white-space:nowrap;padding:9px 0;font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;animation:mq 22s linear infinite;width:max-content}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--cream);border-bottom:1px solid var(--border)}
+  .nav__logo{font:italic 400 21px/1 var(--serif)}
+  .cart-pill{border:1px solid var(--ink);border-radius:999px;padding:8px 14px;font:600 11px/1 var(--sans);min-height:36px;display:inline-flex;align-items:center;gap:6px;background:var(--paper);cursor:pointer}
+  .cart-pill em{font-style:normal;background:var(--ink);color:var(--cream);border-radius:999px;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .cart-pill em.pop{transform:scale(1.45)}
+  .eyebrow{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:0;width:100%;transition:transform .12s ease}
+  .btn:active{transform:scale(.98)}
+  .btn--ink{background:var(--ink);color:var(--cream)}
+  .btn--cream{background:var(--cream);color:var(--ink)}
+  .reveal{opacity:0;transform:translateY(22px);filter:blur(8px);transition:opacity .8s ease,transform .8s ease,filter .8s ease}
+  .reveal.in{opacity:1;transform:none;filter:none}
+  .media-tag{position:absolute;top:10px;right:10px;background:rgba(28,24,17,.75);color:var(--cream);font:500 8px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:4px;max-width:160px;z-index:3}
+  .stars{color:var(--pink);letter-spacing:2px;font-size:12px}
+
+  /* HOME — portal of worlds */
+  .portal-head{padding:26px 20px 16px;background:var(--cream)}
+  .portal-head h2{font:italic 400 40px/1 var(--serif);letter-spacing:-.03em;margin-top:8px}
+  .portal-head p{font:400 13px/1.5 var(--sans);color:var(--muted);margin-top:8px;max-width:32ch}
+  .worlds{display:flex;gap:14px;overflow-x:auto;padding:6px 20px 26px;scroll-snap-type:x mandatory;background:var(--cream)}
+  .worlds::-webkit-scrollbar{display:none}
+  .world{flex:0 0 300px;scroll-snap-align:center;height:480px;border-radius:26px;position:relative;overflow:hidden;color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;cursor:pointer;transform-origin:center;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+  .world:active{transform:scale(.97)}
+  .world__bg{position:absolute;inset:0;background-size:cover;transform:scale(1.08);animation:ken 16s ease-in-out infinite alternate}
+  @keyframes ken{to{transform:scale(1.16) translateY(-2%)}}
+  .world__scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(28,24,17,.72))}
+  .world__tag{position:relative;font:500 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+  .world h3{position:relative;font:italic 400 40px/.95 var(--serif);letter-spacing:-.02em;margin-bottom:6px}
+  .world p{position:relative;font:italic 400 15px/1.35 var(--serif);opacity:.9;margin-bottom:14px;max-width:26ch}
+  .world .enter{position:relative;display:inline-flex;align-items:center;gap:8px;font:600 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(245,236,220,.55);border-radius:999px;padding:12px 18px;width:max-content;backdrop-filter:blur(6px);background:rgba(245,236,220,.08)}
+  .w-cannoli .world__bg{background:linear-gradient(150deg,#3d3121 0%,#7a5c33 45%,#c9a86a 100%)}
+  .w-apres .world__bg{background:linear-gradient(150deg,#0e1c26 0%,#39586b 55%,#a8c4d8 100%)}
+  .w-emochi .world__bg{background:linear-gradient(150deg,#4a3644 0%,#8f6a86 55%,#e8cede 100%)}
+  .strip{padding:26px 20px;background:var(--paper);border-top:1px solid var(--border)}
+  .strip h3{font:italic 400 26px/1.05 var(--serif);margin-bottom:4px}
+  .strip p{font:400 12px/1.5 var(--sans);color:var(--muted);margin-bottom:14px}
+  .strip__row{display:flex;gap:10px}
+  .strip__cell{flex:1;border:1px solid var(--border);border-radius:16px;padding:14px 12px;background:var(--cream);text-align:center}
+  .strip__cell b{font:italic 400 16px/1.2 var(--serif);font-weight:400;display:block;margin-bottom:2px}
+  .strip__cell span{font:500 9px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* PDP — the world */
+  .wpdp{background:#241a10;color:var(--cream)}
+  .ticker{overflow:hidden;background:#1a1209;border-bottom:1px solid rgba(245,236,220,.12)}
+  .ticker__track{display:flex;gap:40px;white-space:nowrap;padding:10px 0;font:italic 400 15px/1 var(--serif);color:rgba(245,236,220,.6);animation:mq 18s linear infinite;width:max-content}
+  .wpdp__hero{position:relative;padding:34px 22px 30px;overflow:hidden;background:linear-gradient(165deg,#3d3121,#7a5c33 70%,#a5854c)}
+  .wpdp__hero .bottle{width:110px;height:200px;background:linear-gradient(170deg,#c0392b,#8e2a20);border-radius:55px 55px 40px 40px;position:relative;margin:20px auto 26px;box-shadow:0 34px 60px rgba(0,0,0,.45);animation:float 8s ease-in-out infinite}
+  .wpdp__hero .bottle::before{content:"";position:absolute;top:-34px;left:50%;transform:translateX(-50%);width:58px;height:58px;background:linear-gradient(170deg,#c0392b,#992d22);border-radius:50%}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+  .wpdp__hero .eyebrow{color:#e8c98a}
+  .wpdp__hero h2{font:italic 400 54px/.9 var(--serif);letter-spacing:-.03em;margin-top:10px}
+  .wpdp__hero .line{font:italic 400 17px/1.4 var(--serif);color:rgba(245,236,220,.85);max-width:28ch;margin-top:10px}
+  .act{padding:34px 22px;border-top:1px solid rgba(245,236,220,.1)}
+  .act .eyebrow{color:#e8c98a}
+  .act h3{font:italic 400 34px/1 var(--serif);letter-spacing:-.02em;margin:10px 0 10px}
+  .act p{font:400 13.5px/1.65 var(--sans);color:rgba(245,236,220,.72);max-width:38ch}
+  .note-hero{position:relative;min-height:230px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;margin-top:16px}
+  .note-hero small{font:500 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-bottom:6px}
+  .note-hero b{font:italic 400 32px/1 var(--serif);font-weight:400}
+  .note-hero span{font:400 12px/1.5 var(--sans);opacity:.8;margin-top:5px;max-width:30ch}
+  .mood{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .mood div{border-radius:14px;aspect-ratio:1/1;position:relative;overflow:hidden}
+  .mood div:first-child{grid-column:1/-1;aspect-ratio:16/9}
+  .mood span{position:absolute;bottom:8px;left:10px;font:500 8px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(245,236,220,.75)}
+  .craft{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .craft__row{display:flex;gap:14px;align-items:center;background:rgba(245,236,220,.06);border:1px solid rgba(245,236,220,.12);border-radius:16px;padding:14px}
+  .craft__ico{width:42px;height:42px;border-radius:50%;background:rgba(232,201,138,.15);border:1px solid rgba(232,201,138,.4);flex:0 0 42px;display:flex;align-items:center;justify-content:center;font:italic 400 18px/1 var(--serif);color:#e8c98a}
+  .craft__row b{font:italic 400 16px/1.25 var(--serif);font-weight:400;display:block}
+  .craft__row span{font:400 11px/1.5 var(--sans);color:rgba(245,236,220,.6)}
+  .buy{background:var(--cream);color:var(--ink);border-radius:26px 26px 0 0;padding:26px 22px 120px;margin-top:30px}
+  .buy .eyebrow{color:var(--sage)}
+  .buy h3{font:italic 400 32px/1 var(--serif);margin:10px 0 4px}
+  .buy .meta{font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+  .buy .rating{display:flex;align-items:center;gap:8px;font:500 12px/1 var(--sans);margin-bottom:14px}
+  .priceline{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+  .priceline b{font:italic 400 30px/1 var(--serif);font-weight:400}
+  .priceline .pill{background:var(--sage);color:#fff;font:600 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+  .upgrade{display:flex;align-items:center;gap:12px;border:1px solid rgba(42,36,24,.28);background:var(--paper);border-radius:14px;min-height:64px;padding:10px 14px;margin:12px 0;cursor:pointer;user-select:none}
+  .upgrade__thumb{width:44px;height:44px;border-radius:10px;flex:0 0 44px;background:linear-gradient(160deg,#5c4438,#a3705c)}
+  .upgrade__label{font:400 13px/1.3 var(--sans);flex:1}
+  .upgrade__label b{font:italic 400 15px/1.2 var(--serif);font-weight:400;display:block}
+  .upgrade__label small{color:var(--muted);font-size:10px;letter-spacing:.05em;text-transform:uppercase}
+  .upgrade__price{font:600 13px/1 var(--sans)}
+  .upgrade input{width:20px;height:20px;accent-color:var(--ink)}
+  .assure{display:flex;justify-content:space-between;gap:6px;margin-top:14px;font:500 8.5px/1.35 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .sticky-atc{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:50;transform:translateY(110%);transition:transform .35s cubic-bezier(.22,1,.36,1);color:var(--ink)}
+  .sticky-atc.show{transform:none}
+  @media(min-width:520px){.sticky-atc{position:absolute;border-radius:0 0 34px 34px}}
+  .sticky-atc .p{font:italic 400 17px/1 var(--serif);white-space:nowrap}
+  .sticky-atc .btn{min-height:48px}
+</style>
+</head>
+<body class="notes-on">
+
+<div class="chrome">
+  <h1>Concept C — <span>Scent Worlds</span></h1>
+  <div class="seg">
+    <button class="on" data-screen="home">Home</button>
+    <button data-screen="pdp">World PDP</button>
+  </div>
+  <button class="notes-toggle on" id="notesBtn">Notes: On</button>
+</div>
+
+<div class="stage"><div class="phone">
+
+<!-- ============ HOME ============ -->
+<div class="screen on" id="home">
+  <div class="marquee"><div class="marquee__track">
+    <span>4.9 ★ · 12,000+ orders</span><span>Free US shipping over $29</span><span>Hand-filled in Los Angeles</span><span>4.9 ★ · 12,000+ orders</span><span>Free US shipping over $29</span><span>Hand-filled in Los Angeles</span>
+  </div></div>
+  <nav class="nav">
+    <span style="font:500 11px/1 var(--sans);letter-spacing:.1em">MENU</span>
+    <span class="nav__logo">Laurel Bath House</span>
+    <button class="cart-pill">Cart <em class="cc">0</em></button>
+  </nav>
+
+  <div class="note"><b>Thesis</b>Your Framer explore pages already prove the format: build the world fully, then ask for money once. Concept C brings that architecture INTO the store — homepage becomes a portal of worlds, PDP becomes the world itself. Education and immersion carry the sale; commerce appears at the exact moment desire peaks.</div>
+
+  <div class="portal-head">
+    <span class="eyebrow">★ Eleven scents, eleven places ★</span>
+    <h2>Where are you<br>going <em>tonight?</em></h2>
+    <p>Every LBH scent is a time and a place. Pick a door.</p>
+  </div>
+
+  <div class="worlds">
+    <article class="world w-cannoli" data-goto="pdp">
+      <div class="world__bg"></div><div class="world__scrim"></div>
+      <div class="media-tag">Looping world video · rAF crossfade · Ken Burns fallback</div>
+      <span class="world__tag">Chapter 06 · Little Italy, 1970s</span>
+      <h3>Cannoli.</h3>
+      <p>The scent of power, baked daily on Arthur Avenue.</p>
+      <span class="enter">Enter the world →</span>
+    </article>
+    <article class="world w-apres">
+      <div class="world__bg"></div><div class="world__scrim"></div>
+      <span class="world__tag">Chapter 08 · Swiss Alps, 1979</span>
+      <h3>Après Ski.</h3>
+      <p>Whiskey tumblers held in fur-lined gloves.</p>
+      <span class="enter">Enter the world →</span>
+    </article>
+    <article class="world w-emochi">
+      <div class="world__bg"></div><div class="world__scrim"></div>
+      <span class="world__tag">Chapter 07 · Tokyo, after dark</span>
+      <h3>E-Mochi.</h3>
+      <p>Sweet rice, white tea, neon on wet streets.</p>
+      <span class="enter">Enter the world →</span>
+    </article>
+  </div>
+
+  <div class="note"><b>The portal</b>Full-height world cards, snap-scroll, each with its own looping video (your FadingVideo crossfade spec), slow Ken Burns drift as fallback, era tags in the world's voice. Tap = enter the world PDP. Bestseller order: Cannoli first — it's #1 by 5×. Note discipline: text on scrim gradient, one CTA per card.</div>
+
+  <section class="strip">
+    <h3>Not sure which door?</h3>
+    <p>Three 2ml vials + $20 credit back. Try the house for $25.</p>
+    <button class="btn btn--ink" data-add>Get the Discovery Set — $25</button>
+  </section>
+
+  <section class="strip" style="background:var(--cream)">
+    <h3>Beyond the bottle.</h3>
+    <p>Every world exists in three forms.</p>
+    <div class="strip__row">
+      <div class="strip__cell"><b>Parfum</b><span>$90 · 50ml</span></div>
+      <div class="strip__cell"><b>Body Wash</b><span>$32 · the viral one</span></div>
+      <div class="strip__cell"><b>Serum Deo</b><span>$28 · all-day</span></div>
+    </div>
+  </section>
+
+  <div class="note"><b>Category education, quiet</b>Fragrance is the door; wash + deodorant are "the world in other forms" — consistent with the fragrance-first / upsell-hero-products directive without breaking immersion.</div>
+</div>
+
+<!-- ============ WORLD PDP ============ -->
+<div class="screen" id="pdp">
+  <div class="wpdp">
+    <div class="ticker"><div class="ticker__track">
+      <span>Sicilian Lemon</span><span>·</span><span>Cinnamon Milk</span><span>·</span><span>Pistachio</span><span>·</span><span>Sicilian Lemon</span><span>·</span><span>Cinnamon Milk</span><span>·</span><span>Pistachio</span><span>·</span>
+    </div></div>
+    <nav class="nav" style="background:transparent;border-color:rgba(245,236,220,.12)">
+      <span style="font:500 11px/1 var(--sans);letter-spacing:.1em;color:var(--cream)">← ALL WORLDS</span>
+      <button class="cart-pill" style="background:transparent;color:var(--cream);border-color:rgba(245,236,220,.4)">Cart <em class="cc">0</em></button>
+    </nav>
+
+    <header class="wpdp__hero">
+      <div class="media-tag">Full-bleed world video behind everything · crossfade loop</div>
+      <span class="eyebrow">Chapter 06 · Little Italy, 1970s</span>
+      <h2 id="blurTitle">Cannoli.</h2>
+      <p class="line">You can go a long way with a smile. You can go a lot further with a smile and a cannoli.</p>
+      <div class="bottle"></div>
+      <div style="display:flex;align-items:center;gap:8px;font:500 12px/1 var(--sans)"><span class="stars">★★★★★</span> 4.9 · 2,113 reviews · <u style="text-underline-offset:3px">$90</u></div>
+    </header>
+
+    <div class="note"><b>No nav, one scroll</b>Like your explore pages: world PDPs drop the store chrome. One long scroll, strictly sequenced — story → notes → craft → buy. Headline animates word-by-word blur-in; ticker runs the notes as ambient texture. Price + rating appear in the hero so shoppers know the terms before the story starts.</div>
+
+    <section class="act reveal">
+      <span class="eyebrow">Act I — The story</span>
+      <h3>A pastry for adults.</h3>
+      <p>Our 6th scent is a tribute to the golden age of Little Italy. Streets that smelled of fresh pastry, warm sugared almonds, and just a hint of danger. A gourmand, yes — but rated R for crimes of passion.</p>
+      <div class="mood">
+        <div style="background:linear-gradient(140deg,#4a3a24,#8a6a3c)"><span>Film still · era collage</span></div>
+        <div style="background:linear-gradient(140deg,#2d2418,#6a5432)"><span>Bakery, 6am</span></div>
+        <div style="background:linear-gradient(140deg,#5c4426,#a58a54)"><span>Arthur Ave, 1974</span></div>
+      </div>
+    </section>
+
+    <section class="act reveal">
+      <span class="eyebrow">Act II — What you'll smell</span>
+      <h3>Three notes, forty-five minutes.</h3>
+      <p>Top lands instantly. The heart takes fifteen minutes. The base is what stays on your skin — and on people's minds.</p>
+      <div class="note-hero" style="background:linear-gradient(150deg,#8a742c,#d8c163)">
+        <small>Top · first 15 min</small><b>Sicilian Lemon</b><span>Bright, sugared, gone too soon — like all good things.</span>
+      </div>
+      <div class="note-hero" style="background:linear-gradient(150deg,#6a4a2c,#b08a5c)">
+        <small>Heart · the middle hour</small><b>Cinnamon Milk</b><span>Warm, edible, slightly indecent.</span>
+      </div>
+      <div class="note-hero" style="background:linear-gradient(150deg,#3d4a2c,#7a9e65)">
+        <small>Base · what lingers</small><b>Pistachio</b><span>The signature you can't erase.</span>
+      </div>
+    </section>
+
+    <div class="note"><b>Education as set pieces</b>Notes get full-bleed art blocks with time-on-skin context — sensorial, visual, never a dropdown. Each block blur-reveals on scroll; on build, these parallax slightly (transform-only, 60fps).</div>
+
+    <section class="act reveal">
+      <span class="eyebrow">Act III — The craft</span>
+      <h3>Nineteen iterations.</h3>
+      <div class="craft">
+        <div class="craft__row"><div class="craft__ico">G</div><div><b>Givaudan natural oils</b><span>The house behind the world's finest fragrances. No stabilizers.</span></div></div>
+        <div class="craft__row"><div class="craft__ico">LA</div><div><b>Hand-filled in Los Angeles</b><span>Small batches. Ships within 12 hours.</span></div></div>
+        <div class="craft__row"><div class="craft__ico">19</div><div><b>19 versions before this one</b><span>The founder rejected eighteen. This is the one.</span></div></div>
+      </div>
+    </section>
+
+    <section class="buy">
+      <span class="eyebrow">★ The only exit is through the gift shop ★</span>
+      <h3>Take it home.</h3>
+      <div class="meta">Eau de Parfum · 50ml · Chapter 06</div>
+      <div class="rating"><span class="stars">★★★★★</span><b>4.9</b><u style="text-underline-offset:3px;color:var(--muted)">2,113 reviews</u></div>
+      <div class="priceline"><b id="wPrice">$90</b><span class="pill">Ships in 12h</span></div>
+
+      <label class="upgrade">
+        <div class="upgrade__thumb"></div>
+        <div class="upgrade__label"><b>The Full Cannoli</b>Add wash + deodorant<small>· save $36 on the set</small></div>
+        <span class="upgrade__price">+$48</span>
+        <input type="checkbox" id="wUp">
+      </label>
+
+      <button class="btn btn--ink" id="wAtc" data-add>Add to cart — $90</button>
+      <div class="assure"><span>30-day returns</span><span>$20-credit discovery set</span><span>Vegan · cruelty-free</span></div>
+    </section>
+
+    <div class="note"><b>One buy moment, fully earned</b>Commerce appears once, after the world is built — exactly the explore-page sequence that already converts. The themed upgrade ("The Full Cannoli", from your own landing pages) is the single contained upsell card, Riddle-style. Sticky ATC appears only after the buy section has been seen once, so it never interrupts the story.</div>
+
+    <div class="sticky-atc" id="stickyC">
+      <span class="p" id="stickyPriceC">$90</span>
+      <button class="btn btn--ink" data-add style="flex:1">Add to cart</button>
+    </div>
+  </div>
+</div>
+
+</div></div>
+
+<script>
+  const screens={home:document.getElementById('home'),pdp:document.getElementById('pdp')};
+  function show(k){document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.screen===k));
+    Object.entries(screens).forEach(([n,s])=>s.classList.toggle('on',n===k));window.scrollTo({top:0});}
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.screen)));
+  document.querySelectorAll('[data-goto]').forEach(el=>el.addEventListener('click',()=>show(el.dataset.goto)));
+  const nb=document.getElementById('notesBtn');
+  nb.addEventListener('click',()=>{document.body.classList.toggle('notes-on');nb.classList.toggle('on');nb.textContent='Notes: '+(document.body.classList.contains('notes-on')?'On':'Off');});
+
+  let count=0;
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+    count++;document.querySelectorAll('.cc').forEach(e=>{e.textContent=count;e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),320)});
+  }));
+
+  const up=document.getElementById('wUp'),wAtc=document.getElementById('wAtc'),
+        wp=document.getElementById('wPrice'),sp=document.getElementById('stickyPriceC');
+  up.addEventListener('change',()=>{const t=90+(up.checked?48:0);
+    wAtc.textContent=up.checked?`Add the Full Cannoli — $${t}`:'Add to cart — $90';
+    sp.textContent=`$${t}`;});
+
+  // sticky appears only after buy section seen
+  let buySeen=false;
+  const bio=new IntersectionObserver(([e])=>{
+    if(e.isIntersecting)buySeen=true;
+    document.getElementById('stickyC').classList.toggle('show',buySeen&&!e.isIntersecting&&screens.pdp.classList.contains('on'));
+  },{threshold:.1});
+  bio.observe(document.querySelector('.buy'));
+
+  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>rio.observe(el));
+
+  // word-by-word blur-in on world title when pdp shown
+  const title=document.getElementById('blurTitle');
+  const words=title.textContent.split(' ');
+  title.innerHTML=words.map((w,i)=>`<span style="display:inline-block;opacity:0;filter:blur(10px);transform:translateY(30px);transition:all .7s ${i*.1}s cubic-bezier(.22,1,.36,1)">${w}</span>`).join(' ');
+  new MutationObserver(()=>{ if(screens.pdp.classList.contains('on')) setTimeout(()=>title.querySelectorAll('span').forEach(s=>{s.style.opacity=1;s.style.filter='blur(0)';s.style.transform='none'}),150);
+  }).observe(screens.pdp,{attributes:true});
+</script>
+</body>
+</html>

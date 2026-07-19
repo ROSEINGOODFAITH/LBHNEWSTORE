@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LBH Body Cream PDP — Wireframe (The Drench)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  :root{--cream:#f5ecdc;--paper:#faf6ef;--ink:#2a2418;--pink:#e08a99;--sage:#6f8466;--gold:#e8c98a;--faint:rgba(42,36,24,.55);--rule:rgba(42,36,24,.14)}
+  *{box-sizing:border-box;margin:0}
+  body{background:#e9e2d2;font-family:Inter,sans-serif;color:var(--ink);display:flex;justify-content:center;gap:28px;padding:40px 16px;flex-wrap:wrap}
+  .phone{width:390px;background:var(--paper);border:1px solid var(--rule);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(42,36,24,.18)}
+  .annos{width:330px;font-size:13px;line-height:1.55}
+  .annos h2{font:italic 26px "Instrument Serif";margin-bottom:10px}
+  .annos .a{padding:10px 12px;border-left:2px solid var(--gold);background:#fff;margin-bottom:8px;border-radius:0 8px 8px 0}
+  .annos .a b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+  .annos .a.new{border-left-color:var(--pink)}
+  .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  section{padding:24px 18px;border-bottom:1px solid var(--rule);position:relative}
+  .tag{position:absolute;top:8px;right:10px;font-size:9px;letter-spacing:.1em;background:var(--gold);color:var(--ink);padding:2px 7px;border-radius:99px;font-weight:600;z-index:3}
+  .tag.new{background:var(--pink);color:#fff}
+  .ph{background:repeating-linear-gradient(45deg,#eee3cf,#eee3cf 8px,#f5eee0 8px,#f5eee0 16px);border:1px dashed var(--rule);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .bar{background:var(--ink);color:var(--cream);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
+  h1.title{font:italic 40px/1 "Instrument Serif"}
+  .ptype{font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin:6px 0 2px}
+  .specline{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin:6px 0}
+  .meta{font-size:12px;color:var(--faint);display:flex;gap:10px;align-items:center}
+  .meta .stars{color:var(--gold)}
+  .notes3{font:italic 17px/1.5 "Instrument Serif";color:var(--pink);margin:10px 0}
+  .swatches{display:flex;gap:10px;margin:12px 0}
+  .sw{width:60px;text-align:center;font:italic 10.5px "Instrument Serif"}
+  .sw i{display:block;width:48px;height:48px;border-radius:50%;background:#e8dcc4;border:1px solid var(--rule);margin:0 auto 4px}
+  .sw.on i{border:2px solid var(--gold)}
+  .opt{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:#fff}
+  .opt.on{border:2px solid var(--ink);background:var(--cream)}
+  .opt .row{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+  .opt .row s{color:var(--faint);font-weight:400;font-size:12px;margin-right:6px}
+  .opt .sub{font-size:11.5px;color:var(--faint);margin-top:3px}
+  .opt select{font-size:11px;margin-top:6px;border:1px solid var(--rule);background:#fff;padding:3px 6px;border-radius:6px}
+  .save{background:var(--gold);color:var(--ink);font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600}
+  .atc{background:var(--ink);color:var(--cream);text-align:center;padding:16px;border-radius:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-top:10px}
+  .micro{font-size:11px;color:var(--faint);text-align:center;margin-top:7px}
+  .trust{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:12px;gap:6px;text-align:center}
+  .duo{display:flex;gap:10px;border:1px solid var(--rule);border-radius:12px;padding:10px;margin-top:14px;align-items:center;background:#fff}
+  .duo .ph{width:52px;height:60px;flex:none}
+  .duo p{font-size:12px}.duo b{font-size:12px}
+  .duo .add{margin-left:auto;border:1px solid var(--ink);border-radius:99px;padding:6px 12px;font-size:11px;white-space:nowrap}
+  .dark{background:var(--ink);color:var(--cream)}
+  .dark .eyebrow{color:rgba(245,236,220,.5)}
+  /* melt strip */
+  .melt{margin:14px -18px 0;background:var(--cream);padding:18px 0 8px}
+  .melt .frames{display:flex}
+  .mf{flex:1;text-align:center;padding:0 4px}
+  .mf .ph{height:100px;border-radius:0;border-left:0;border-right:0}
+  .mf b{display:block;font-size:10px;letter-spacing:.12em;color:var(--ink);margin-top:6px}
+  .mf span{font-size:9px;color:var(--faint)}
+  .melt .cap{font:italic 20px "Instrument Serif";text-align:center;margin:14px 18px 8px}
+  .melt .cap u{text-decoration-color:var(--gold)}
+  /* diagram */
+  .diag{position:relative;height:320px;margin-top:12px}
+  .diag .jar{position:absolute;left:50%;top:60px;width:120px;height:200px;transform:translateX(-50%);background:#e8dcc4;border:1px dashed var(--rule);border-radius:14px;display:flex;align-items:flex-end;justify-content:center;color:var(--faint);font-size:9px;padding-bottom:8px}
+  .dlabel{position:absolute;width:40%;font-size:10px;line-height:1.45;color:var(--faint)}
+  .dlabel b{font-size:11.5px;display:block;color:var(--ink)}
+  .dlabel.l{left:0;text-align:right}
+  .dlabel.r{right:0}
+  .dlabel:after{content:"";position:absolute;top:8px;width:22px;border-top:1px solid var(--gold)}
+  .dlabel.l:after{right:-26px}
+  .dlabel.r:after{left:-26px}
+  .lrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:12px 0;font-size:13px;gap:12px}
+  .lrow b{font-weight:600;white-space:nowrap}
+  .lrow span{color:var(--faint);text-align:right;font-size:12px}
+  .cinema{height:220px;margin:10px -18px -24px;position:relative}
+  .cinema .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream);text-align:center;padding:0 20px}
+  .cinema .in em{font:italic 30px "Instrument Serif"}
+  .cinema .ph{height:100%;background:repeating-linear-gradient(45deg,#3a3226,#3a3226 8px,#453c2d 8px,#453c2d 16px);border:0;color:rgba(245,236,220,.4)}
+  .vswrap{margin:12px -18px -24px;position:relative;padding:20px 14px 26px;background:repeating-linear-gradient(45deg,#c8b89a,#c8b89a 10px,#d4c5a8 10px,#d4c5a8 20px)}
+  .vswrap h3{font:italic 26px/1.15 "Instrument Serif";margin-bottom:12px}
+  .vstable{display:flex;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:#f2efe8}
+  .vscol{flex:1}
+  .vscol .hd{padding:10px 8px;text-align:center;font-size:11px;border-bottom:1.5px solid var(--ink)}
+  .vscol.them .hd{background:#eae7e0}
+  .vscol.us{border-left:1.5px solid var(--ink)}
+  .vscol.us .hd{background:var(--cream);font:600 13px "Instrument Serif"}
+  .vscell{padding:9px 10px;font-size:10.5px;display:flex;gap:6px;align-items:flex-start;border-bottom:1px solid var(--rule);min-height:50px}
+  .vscell:last-child{border-bottom:0}
+  .x{color:#c0392b;font-weight:600}
+  .ck{color:var(--gold);font-weight:600}
+  .spec{font-size:11.5px;line-height:1.9;margin-top:12px}
+  .spec h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin:12px 0 2px}
+  .spec .r{display:flex;justify-content:space-between;border-bottom:1px dotted var(--rule)}
+  .spec .r b{font:italic 14px "Instrument Serif";font-weight:400}
+  .steps{margin-top:12px}
+  .step{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--rule);padding:11px 0}
+  .step .no{font-size:11px;color:var(--sage);flex:none;font-weight:600}
+  .step b{font-size:13px;display:block}
+  .step span{font-size:11px;color:var(--faint)}
+  .step .add{margin-left:auto;border:1px solid var(--ink);border-radius:99px;padding:5px 11px;font-size:10px;white-space:nowrap}
+  .step.here{background:var(--cream);margin:0 -18px;padding:11px 18px;border-radius:0}
+  .acc{border-bottom:1px solid var(--rule);padding:12px 0;font-size:13px;display:flex;justify-content:space-between}
+  .sticky{position:sticky;bottom:0;background:var(--ink);color:var(--cream);display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:12px}
+  .sticky .ph{width:34px;height:40px;border:0;background:#453c2d}
+  .sticky .b{margin-left:auto;background:var(--cream);color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:600;font-size:11px;white-space:nowrap}
+  h3.sec{font:italic 24px "Instrument Serif";margin-top:4px}
+  h3.sec em{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="bar">Free US shipping over $29 · Subscribe &amp; save</div>
+
+  <!-- 1 BUY BOX -->
+  <section>
+    <span class="tag">1 · BUY BOX</span>
+    <div class="ph" style="height:210px;margin:12px 0">Gallery · texture macro + swipe + skin sheen</div>
+    <div class="ptype">Daily Drench Body Cream</div>
+    <h1 class="title">Banana Hammock</h1>
+    <div class="specline">350 ml · body + hand · day + night · 9 actives</div>
+    <div class="meta"><span class="stars">★★★★★</span><span>Klaviyo stars + count</span></div>
+    <div class="notes3">dew-kissed bergamot<br>whipped coconut<br>sunbaked teak</div>
+    <div class="swatches">
+      <div class="sw on"><i></i>Banana<br>Hammock</div>
+      <div class="sw"><i></i>Cuffed</div>
+      <div class="sw"><i></i>Rocket<br>Man</div>
+      <div class="sw"><i></i>In The Buff<br>(unscented)</div>
+    </div>
+    <div class="opt on">
+      <div class="row"><span>Subscribe &amp; Save <span class="save">live %</span></span><span>$·live</span></div>
+      <div class="sub">A jar lasts 6–8 weeks of daily use. The next one arrives before you scrape the bottom.</div>
+      <select><option>Delivery frequency ▾ (from Seal)</option></select>
+    </div>
+    <div class="opt"><div class="row"><span>One-time</span><span><s>reg. $·live</s> $·live</span></div></div>
+    <div class="atc">Add to Cart — $·live</div>
+    <p class="micro">30-day returns · keep the jar</p>
+    <div class="trust"><span>⚡ Ships in less than 8 hours</span><span>🧴 Facial-grade actives</span><span>🌴 Made in Los Angeles</span></div>
+    <div class="duo">
+      <div class="ph"></div>
+      <div><b>Start the ritual</b><p>Banana Hammock Body Wash — step 1</p></div>
+      <div class="add">+ Add</div>
+    </div>
+  </section>
+
+  <!-- 2 THE MELT -->
+  <section style="padding-bottom:0">
+    <span class="tag new">2 · THE MELT</span>
+    <span class="eyebrow">The feel</span>
+    <div class="melt">
+      <p class="cap"><u>Thick, yet buttery.</u> No greasy after-feel.</p>
+      <div class="frames">
+        <div class="mf"><div class="ph"></div><b>0s</b><span>the dollop</span></div>
+        <div class="mf"><div class="ph"></div><b>15s</b><span>the melt</span></div>
+        <div class="mf"><div class="ph"></div><b>45s</b><span>the sheen</span></div>
+        <div class="mf"><div class="ph"></div><b>—</b><span>absorbed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 JAR DIAGRAM -->
+  <section>
+    <span class="tag new">3 · WHAT'S INSIDE</span>
+    <span class="eyebrow">Powered by nature</span>
+    <h3 class="sec">Nine actives. One workhorse.</h3>
+    <div class="diag">
+      <div class="jar">jar / dollop cutout</div>
+      <div class="dlabel l" style="top:30px"><b>Niacinamide</b>brighter, more even tone &amp; texture</div>
+      <div class="dlabel r" style="top:90px"><b>Hyaluronic Acid Complex</b>pulls water in, holds it there</div>
+      <div class="dlabel l" style="top:160px"><b>Sake Rice Ferment</b>the mild renewal — gently resurfaces</div>
+      <div class="dlabel r" style="top:220px"><b>Vitamins A · C · E</b>retinyl palmitate + antioxidants</div>
+      <div class="dlabel l" style="top:275px"><b>Calming botanicals</b>calendula · chamomile · lavender (certified organic)</div>
+    </div>
+  </section>
+
+  <!-- 4 THREE RESULTS -->
+  <section style="background:var(--cream)">
+    <span class="tag">4 · RESULTS</span>
+    <span class="eyebrow">What it does</span>
+    <div class="lrow"><b>Improves elasticity</b><span>hydrates with a light renewal, won't clog pores</span></div>
+    <div class="lrow"><b>No greasy after-feel</b><span>calms inflammation while deeply hydrating</span></div>
+    <div class="lrow"><b>Barrier lock</b><span>a protective barrier preventing moisture loss</span></div>
+  </section>
+
+  <!-- 5 MICROBIOME + NON-BLEACHED -->
+  <section>
+    <span class="tag new">5 · THE CRAFT</span>
+    <span class="eyebrow">Non-bleached ingredients · pH balanced</span>
+    <h3 class="sec">Your skin's microbiome is the missing link.</h3>
+    <p style="font-size:12.5px;color:var(--faint);margin-top:8px">Probiotics delivered directly to skin for a healthy balance. And no harsh bleach in our ingredient sourcing — most moisturizers bleach their raw ingredients scentless. We keep the natural essence.</p>
+  </section>
+
+  <!-- 6 CLAIRSCENT LOCK-IN -->
+  <section class="dark">
+    <span class="tag">6 · CLAIRSCENT</span>
+    <span class="eyebrow">Proprietary technology</span>
+    <h3 class="sec" style="color:var(--cream)">Locks the scent <em>in.</em></h3>
+    <p style="font-size:12.5px;color:rgba(245,236,220,.7);margin-top:8px">Clairscent — bio-based scent technology. The cream is step 3 of the ritual: lock in the moisture, and your signature scent, for 24 hours+.</p>
+    <div class="ph" style="height:90px;margin-top:12px;background:#453c2d;border-color:rgba(245,236,220,.2)">molecule GIF</div>
+  </section>
+
+  <!-- 7 SCENT CINEMA -->
+  <section style="padding-bottom:0">
+    <span class="tag">7 · THE SCENT</span>
+    <div class="cinema"><div class="ph"></div><div class="in"><em>Sunbaked. Whipped. Dew-kissed.</em><span class="eyebrow" style="color:rgba(245,236,220,.6);margin-top:6px">scent world frame + notes accordion below</span></div></div>
+  </section>
+
+  <!-- 8 US VS THEM -->
+  <section style="padding-bottom:0">
+    <span class="tag new">8 · US VS THEM</span>
+    <div class="vswrap">
+      <h3>Most moisturizers clog pores<br>or don't hydrate enough.</h3>
+      <div class="vstable">
+        <div class="vscol them">
+          <div class="hd">Most Moisturizers</div>
+          <div class="vscell"><span class="x">✕</span>Clog pores or under-hydrate</div>
+          <div class="vscell"><span class="x">✕</span>Greasy after-feel</div>
+          <div class="vscell"><span class="x">✕</span>Bleached raw ingredients</div>
+          <div class="vscell"><span class="x">✕</span>Moisturize only</div>
+          <div class="vscell"><span class="x">✕</span>Scent fades by noon</div>
+        </div>
+        <div class="vscol us">
+          <div class="hd">[ Daily Drench ]</div>
+          <div class="vscell"><span class="ck">✔</span>Water-based, non-greasy — won't clog</div>
+          <div class="vscell"><span class="ck">✔</span>Thick, yet buttery</div>
+          <div class="vscell"><span class="ck">✔</span>Non-bleached, natural essence kept</div>
+          <div class="vscell"><span class="ck">✔</span>9 actives — renews &amp; improves elasticity</div>
+          <div class="vscell"><span class="ck">✔</span>Signature scent locked 24 hours+</div>
+        </div>
+      </div>
+      <div class="atc" style="margin-top:14px">Add to Cart — $·live</div>
+    </div>
+  </section>
+
+  <!-- 9 SPEC SHEET -->
+  <section>
+    <span class="tag">9 · SPEC SHEET</span>
+    <span class="eyebrow">Specifications</span>
+    <div class="spec">
+      <h4>Format</h4>
+      <div class="r"><span>size</span><b>350 ml</b></div>
+      <div class="r"><span>use</span><b>body + hand, day + night</b></div>
+      <h4>Formula</h4>
+      <div class="r"><span>actives</span><b>nine</b></div>
+      <div class="r"><span>certified-organic botanicals</span><b>nine</b></div>
+      <div class="r"><span>scent hold</span><b>24 hours+</b></div>
+      <h4>Provenance</h4>
+      <div class="r"><span>hand-filled</span><b>Los Angeles</b></div>
+    </div>
+    <div class="acc" style="margin-top:8px">Full ingredients, explained (*CO = certified organic) <span>+</span></div>
+  </section>
+
+  <!-- 10 REVIEWS -->
+  <section>
+    <span class="tag">10 · REVIEWS</span>
+    <h3 class="sec">The reviews are <em style="font-family:'Instrument Serif';color:var(--ink)">in.</em></h3>
+    <div class="ph" style="height:100px;margin-top:10px">Klaviyo reviews widget</div>
+  </section>
+
+  <!-- 11 ROUTINE -->
+  <section style="background:var(--cream)">
+    <span class="tag new">11 · ROUTINE</span>
+    <span class="eyebrow">Adding Daily Drench to your routine</span>
+    <div class="steps">
+      <div class="step"><span class="no">01</span><div><b>Cleanse</b><span>Banana Hammock Body Wash</span></div><div class="add">+ Add · $·live</div></div>
+      <div class="step"><span class="no">02</span><div><b>Prep</b><span>pat dry with a thick terry towel</span></div></div>
+      <div class="step here"><span class="no">03</span><div><b>Lock in the moisture</b><span>← you are here · and your signature scent, 24 hours+</span></div></div>
+    </div>
+  </section>
+
+  <!-- 12 SAFETY NET -->
+  <section>
+    <span class="tag">12 · SAFETY NET</span>
+    <div class="duo">
+      <div class="ph"></div>
+      <div><b>Complete the ritual</b><p>Wash + Deo + Cream — same scent</p></div>
+      <div class="add">Add all</div>
+    </div>
+    <div class="duo">
+      <div class="ph"></div>
+      <div><b>Can't pick a scent?</b><p>Samplers — try the house first</p></div>
+      <div class="add">Shop</div>
+    </div>
+    <div class="acc" style="margin-top:10px">FAQ — sensitive skin, day/night use, returns <span>+</span></div>
+  </section>
+
+  <div class="sticky"><div class="ph"></div><div><b>Banana Hammock</b> · Sub</div><div class="b">Add — $·live</div></div>
+</div>
+
+<div class="annos">
+  <h2>Body Cream — The Drench</h2>
+  <div class="a"><b>Register</b>The sensorial plate — warmest, slowest page in the family. Gold promoted to primary accent (butter/melt), pink reserved for scent notes, serif italics highlight tactile words inline. NO mono — that's deo's voice. Fewer sections, bigger imagery, more whitespace: "drench" is a pace.</div>
+  <div class="a new"><b>2 · The Melt (signature device)</b>Cream's answer to the pour reveal / stick diagram: one dollop in four frozen states (0s → 15s → 45s → absorbed) with deadpan time labels. Texture is cream's #1 objection (grease) and it's sensory — show, don't ledger. Needs a texture shoot (current live gallery is 4 near-identical packshots; flagged).</div>
+  <div class="a"><b>1 · Buy box</b>Wash/deo rhyme with cream economics: size finally stated near the price (350 ml — live site never says it), quiet "reg. $74" strike inside the one-time card (the shouting 40%-forever anchor reads fake — softened, still live data), Seal preselect with jar-cadence microcopy. Duo card = "Start the ritual" (step-1 wash). Unscented In The Buff included in swatches.</div>
+  <div class="a"><b>3–5 · Actives → results → craft</b>Annotated jar with the real 9 actives (niacinamide, HA complex, sake ferment, vitamins A/C/E, organic botanicals — all from the live INCI). Then the three verbatim results. Then cream's unique story beat: microbiome + non-bleached sourcing (wash=pour, deo=confession, cream=microbiome).</div>
+  <div class="a"><b>6+11 · Lock-in = the cross-sell engine</b>Clairscent reframed for cream: it locks the scent in 24 hours+ — which makes the routine ladder ("you are here: step 3") and the Full Ritual bundle the natural close.</div>
+  <div class="a"><b>Flags — needs your call</b>(1) "No PEGs · No Silicones" marquee contradicts the INCI (PEG-100 Stearate + Dimethicone are in it) — excluded from this page; fix the live marquee too. (2) Actives count drifts 5/9/11 across pages — standardized on 9 (live site's number). (3) Explore reviews look templated from a face-moisturizer ("acne prone", UK spelling) — Klaviyo real reviews only. (4) EWG Verified on cream — confirm it applies to this formula before I add the seal. (5) No Seal plans exist on cream yet — sub card appears when you attach one.</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LBH — The Archive direction (preview)</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#efe9db; --paper-shade:#e7e0cf; --ink:#221e16; --ink-muted:#5f584a;
+    --plate:#1c1811; --plate-ink:#e8e1cf; --plate-muted:#9d947e;
+    --serif:'Newsreader',serif; --mono:'Space Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;border-radius:0!important}
+  body{background:var(--paper);color:var(--ink);font-family:var(--mono);max-width:800px;margin:0 auto;border-left:1px solid var(--ink);border-right:1px solid var(--ink);min-height:100vh}
+  .mast{display:flex;justify-content:space-between;align-items:baseline;padding:16px 18px;font-size:11px;letter-spacing:.04em;border-bottom:1px solid var(--ink)}
+  .lede{padding:26px 18px 22px;border-bottom:2px solid var(--ink)}
+  .lede h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6vw,3rem);line-height:1.08}
+  .lede p{font-family:var(--serif);font-size:1.05rem;line-height:1.55;margin-top:12px;max-width:46ch}
+  .row{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;font-family:var(--mono);font-size:13px;letter-spacing:.02em;background:none;border:0;border-bottom:1px solid var(--ink);cursor:pointer;color:var(--ink);text-align:left}
+  .row:hover{background:var(--paper-shade)}
+  .row:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s cubic-bezier(.16,1,.3,1);background:var(--plate);color:var(--plate-ink);border-bottom:0 solid var(--ink)}
+  .panel.open{grid-template-rows:1fr;border-bottom-width:1px}
+  .panel>div{overflow:hidden}
+  .panel .inner{padding:18px}
+  .panel h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.15;max-width:30ch}
+  .fig{background:#11100b;text-align:center;padding:22px 0;margin-top:14px}
+  .fig img{width:220px;height:auto;filter:grayscale(1) contrast(1.65) brightness(1.12);mix-blend-mode:screen}
+  .figcap{font-size:10.5px;color:var(--plate-muted);margin-top:8px}
+  .meta{font-size:11px;letter-spacing:.03em;margin-top:14px;line-height:2}
+  .act{display:flex;justify-content:space-between;border:1px solid var(--plate-ink);margin-top:16px;padding:12px 14px;font-size:13px;width:100%;background:none;color:var(--plate-ink);font-family:var(--mono);cursor:pointer}
+  .act:hover{background:var(--plate-ink);color:var(--plate)}
+  .heavy{border-bottom-width:2px}
+  .colophon{padding:16px 18px 22px;font-size:10.5px;color:var(--ink-muted);line-height:1.9}
+  @media(prefers-reduced-motion:reduce){.panel{transition:none}}
+</style>
+</head>
+<body>
+  <header class="mast"><span>LAUREL BATH HOUSE<br>EST. LOS ANGELES</span><span>[THE HOUSE — VOL. I]</span></header>
+  <section class="lede">
+    <h1>A catalog of scents, filed by chapter.</h1>
+    <p>↩ Eleven compositions, recorded in Los Angeles. Each entry lists its overture, heart, and drydown. Open a record to examine the specimen.</p>
+  </section>
+
+  <button class="row" aria-expanded="false" data-panel="p1"><span>01 | CUFFED — EAU DE PARFUM</span><span>[+]</span></button>
+  <div class="panel" id="p1"><div><div class="inner">
+    <h2>A love letter to tension and contact.</h2>
+    <div class="fig"><img src="https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard1.jpg?v=1762458596&width=440" alt="Cuffed, plate"></div>
+    <div class="figcap">FIG. 01 — CUFFED, 50ML PLATE</div>
+    <div class="meta">OVERTURE: SUN-BLEACHED LEATHER · HEART: RASPBERRY · DRYDOWN: TOBACCO<br>REF: 001-A · HAND-FILLED, LOS ANGELES</div>
+    <button class="act"><span>[ADD TO COLLECTION]</span><span>$120.00</span></button>
+  </div></div></div>
+
+  <button class="row" aria-expanded="true" data-panel="p2"><span>02 | CANNOLI — EAU DE PARFUM</span><span>[—]</span></button>
+  <div class="panel open" id="p2"><div><div class="inner">
+    <h2>The scent of power, baked daily on Arthur Avenue.</h2>
+    <div class="fig"><img src="https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard2_9c3893b9-105a-4cf1-9b56-25cd9749d029.jpg?v=1755896385&width=440" alt="Cannoli, plate"></div>
+    <div class="figcap">FIG. 02 — CANNOLI, 50ML PLATE, CHAPTER 06</div>
+    <div class="meta">OVERTURE: SICILIAN LEMON · HEART: CINNAMON MILK · DRYDOWN: PISTACHIO<br>REF: 006-A · HAND-FILLED, LOS ANGELES · 844 IN COLLECTION</div>
+    <button class="act"><span>[ADD TO COLLECTION]</span><span>$68.00 — WAS $120.00</span></button>
+  </div></div></div>
+
+  <button class="row" aria-expanded="false" data-panel="p3"><span>03 | E-MOCHI — EAU DE PARFUM</span><span>[+]</span></button>
+  <div class="panel" id="p3"><div><div class="inner">
+    <h2>A tribute to when the internet was smaller.</h2>
+    <div class="fig"><img src="https://cdn.shopify.com/s/files/1/0861/9432/3765/files/Artboard27_958700fa-1551-4e1b-9edd-2fbcb3dd17d5.jpg?v=1769189124&width=440" alt="e-Mochi, plate"></div>
+    <div class="figcap">FIG. 03 — E-MOCHI, 50ML PLATE, CHAPTER 09</div>
+    <div class="meta">OVERTURE: MOCHI MARSHMALLOW · HEART: RICE MILK · DRYDOWN: JAPANESE FIG<br>REF: 009-A · HAND-FILLED, LOS ANGELES · 437 IN COLLECTION</div>
+    <button class="act"><span>[ADD TO COLLECTION]</span><span>$79.99 — WAS $120.00</span></button>
+  </div></div></div>
+
+  <button class="row" aria-expanded="false" data-panel="p4"><span>04 | APRÈS SKI — EAU DE WINTER</span><span>[+]</span></button>
+  <div class="panel" id="p4"><div><div class="inner">
+    <h2>The version of winter we wear inside.</h2>
+    <div class="meta">OVERTURE: WHISKEY &amp; CLOVE · HEART: COLD MUSK · DRYDOWN: MARASCHINO CHERRY<br>REF: 008-A · HAND-FILLED, LOS ANGELES</div>
+    <button class="act"><span>[ADD TO COLLECTION]</span><span>$120.00</span></button>
+  </div></div></div>
+
+  <button class="row heavy" aria-expanded="false" data-panel="p5"><span>05 | NOT VANILLA — EAU DE PARFUM</span><span>[+]</span></button>
+  <div class="panel" id="p5"><div><div class="inner">
+    <h2>The vanilla you weren’t expecting.</h2>
+    <div class="meta">OVERTURE: VANILLA ORCHID · HEART: JASMINE NOIR · DRYDOWN: CARAMEL RESIN<br>REF: 007-A · HAND-FILLED, LOS ANGELES</div>
+    <button class="act"><span>[ADD TO COLLECTION]</span><span>$68.00 — WAS $120.00</span></button>
+  </div></div></div>
+
+  <div class="row" style="cursor:default"><span>APPENDIX A | THE SAMPLERS</span><span>[VIEW RECORD]</span></div>
+  <div class="row" style="cursor:default"><span>APPENDIX B | BODY WASH · SERUM DEODORANT · BODY CREAM</span><span>[INDEX]</span></div>
+
+  <footer class="colophon">
+    EDITION 1.0 — LOS ANGELES, 2026<br>
+    FREE CARRIAGE ON ORDERS OVER $29 · RETURNS WITHIN 30 DAYS<br>
+    [COLOPHON] · [STOCKISTS] · [LETTERS FROM READERS]
+  </footer>
+
+<script>
+  document.querySelectorAll('.row[data-panel]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var panel=document.getElementById(btn.dataset.panel);
+      var open=panel.classList.toggle('open');
+      btn.setAttribute('aria-expanded',String(open));
+      btn.lastElementChild.textContent=open?'[—]':'[+]';
+    });
+  });
+</script>
+</body>
+</html>

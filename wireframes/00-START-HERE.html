@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LBH Redesign — Wireframe Concepts Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2a2418;--cream:#f5ecdc;--pink:#e08a99;--sage:#6f8466;--paper:#faf6ef;
+    --muted:rgba(42,36,24,.55);--border:rgba(42,36,24,.12);
+    --serif:'Instrument Serif',Georgia,serif;--sans:'Geist',-apple-system,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--cream);color:var(--ink);font-family:var(--sans);padding:32px 20px 80px}
+  .wrap{max-width:760px;margin:0 auto}
+  .eyebrow{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+  h1{font:italic 400 clamp(2.4rem,6vw,4rem)/1 var(--serif);letter-spacing:-.03em;margin:12px 0 10px}
+  .lede{font:400 15px/1.6 var(--sans);color:var(--muted);max-width:56ch;margin-bottom:14px}
+  .shared{background:var(--paper);border:1px solid var(--border);border-radius:18px;padding:20px 22px;margin:26px 0}
+  .shared h2{font:italic 400 22px/1.1 var(--serif);margin-bottom:10px}
+  .shared p{font:400 13.5px/1.65 var(--sans);color:var(--muted)}
+  .shared p+p{margin-top:8px}
+  .concepts{display:grid;gap:16px;margin-top:26px}
+  @media(min-width:700px){.concepts{grid-template-columns:repeat(3,1fr)}}
+  .card{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(42,36,24,.14)}
+  .card__band{height:8px}
+  .card__body{padding:20px}
+  .card__k{font:500 9px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .card h3{font:italic 400 26px/1.05 var(--serif);margin:8px 0 8px}
+  .card p{font:400 12.5px/1.6 var(--sans);color:var(--muted);margin-bottom:12px}
+  .card ul{list-style:none;margin-bottom:14px}
+  .card li{font:400 12px/1.5 var(--sans);padding:5px 0;border-top:1px dashed var(--border)}
+  .card li b{font-weight:600}
+  .open{display:inline-flex;align-items:center;gap:6px;font:600 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);border-radius:999px;padding:11px 16px}
+  .how{margin-top:34px;border-top:1px solid var(--border);padding-top:22px}
+  .how h2{font:italic 400 24px/1.1 var(--serif);margin-bottom:10px}
+  .how p{font:400 13.5px/1.65 var(--sans);color:var(--muted);max-width:60ch}
+  .how p+p{margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="eyebrow">★ Laurel Bath House · redesign round 1 · July 2026 ★</span>
+  <h1>Three ways to <em>6%+.</em></h1>
+  <p class="lede">Mobile-first wireframes (390px), built on the LBH brand system — Instrument Serif italic + Geist, cream/ink/pink/sage. Each concept answers the same question differently: <em>how do we lift the 8.4% cart-add rate without killing what already converts?</em> Open each file, flip between Home and PDP, and toggle the annotation notes off to feel it clean.</p>
+
+  <div class="shared">
+    <h2>What all three keep (the 6% DNA)</h2>
+    <p><b>Kept:</b> low free-shipping bar messaging · scarcity/virality voice · scent storytelling · trust row at decision point · sticky ATC · "the house" language · cheeky product-name humor with clean UI copy.</p>
+    <p><b>Added everywhere (currently missing on the live site):</b> real review infrastructure (stars + counts + verified attribution — the biggest gap for a blind-buy category) · Riddle-style contained one-tap upsell in the buy box · Cannoli as hero (it outsells the current hero 5×) · thoughtful motion: rAF video crossfades, word-by-word blur-in headlines, scroll blur-reveals, cart-count pop.</p>
+  </div>
+
+  <div class="concepts">
+    <a class="card" href="concept-a-one-thumb.html">
+      <div class="card__band" style="background:var(--ink)"></div>
+      <div class="card__body">
+        <span class="card__k">Concept A</span>
+        <h3>One-Thumb.</h3>
+        <p>Speed to purchase. The bestseller is buyable in the first viewport; quick-add on every card; express checkout under every ATC.</p>
+        <ul>
+          <li><b>Bet:</b> the leak is friction — cut taps, keep context</li>
+          <li><b>Path:</b> land → add → Shop Pay = 3 taps</li>
+          <li><b>Risk:</b> less room for brand theater</li>
+        </ul>
+        <span class="open">Open wireframe →</span>
+      </div>
+    </a>
+
+    <a class="card" href="concept-b-giftbox.html">
+      <div class="card__band" style="background:var(--sage)"></div>
+      <div class="card__body">
+        <span class="card__k">Concept B</span>
+        <h3>The Giftbox.</h3>
+        <p>Riddle Oil's contained-upsell pattern becomes the house pattern. Homepage sells named sets; PDP buy box carries a "Complete the ritual" card with live price math; cart keeps selling.</p>
+        <ul>
+          <li><b>Bet:</b> the money is AOV ($62.70 → $100+)</li>
+          <li><b>Path:</b> every buy moment carries one quiet upsell</li>
+          <li><b>Risk:</b> overdone bundling can feel salesy</li>
+        </ul>
+        <span class="open">Open wireframe →</span>
+      </div>
+    </a>
+
+    <a class="card" href="concept-c-scent-worlds.html">
+      <div class="card__band" style="background:var(--pink)"></div>
+      <div class="card__body">
+        <span class="card__k">Concept C</span>
+        <h3>Scent Worlds.</h3>
+        <p>Your explore.laurelbathhouse.com architecture, inside the store. Homepage is a portal of world cards; the PDP is a three-act story — notes as set pieces, craft callouts, one earned buy moment.</p>
+        <ul>
+          <li><b>Bet:</b> immersion converts cold traffic best</li>
+          <li><b>Path:</b> story → desire → single buy moment</li>
+          <li><b>Risk:</b> longer scroll before commerce</li>
+        </ul>
+        <span class="open">Open wireframe →</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="how">
+    <h2>How to read these</h2>
+    <p>These are wireframes for structure, hierarchy, and conversion logic — gradients stand in for photography/video, and the labeled tags mark where looping video with the rAF crossfade spec goes. Motion shown live (marquees, blur-reveals, price math, cart pops) is real; heavier motion (video crossfades, parallax) is annotated.</p>
+    <p>The likely end-state isn't one winner — it's a spine: A's buy-box speed + B's ritual upsell card + C's world PDPs for hero scents. Pick what feels right and we'll fuse, then build and A/B test against the current site.</p>
+  </div>
+</div>
+</body>
+</html>

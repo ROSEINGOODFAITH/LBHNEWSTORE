@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LBH Body Wash PDP — Wireframe v2 (playful + scientific)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600;700&display=swap">
+<style>
+  :root{--cream:#f5ecdc;--paper:#faf6ef;--ink:#2a2418;--pink:#e08a99;--sage:#6f8466;--gold:#e8c98a;--pour:#8ba3bd;--faint:rgba(42,36,24,.55);--rule:rgba(42,36,24,.14)}
+  *{box-sizing:border-box;margin:0}
+  body{background:#e9e2d2;font-family:Geist,sans-serif;color:var(--ink);display:flex;justify-content:center;gap:28px;padding:40px 16px;flex-wrap:wrap}
+  .phone{width:390px;background:var(--paper);border:1px solid var(--rule);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(42,36,24,.18)}
+  .annos{width:330px;font-size:13px;line-height:1.55}
+  .annos h2{font:italic 26px "Instrument Serif";margin-bottom:10px}
+  .annos .a{padding:10px 12px;border-left:2px solid var(--gold);background:#fff;margin-bottom:8px;border-radius:0 8px 8px 0}
+  .annos .a b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+  .annos .a.new{border-left-color:var(--pink)}
+  .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  section{padding:22px 18px;border-bottom:1px solid var(--rule);position:relative}
+  .tag{position:absolute;top:8px;right:10px;font-size:9px;letter-spacing:.1em;background:var(--gold);color:var(--ink);padding:2px 7px;border-radius:99px;font-weight:600;z-index:3}
+  .tag.new{background:var(--pink);color:#fff}
+  .ph{background:repeating-linear-gradient(45deg,#eee3cf,#eee3cf 8px,#f5eee0 8px,#f5eee0 16px);border:1px dashed var(--rule);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .bar{background:var(--ink);color:var(--cream);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
+  /* buy box */
+  .gallery{height:210px;margin:12px 0}
+  h1.title{font:italic 40px/1 "Instrument Serif"}
+  .ptype{font-size:11px;letter-spacing:.3em;text-transform:uppercase;margin:2px 0 6px}
+  .meta{font-size:12px;color:var(--faint);display:flex;gap:10px;align-items:center}
+  .meta .stars{color:var(--gold)}
+  .chips{display:flex;gap:6px;margin:10px 0;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+  .chips span{border:1px solid var(--rule);padding:4px 9px;border-radius:99px}
+  .swatches{display:flex;gap:12px;margin:12px 0}
+  .sw{width:52px;text-align:center;font:italic 11px "Instrument Serif"}
+  .sw i{display:block;width:48px;height:48px;border-radius:50%;background:#e8dcc4;border:1px solid var(--rule);margin-bottom:4px}
+  .sw.on i{border:2px solid var(--pink)}
+  .bundlelink{font-size:12px;margin:4px 0 10px}
+  .bundlelink u{text-decoration-color:var(--gold)}
+  .opt{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:#fff}
+  .opt.on{border:2px solid var(--ink);background:var(--cream)}
+  .opt .row{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+  .opt .sub{font-size:11.5px;color:var(--faint);margin-top:3px}
+  .opt select{font-size:11px;margin-top:6px;border:1px solid var(--rule);background:#fff;padding:3px 6px;border-radius:6px}
+  .save{background:var(--pink);color:#fff;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:600}
+  .atc{background:var(--ink);color:var(--cream);text-align:center;padding:16px;border-radius:12px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;margin-top:10px}
+  .micro{font-size:11px;color:var(--faint);text-align:center;margin-top:7px}
+  .trust{display:flex;justify-content:space-between;font-size:10.5px;color:var(--faint);margin-top:12px;gap:6px;text-align:center}
+  .duo{display:flex;gap:10px;border:1px solid var(--rule);border-radius:12px;padding:10px;margin-top:14px;align-items:center;background:#fff}
+  .duo .ph{width:52px;height:60px;flex:none}
+  .duo p{font-size:12px}.duo b{font-size:12px}
+  .duo .add{margin-left:auto;border:1px solid var(--ink);border-radius:99px;padding:6px 12px;font-size:11px;white-space:nowrap}
+  /* dark */
+  .dark{background:var(--ink);color:var(--cream)}
+  .dark .eyebrow{color:rgba(245,236,220,.5)}
+  .stats{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+  .stat b{font:700 52px/1 Geist;letter-spacing:-.02em}
+  .stat span{display:block;font-size:11.5px;color:rgba(245,236,220,.65);margin-top:2px;border-bottom:1px solid var(--gold);padding-bottom:10px}
+  /* seals */
+  .seals{display:flex;gap:10px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+  .seal{width:62px;height:62px;border:1px solid var(--ink);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:7.5px;text-align:center;letter-spacing:.08em;text-transform:uppercase;padding:5px;gap:2px}
+  .seal em{font-style:normal;font-size:15px}
+  .seal.gold{border:1.5px solid var(--gold)}
+  .acc{border-bottom:1px solid var(--rule);padding:12px 0;font-size:13px;display:flex;justify-content:space-between}
+  /* hybrid card */
+  .hybrid{border:1.5px solid var(--ink);border-radius:18px;background:#fff;overflow:hidden;margin-top:12px}
+  .hybrid .pill{background:var(--cream);margin:12px;border-radius:99px;text-align:center;font-size:12px;padding:9px 12px}
+  .hrow{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--rule);font-size:13px}
+  .hrow em{font-style:normal;font-size:18px;flex:none}
+  .hrow b{display:block;font-weight:600}
+  .hrow span{font-size:11px;color:var(--faint)}
+  /* smarter lather pour */
+  .pour{background:var(--pour);color:#fff;margin:14px -18px -22px;padding:20px 18px 30px;position:relative}
+  .pour h3{font:32px "Instrument Serif";color:var(--ink);margin-bottom:10px}
+  .pour .badges{display:flex;gap:8px;font-size:9.5px;font-weight:600;color:var(--ink);margin-bottom:14px}
+  .pour .badges span{display:flex;align-items:center;gap:4px}
+  .stream{position:absolute;left:50%;top:120px;bottom:20px;width:26px;transform:translateX(-50%);background:linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.35));border-radius:0 0 50% 50%;filter:blur(1px)}
+  .callout{position:relative;z-index:2;max-width:46%;font-size:11.5px;margin:34px 0;line-height:1.4}
+  .callout b{display:block;font-size:12.5px}
+  .callout.r{margin-left:auto;text-align:left}
+  .callout.l{text-align:right}
+  .callout span{color:rgba(255,255,255,.85)}
+  .pour .hint{position:relative;z-index:2;text-align:center;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:8px}
+  /* cinema */
+  .cinema{height:210px;margin:10px -18px -22px;position:relative}
+  .cinema .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--cream)}
+  .cinema .in em{font:italic 32px "Instrument Serif"}
+  .cinema .ph{height:100%;background:repeating-linear-gradient(45deg,#3a3226,#3a3226 8px,#453c2d 8px,#453c2d 16px);border:0;color:rgba(245,236,220,.4)}
+  /* vs table v2 */
+  .vswrap{margin:12px -18px -22px;position:relative;padding:20px 14px 26px;background:repeating-linear-gradient(45deg,#c8b89a,#c8b89a 10px,#d4c5a8 10px,#d4c5a8 20px)}
+  .vswrap .scene{position:absolute;top:6px;right:12px;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:rgba(42,36,24,.6)}
+  .vswrap h3{font:italic 26px/1.15 "Instrument Serif";margin-bottom:12px}
+  .vstable{display:flex;border:1.5px solid var(--ink);border-radius:14px;overflow:hidden;background:#f2efe8}
+  .vscol{flex:1;padding:0}
+  .vscol .hd{padding:10px 8px;text-align:center;font-size:11px;border-bottom:1.5px solid var(--ink)}
+  .vscol.them .hd{background:#eae7e0;font-weight:500}
+  .vscol.us{border-left:1.5px solid var(--ink)}
+  .vscol.us .hd{background:var(--cream);font:700 13px "Instrument Serif"}
+  .vscell{padding:9px 10px;font-size:11px;display:flex;gap:6px;align-items:flex-start;border-bottom:1px solid var(--rule);min-height:52px}
+  .vscell:last-child{border-bottom:0}
+  .x{color:#c0392b;font-weight:700}
+  .ck{color:var(--pink);font-weight:700}
+  /* rail */
+  .rail{display:flex;gap:10px;overflow:hidden;margin-top:12px}
+  .card{width:120px;flex:none}
+  .card .ph{height:120px;border-radius:10px}
+  .card p{font-size:11px;margin-top:5px}
+  .card .add{font-size:10px;border:1px solid var(--ink);border-radius:99px;padding:3px 9px;display:inline-block;margin-top:4px}
+  .lrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:12px 0;font-size:13px;gap:12px}
+  .lrow b{font-weight:600;white-space:nowrap}
+  .lrow span{color:var(--faint);text-align:right;font-size:12px}
+  .sticky{position:sticky;bottom:0;background:var(--ink);color:var(--cream);display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:12px}
+  .sticky .ph{width:34px;height:40px;border:0;background:#453c2d}
+  .sticky .b{margin-left:auto;background:var(--cream);color:var(--ink);border-radius:99px;padding:9px 16px;font-weight:600;font-size:11px;white-space:nowrap}
+  h3.sec{font:italic 24px "Instrument Serif";margin-top:4px}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="bar">Free US shipping over $29 · Subscribe &amp; save</div>
+
+  <!-- 1 BUY BOX -->
+  <section>
+    <span class="tag">1 · BUY BOX</span>
+    <div class="gallery ph">Gallery · slide 2 = lather/texture video</div>
+    <h1 class="title">Mourning Wood</h1>
+    <div class="ptype">Hybrid Skincare Body Wash · 14 oz</div>
+    <div class="meta"><span class="stars">★★★★★</span><span>Klaviyo stars + count</span></div>
+    <div class="chips"><span>Oud Wood</span><span>Black Rose</span><span>Cedar</span></div>
+    <div class="swatches">
+      <div class="sw on"><i></i>Mourning<br>Wood</div>
+      <div class="sw"><i></i>Cuffed</div>
+      <div class="sw"><i></i>Nudie</div>
+      <div class="sw"><i></i>Araki-40</div>
+    </div>
+    <p class="bundlelink">🧴🧴 <u>Save with the 2-pack bundle — ships free</u></p>
+    <div class="opt on">
+      <div class="row"><span>Subscribe &amp; Save <span class="save">live %</span></span><span>$·live</span></div>
+      <div class="sub">Skip, pause, or cancel anytime</div>
+      <select><option>Delivery frequency ▾ (from Seal)</option></select>
+    </div>
+    <div class="opt">
+      <div class="row"><span>One-time</span><span>$·live</span></div>
+    </div>
+    <div class="atc">Add to Cart — $·live</div>
+    <p class="micro">Cancel anytime, no login maze · Free 30-day returns</p>
+    <div class="trust"><span>🚚 Free ship $29+</span><span>🥥 Coconut-derived clean</span><span>🌴 Made in Los Angeles</span></div>
+    <div class="duo">
+      <div class="ph"></div>
+      <div><b>Complete the scent</b><p>Mourning Wood EDP — layered</p></div>
+      <div class="add">+ Add</div>
+    </div>
+  </section>
+
+  <!-- 2 PROOF -->
+  <section class="dark">
+    <span class="tag">2 · PROOF</span>
+    <span class="eyebrow">Third-party dermatologist tested</span>
+    <div class="stats">
+      <div class="stat"><b>2.9×</b><span>reduction in inflammation, redness &amp; excess oil</span></div>
+      <div class="stat"><b>97%</b><span>said their skin felt clearer</span></div>
+      <div class="stat"><b>80%</b><span>noticed the scent still lingering</span></div>
+    </div>
+  </section>
+
+  <!-- 3 CRAFT + POUR REVEAL (blended) -->
+  <section style="padding-bottom:0">
+    <span class="tag new">3 · CRAFT + POUR</span>
+    <span class="eyebrow">Twelve ingredients. That's the whole list.</span>
+    <div class="seals">
+      <div class="seal gold"><em>✦</em>Clairscent inside</div>
+      <div class="seal"><em>🌿</em>EWG Verified</div>
+      <div class="seal"><em>📱</em>Yuka rated</div>
+      <div class="seal"><em>🐰</em>Vegan cruelty-free</div>
+      <div class="seal"><em>🌴</em>Made in LA</div>
+      <div class="seal"><em>🔬</em>Derm tested</div>
+    </div>
+    <div class="pour" style="margin-top:16px">
+      <h3>Enter A Smarter Lather</h3>
+      <div class="badges"><span>◼ EWG / Yuka rated</span><span>♡ Odor killers</span><span>⊘ No disruptors</span></div>
+      <div class="stream"></div>
+      <div class="callout l"><b>PH Balancers</b><span>keep a healthy skin barrier</span></div>
+      <div class="callout r"><b>Coconut Cleansers</b><span>hydration that mirrors skin's own moisture system</span></div>
+      <div class="callout l"><b>Fatty Acid Water</b><span>coconut-derived hydration that soothes skin</span></div>
+      <div class="callout r"><b>Multi-Oil Complex</b><span>silky blend that wraps skin in deep moisture</span></div>
+      <div class="callout l"><b>Niacinamide</b><span>refine, restore, reveal smoother skin with every wash</span></div>
+      <div class="callout r"><b>Gluconolactone (PHA)</b><span>the gentlest exfoliating acid</span></div>
+      <div class="hint">↓ callouts fade in as the pour scrolls ↓</div>
+      <div style="background:var(--paper);color:var(--ink);margin:20px -18px 0;padding:6px 18px 14px">
+        <div class="acc">Every ingredient, explained <span>+</span></div>
+        <div class="acc">How to use <span>+</span></div>
+        <div class="acc" style="border-bottom:0">Shipping &amp; returns <span>+</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 HYBRID CALLOUT -->
+  <section style="background:var(--cream)">
+    <span class="tag new">4 · HYBRID</span>
+    <h3 class="sec" style="font-size:27px">Laurel Bath House's Revolutionary <u style="text-decoration-color:var(--pink)">Hybrid</u> Body Wash.</h3>
+    <div class="hybrid">
+      <div class="pill">Designed and engineered to ensure the very best clean.</div>
+      <div class="hrow"><em>💧</em><div><b>Skincare-Infused Formula</b><span>for healthier skin</span></div></div>
+      <div class="hrow"><em>⚖️</em><div><b>PH-Balanced Cleansing</b><span>no harsh stripping</span></div></div>
+      <div class="hrow"><em>🤌</em><div><b>Clean, Natural Ingredients</b><span>ethical &amp; locally made</span></div></div>
+      <div class="hrow"><em>♻️</em><div><b>Sophisticated scent experiences</b><span>with a fun, irreverent personality</span></div></div>
+      <div class="hrow"><em>⚡</em><div><b>Premium Quality</b><span>for an accessible price</span></div></div>
+    </div>
+  </section>
+
+  <!-- 5 CLAIRSCENT -->
+  <section class="dark">
+    <span class="tag">5 · CLAIRSCENT</span>
+    <span class="eyebrow">Proprietary technology</span>
+    <h3 class="sec" style="color:var(--cream)">Meet Clairscent.</h3>
+    <p style="font-size:12.5px;color:rgba(245,236,220,.7);margin-top:8px">Bio-based odor-eating technology — eliminates odor-causing molecules naturally. The same tech powers our deodorant.</p>
+    <div class="ph" style="height:90px;margin-top:12px;background:#453c2d;border-color:rgba(245,236,220,.2)">molecule GIF</div>
+  </section>
+
+  <!-- 7 CINEMA + SCENT -->
+  <section>
+    <span class="tag">6 · THE SCENT</span>
+    <div class="cinema"><div class="ph"></div><div class="in"><em>Slower. Darker. Seductive.</em><span class="eyebrow" style="color:rgba(245,236,220,.6);margin-top:6px">Top · Heart · Base accordion below</span></div></div>
+  </section>
+
+  <!-- 8 US VS THEM v2 -->
+  <section style="padding-bottom:0">
+    <span class="tag new">7 · US VS THEM</span>
+    <div class="vswrap">
+      <span class="scene">bg: Laurel hills sign photo</span>
+      <h3>Toss the junk.<br>It's time to do more with less.</h3>
+      <div class="vstable">
+        <div class="vscol them">
+          <div class="hd">Traditional Body Wash</div>
+          <div class="vscell"><span class="x">✕</span>Harsh detergents that strip skin</div>
+          <div class="vscell"><span class="x">✕</span>Synthetic scents, generic smell</div>
+          <div class="vscell"><span class="x">✕</span>Cheapest ingredients + no ethics</div>
+          <div class="vscell"><span class="x">✕</span>Unverified claims</div>
+          <div class="vscell"><span class="x">✕</span>Boring</div>
+        </div>
+        <div class="vscol us">
+          <div class="hd">[ Laurel Bath House ]</div>
+          <div class="vscell"><span class="ck">✔</span>Gentle coconut surfactants, pH-balanced</div>
+          <div class="vscell"><span class="ck">✔</span>Fine-fragrance blends, niche perfumery</div>
+          <div class="vscell"><span class="ck">✔</span>Made in LA, small-batch craft</div>
+          <div class="vscell"><span class="ck">✔</span>Third-party dermatologist tested</div>
+          <div class="vscell"><span class="ck">✔</span>Makes showers fun</div>
+        </div>
+      </div>
+      <div class="atc" style="margin-top:14px">Add to Cart — $·live</div>
+    </div>
+  </section>
+
+  <!-- 9 REVIEWS -->
+  <section>
+    <span class="tag">8 · REVIEWS</span>
+    <h3 class="sec">The reviews are <em style="font-family:'Instrument Serif'">in.</em></h3>
+    <div class="ph" style="height:100px;margin-top:10px">Klaviyo reviews widget</div>
+  </section>
+
+  <!-- 10 RITUAL RAIL -->
+  <section>
+    <span class="tag">9 · UPSELL</span>
+    <span class="eyebrow">Complete the ritual</span>
+    <div class="rail">
+      <div class="card"><div class="ph"></div><p><b>EDP</b> · same scent</p><div class="add">+ Add · $·live</div></div>
+      <div class="card"><div class="ph"></div><p><b>Deodorant</b></p><div class="add">+ Add · $·live</div></div>
+      <div class="card"><div class="ph"></div><p><b>Body Cream</b></p><div class="add">+ Add · $·live</div></div>
+    </div>
+  </section>
+
+  <!-- 11 SAFETY NET -->
+  <section>
+    <span class="tag">10 · SAFETY NET</span>
+    <div class="duo">
+      <div class="ph"></div>
+      <div><b>Can't pick a scent?</b><p>Samplers — try the house</p></div>
+      <div class="add">Shop</div>
+    </div>
+    <div class="acc" style="margin-top:10px">FAQ — skin types, daily use, returns <span>+</span></div>
+  </section>
+
+  <div class="sticky"><div class="ph"></div><div><b>Mourning Wood</b> · Sub</div><div class="b">Add — $·live</div></div>
+</div>
+
+<div class="annos">
+  <h2>v2 — playful, still scientific</h2>
+  <div class="a new"><b>3 · Craft + Pour (blended)</b>One complete ingredient chapter: seals row ("Twelve ingredients" + EWG/Yuka/Clairscent stamps) opens straight into the "Enter A Smarter Lather" pour — callouts fade in left/right as the stream scrolls (IntersectionObserver, same Reveal motion as fragrance pages) — and lands on the INCI/how-to accordions. Seals = the promise, pour = the proof, accordions = the receipts. "Sodium OS" renamed → "Coconut Cleansers"; PHA added.</div>
+  <div class="a new"><b>4 · Hybrid callout (new)</b>"Revolutionary Hybrid Body Wash" card ported from explore: rounded card, cream pill intro, 5 rows with playful icons (color emoji-style like your Framer page). Product type line in the buy box now reads "HYBRID SKINCARE BODY WASH."</div>
+  <div class="a new"><b>8 · Us vs them v2</b>Now a real two-column stamped table over the Laurel hills sign photo (from your explore page): red ✕ column vs pink ✔ column, cream serif header "[ Laurel Bath House ]". Much more grab; rows unchanged (all sourced claims).</div>
+  <div class="a"><b>Playfulness layer</b>Icons throughout: trust bullets (🚚🥥🌴), seals get small pictograms, 2-pack link gets 🧴🧴. Rule: emoji/icons live in sans "science" zones only — never inside serif scent moments, so trust reads intact.</div>
+  <div class="a"><b>Order per your note</b>Craft (seals + "Twelve ingredients") moved up to #3 with EWG Verified + Yuka added. Everything else bumped down.</div>
+  <div class="a"><b>Seal answer</b>Live plans found: Monthly 16% / Every-2-Months 12% (no 20% plan exists — bump it in Seal if you want 20%; page reads live values either way). Araki 40 + pack bundles have no plan attached yet → sub card won't show there until you add them in Seal.</div>
+  <div class="a"><b>Packs answer</b>Your 2/3-packs are separate bundle products — buy box links them as the "Save with the 2-pack" line + tiles. Variants would be cleaner long-term; template supports both, so migrate whenever without code changes.</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LBH Wireframe — Concept A: One-Thumb</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a2418; --cream:#f5ecdc; --cream-deep:#ede0c8; --pink:#e08a99;
+    --sage:#6f8466; --paper:#faf6ef;
+    --muted:rgba(42,36,24,.55); --faint:rgba(42,36,24,.35); --border:rgba(42,36,24,.12);
+    --serif:'Instrument Serif',Georgia,serif; --sans:'Geist',-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#1c1811;font-family:var(--sans);color:var(--ink);min-height:100dvh}
+
+  /* ---------- review chrome ---------- */
+  .chrome{position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#1c1811;color:var(--cream);flex-wrap:wrap}
+  .chrome h1{font:italic 400 22px/1.1 var(--serif);letter-spacing:-.02em;margin-right:auto}
+  .chrome h1 span{color:var(--pink)}
+  .seg{display:flex;border:1px solid rgba(245,236,220,.3);border-radius:999px;overflow:hidden}
+  .seg button{background:none;border:0;color:var(--cream);font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;cursor:pointer;min-height:40px}
+  .seg button.on{background:var(--cream);color:var(--ink)}
+  .notes-toggle{background:none;border:1px dashed var(--pink);color:var(--pink);border-radius:999px;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;cursor:pointer;min-height:40px}
+  .notes-toggle.on{background:var(--pink);color:#1c1811;border-style:solid}
+  .stage{display:flex;justify-content:center;padding:24px 0 64px}
+  .phone{width:100%;max-width:400px;background:var(--cream);min-height:100dvh;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+  @media(min-width:520px){.phone{border-radius:40px;border:6px solid #0d0b07;min-height:auto;overflow:hidden}}
+  .screen{display:none}
+  .screen.on{display:block}
+
+  /* ---------- annotations ---------- */
+  .note{display:none;margin:0;padding:12px 16px;background:#241f15;color:#e8dfc9;font:400 12px/1.55 var(--sans);border-left:3px solid var(--pink)}
+  .note b{color:var(--pink);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:3px}
+  body.notes-on .note{display:block}
+
+  /* ---------- shared site styles ---------- */
+  .marquee{overflow:hidden;background:var(--ink);color:var(--cream)}
+  .marquee__track{display:flex;gap:48px;white-space:nowrap;padding:9px 0;font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;animation:mq 22s linear infinite;width:max-content}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--cream);position:relative;z-index:5;border-bottom:1px solid var(--border)}
+  .nav__logo{font:italic 400 21px/1 var(--serif)}
+  .nav__icons{display:flex;gap:16px;align-items:center;font-size:11px;letter-spacing:.1em}
+  .cart-pill{border:1px solid var(--ink);border-radius:999px;padding:8px 14px;font:600 11px/1 var(--sans);min-height:36px;display:inline-flex;align-items:center;gap:6px;background:var(--paper)}
+  .cart-pill em{font-style:normal;background:var(--ink);color:var(--cream);border-radius:999px;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .cart-pill em.pop{transform:scale(1.45)}
+  .eyebrow{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:0;width:100%;transition:transform .12s ease}
+  .btn:active{transform:scale(.98)}
+  .btn--ink{background:var(--ink);color:var(--cream)}
+  .btn--ghost{background:none;border:1px solid var(--ink);color:var(--ink)}
+  .reveal{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+  .reveal.in{opacity:1;transform:none;filter:none}
+
+  /* ---------- HOME ---------- */
+  .hero{position:relative;background:linear-gradient(165deg,#7a9e65 0%,#d4c9a8 78%);padding:26px 20px 24px;overflow:hidden}
+  .hero__art{position:relative;height:300px;display:flex;align-items:center;justify-content:center}
+  .bottle{width:120px;height:220px;background:linear-gradient(170deg,#c0392b,#8e2a20);border-radius:60px 60px 44px 44px;position:relative;box-shadow:0 30px 50px rgba(42,36,24,.3);animation:float 7s ease-in-out infinite}
+  .bottle::before{content:"";position:absolute;top:-38px;left:50%;transform:translateX(-50%);width:64px;height:64px;background:linear-gradient(170deg,#c0392b,#992d22);border-radius:50%}
+  .bottle::after{content:"";position:absolute;top:24px;left:22px;width:14px;height:80px;background:rgba(255,255,255,.35);border-radius:99px;filter:blur(2px)}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+  .media-tag{position:absolute;top:10px;right:10px;background:rgba(42,36,24,.75);color:var(--cream);font:500 8px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:4px;max-width:150px}
+  .hero__proof{display:inline-flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font:500 11px/1 var(--sans)}
+  .hero__proof b{color:var(--ink)}
+  .hero h2{font:italic 400 44px/.95 var(--serif);letter-spacing:-.03em;margin:14px 0 6px}
+  .hero p.tag{font:italic 400 17px/1.3 var(--serif);color:rgba(42,36,24,.75);max-width:30ch}
+  .hero__buy{margin-top:18px;background:var(--paper);border-radius:18px;padding:14px;box-shadow:0 16px 40px rgba(42,36,24,.18)}
+  .hero__buyrow{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+  .hero__buyrow .name{font:italic 400 19px/1 var(--serif)}
+  .hero__buyrow .price{font:italic 400 19px/1 var(--serif)}
+  .hero__meta{font:500 9px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .trust-strip{display:flex;justify-content:center;gap:14px;padding:12px 16px;font:500 9px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--cream);border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .rail{padding:28px 0 8px;background:var(--cream)}
+  .rail__head{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px;margin-bottom:14px}
+  .rail__head h3{font:italic 400 28px/1 var(--serif);letter-spacing:-.02em}
+  .rail__head a{font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+  .rail__scroll{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 20px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .rail__scroll::-webkit-scrollbar{display:none}
+  .pcard{flex:0 0 218px;scroll-snap-align:start;background:var(--paper);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+  .pcard__art{aspect-ratio:4/5;position:relative;display:flex;align-items:flex-end;padding:10px}
+  .pcard__art .sticker{background:var(--pink);color:#fff;font:600 8px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+  .pcard__info{padding:14px 14px 16px}
+  .pcard__name{font:italic 400 21px/1 var(--serif)}
+  .pcard__notes{font:400 10px/1.5 var(--sans);color:var(--faint);margin:5px 0 10px}
+  .pcard__row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .pcard__price{font:italic 400 17px/1 var(--serif)}
+  .qadd{min-height:40px;min-width:104px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s}
+  .qadd.added{background:var(--sage);border-color:var(--sage)}
+  .art-cannoli{background:linear-gradient(160deg,#7a9e65,#d4c9a8)}
+  .art-emochi{background:linear-gradient(160deg,#f0dce8,#d4b8d4)}
+  .art-apres{background:linear-gradient(160deg,#d8e8f0,#a8c4d8)}
+  .art-notvanilla{background:linear-gradient(160deg,#e8dcc8,#b89d78)}
+  .art-wash{background:linear-gradient(160deg,#5c4438,#a3705c)}
+  .art-deo{background:linear-gradient(160deg,#c8d4c0,#8ba382)}
+  .disc{margin:20px;background:var(--ink);color:var(--cream);border-radius:22px;padding:24px 20px;position:relative;overflow:hidden}
+  .disc .eyebrow{color:var(--pink)}
+  .disc h3{font:italic 400 30px/1.05 var(--serif);letter-spacing:-.02em;margin:10px 0 8px}
+  .disc p{font:400 13px/1.55 var(--sans);color:rgba(245,236,220,.75);max-width:32ch;margin-bottom:16px}
+  .disc .btn{background:var(--cream);color:var(--ink)}
+  .duo{padding:8px 20px 28px;background:var(--cream)}
+  .duo h3{font:italic 400 28px/1.05 var(--serif);margin:20px 0 4px}
+  .duo>p{font:400 12px/1.5 var(--sans);color:var(--muted);margin-bottom:14px;max-width:36ch}
+  .duo__grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .duo__cell{background:var(--paper);border:1px solid var(--border);border-radius:18px;overflow:hidden}
+  .duo__cell .pcard__art{aspect-ratio:1/1}
+  .reviews{background:var(--paper);padding:28px 20px;border-top:1px solid var(--border)}
+  .reviews h3{font:italic 400 26px/1.1 var(--serif);margin-bottom:14px}
+  .rev{border-top:1px solid var(--border);padding:14px 0}
+  .rev p{font:italic 400 15px/1.45 var(--serif)}
+  .rev span{display:block;font:500 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+  .stars{color:var(--pink);letter-spacing:2px;font-size:12px}
+
+  /* ---------- PDP ---------- */
+  .pdp__media{position:relative;background:linear-gradient(165deg,#7a9e65,#d4c9a8);height:380px;display:flex;align-items:center;justify-content:center}
+  .pdp__body{padding:20px 20px 120px;background:var(--cream)}
+  .pdp__title-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .pdp h2{font:italic 400 38px/1 var(--serif);letter-spacing:-.02em}
+  .pdp .price{font:italic 400 26px/1 var(--serif)}
+  .pdp__meta{font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:8px 0 4px}
+  .pdp__rating{display:flex;align-items:center;gap:8px;font:500 12px/1 var(--sans);margin:10px 0 4px}
+  .pdp__rating u{text-decoration:underline;text-underline-offset:3px;color:var(--muted)}
+  .pdp__tagline{font:italic 400 17px/1.4 var(--serif);color:rgba(42,36,24,.75);margin:10px 0 16px}
+  .notes-row{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .chip{border:1px solid var(--border);background:var(--paper);border-radius:999px;padding:8px 13px;font:500 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .upsell{display:flex;align-items:center;gap:12px;border:1px solid rgba(42,36,24,.25);background:var(--paper);border-radius:12px;min-height:62px;padding:9px 14px;margin-bottom:10px;cursor:pointer;user-select:none}
+  .upsell__thumb{width:42px;height:42px;border-radius:8px;flex:0 0 42px}
+  .upsell__label{font:400 13px/1.3 var(--sans);flex:1}
+  .upsell__label small{display:block;font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+  .upsell__price{font:600 13px/1 var(--sans);white-space:nowrap}
+  .upsell input{width:20px;height:20px;accent-color:var(--ink)}
+  .sub-row{display:flex;gap:8px;margin:2px 0 14px}
+  .sub-opt{flex:1;border:1px solid var(--border);border-radius:12px;padding:12px;font:400 11px/1.4 var(--sans);cursor:pointer;background:var(--paper)}
+  .sub-opt b{display:block;font-weight:600;font-size:12px}
+  .sub-opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .trust-mini{display:flex;justify-content:space-between;gap:6px;margin:14px 0 22px;font:500 8.5px/1.35 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .edu{border-top:1px solid var(--border);padding-top:22px;margin-top:4px}
+  .edu h3{font:italic 400 26px/1.1 var(--serif);margin-bottom:12px}
+  .pyr{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+  .pyr__row{display:flex;align-items:center;gap:12px;background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+  .pyr__dot{width:34px;height:34px;border-radius:50%;flex:0 0 34px}
+  .pyr__row b{font:italic 400 17px/1 var(--serif);font-weight:400;display:block}
+  .pyr__row span{font:400 10px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .sticky-atc{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:50;transform:translateY(110%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .sticky-atc.show{transform:none}
+  @media(min-width:520px){.sticky-atc{position:absolute;border-radius:0 0 34px 34px}}
+  .sticky-atc .p{font:italic 400 17px/1 var(--serif);white-space:nowrap}
+  .sticky-atc .btn{min-height:48px}
+</style>
+</head>
+<body class="notes-on">
+
+<div class="chrome">
+  <h1>Concept A — <span>One-Thumb</span></h1>
+  <div class="seg">
+    <button class="on" data-screen="home">Home</button>
+    <button data-screen="pdp">PDP</button>
+  </div>
+  <button class="notes-toggle on" id="notesBtn">Notes: On</button>
+</div>
+
+<div class="stage"><div class="phone">
+
+<!-- ================= HOME ================= -->
+<div class="screen on" id="home">
+
+  <div class="marquee"><div class="marquee__track">
+    <span>Free US shipping over $29</span><span>4.9 ★ from 12,000+ orders</span><span>Hand-filled in Los Angeles</span><span>Free US shipping over $29</span><span>4.9 ★ from 12,000+ orders</span><span>Hand-filled in Los Angeles</span>
+  </div></div>
+
+  <nav class="nav">
+    <span style="font:500 11px/1 var(--sans);letter-spacing:.1em">MENU</span>
+    <span class="nav__logo">Laurel Bath House</span>
+    <button class="cart-pill" data-cart>Cart <em id="cartCountA">0</em></button>
+  </nav>
+
+  <div class="note"><b>Thesis</b>Cart-add rate is the leak (8.4%). Concept A makes the #1 bestseller buyable in the first viewport and puts quick-add on every card. Zero clicks wasted: land → add → express checkout = 3 taps.</div>
+
+  <section class="hero">
+    <div class="hero__art">
+      <div class="bottle"></div>
+      <div class="media-tag">Looping product video · rAF crossfade, 0.5s fade, no hard loop</div>
+    </div>
+    <span class="hero__proof">★★★★★&nbsp; <b>4.9</b>&nbsp;· 12,000+ orders · 45% repeat</span>
+    <h2>Cannoli.</h2>
+    <p class="tag">The scent of an ’80s NYC pastry shop. Our No. 1, by a mile.</p>
+    <div class="hero__buy reveal">
+      <div class="hero__buyrow"><span class="name">Cannoli Eau de Parfum</span><span class="price">$90</span></div>
+      <div class="hero__meta">EDP · 50ml · Sicilian Lemon · Cinnamon Milk · Pistachio</div>
+      <button class="btn btn--ink" data-add>Add to cart</button>
+    </div>
+  </section>
+
+  <div class="note"><b>Buy-in-hero</b>The bestseller sells itself — validation (stars + order count) sits directly above the buy card, price is visible pre-tap, and ATC is above the fold on a 390px screen. Word-by-word blur-in on "Cannoli.", buy card rises with a soft blur-reveal at 0.4s.</div>
+
+  <div class="trust-strip"><span>Vegan</span><span>·</span><span>Phthalate-free</span><span>·</span><span>30-day returns</span><span>·</span><span>Made in LA</span></div>
+
+  <section class="rail">
+    <div class="rail__head"><h3>Trending <em style="font-style:italic">now.</em></h3><a href="#">All →</a></div>
+    <div class="rail__scroll">
+      <article class="pcard reveal">
+        <div class="pcard__art art-emochi"><span class="sticker">★ No. 2</span></div>
+        <div class="pcard__info">
+          <div class="pcard__name">E-Mochi</div>
+          <div class="pcard__notes">Mochi Rice · White Tea · Sandalwood</div>
+          <div class="pcard__row"><span class="pcard__price">$90</span><button class="qadd" data-add>Quick add</button></div>
+        </div>
+      </article>
+      <article class="pcard reveal">
+        <div class="pcard__art art-apres"><span class="sticker">★ No. 3</span></div>
+        <div class="pcard__info">
+          <div class="pcard__name">Après Ski</div>
+          <div class="pcard__notes">Whiskey &amp; Clove · Cold Musk · Cherry</div>
+          <div class="pcard__row"><span class="pcard__price">$90</span><button class="qadd" data-add>Quick add</button></div>
+        </div>
+      </article>
+      <article class="pcard reveal">
+        <div class="pcard__art art-notvanilla"><span class="sticker">Cult fave</span></div>
+        <div class="pcard__info">
+          <div class="pcard__name">Not Vanilla</div>
+          <div class="pcard__notes">Anything but ordinary</div>
+          <div class="pcard__row"><span class="pcard__price">$90</span><button class="qadd" data-add>Quick add</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="note"><b>Quick-add everywhere</b>Cards carry price + one-tap add — no PDP detour required for people who already know what they want (returning buyers go direct-to-product; this catches them on Home too). Button morphs to sage "Added ✓" and the cart pill count pops — feedback without a drawer interrupting the scroll.</div>
+
+  <section class="disc">
+    <span class="eyebrow">★ Try before you commit ★</span>
+    <h3>The whole house, $25.</h3>
+    <p>Three 2ml vials + a $20 credit toward your full size. Effectively five bucks.</p>
+    <button class="btn" data-add>Get the Discovery Set · $25</button>
+  </section>
+
+  <div class="note"><b>Risk reversal, one tap</b>Discovery Set is the de-risking layer for undecided first-timers — placed right after product exposure, still buyable in one tap. Dark block = highest-contrast moment on the page, earns attention without motion tricks.</div>
+
+  <section class="duo">
+    <h3>Wear it. <em>Then live in it.</em></h3>
+    <p>The scents you love, in the shower and under your arms.</p>
+    <div class="duo__grid">
+      <article class="duo__cell reveal">
+        <div class="pcard__art art-wash"><span class="sticker" style="background:var(--sage)">Hero product</span></div>
+        <div class="pcard__info">
+          <div class="pcard__name" style="font-size:18px">Body Wash</div>
+          <div class="pcard__notes">The viral one. 4 scents.</div>
+          <div class="pcard__row"><span class="pcard__price">$32</span><button class="qadd" data-add style="min-width:80px">Add</button></div>
+        </div>
+      </article>
+      <article class="duo__cell reveal">
+        <div class="pcard__art art-deo"></div>
+        <div class="pcard__info">
+          <div class="pcard__name" style="font-size:18px">Serum Deo</div>
+          <div class="pcard__notes">Solid serum. 3 scents.</div>
+          <div class="pcard__row"><span class="pcard__price">$28</span><button class="qadd" data-add style="min-width:80px">Add</button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="note"><b>Category ladder</b>Fragrance leads; Body Wash (the repeat-purchase engine) + Deodorant sit one scroll below with the same quick-add pattern. LTV products never more than one thumb-flick from any entry point.</div>
+
+  <section class="reviews">
+    <h3>12,000 orders in. <em>The reviews are in.</em></h3>
+    <div class="rev"><span class="stars">★★★★★</span><p>"Cannoli is truly one of the best scents I own."</p><span>Arivas L. · Verified · Cannoli EDP</span></div>
+    <div class="rev"><span class="stars">★★★★★</span><p>"Sold out for 2 months. Worth the wait."</p><span>Steph H. · Verified · Body Wash</span></div>
+  </section>
+
+  <div class="note"><b>Kept from the current 6%</b>Scarcity/virality voice, sticky free-shipping message, scent storytelling, and the trust row — all retained. Added what's missing: real star ratings with verified attribution (the live site has zero review infrastructure — biggest lever for a blind-buy category).</div>
+
+</div>
+
+<!-- ================= PDP ================= -->
+<div class="screen" id="pdp">
+
+  <div class="marquee"><div class="marquee__track">
+    <span>Free US shipping over $29</span><span>4.9 ★ from 12,000+ orders</span><span>Hand-filled in Los Angeles</span><span>Free US shipping over $29</span><span>4.9 ★ from 12,000+ orders</span><span>Hand-filled in Los Angeles</span>
+  </div></div>
+
+  <nav class="nav">
+    <span style="font:500 11px/1 var(--sans);letter-spacing:.1em">← BACK</span>
+    <span class="nav__logo">LBH</span>
+    <button class="cart-pill" data-cart>Cart <em id="cartCountB">0</em></button>
+  </nav>
+
+  <div class="pdp">
+    <div class="pdp__media">
+      <div class="bottle"></div>
+      <div class="media-tag">Gallery: product video first, then stills · swipe · crossfade spec</div>
+    </div>
+
+    <div class="pdp__body">
+      <div class="pdp__rating"><span class="stars">★★★★★</span><b>4.9</b><u>2,113 reviews</u></div>
+      <div class="pdp__title-row"><h2>Cannoli</h2><span class="price" id="pdpPrice">$90</span></div>
+      <div class="pdp__meta">Eau de Parfum · 50ml · Chapter 06</div>
+      <p class="pdp__tagline">A pastry for adults — Little Italy, 1970-something. Family, loyalty, and a willingness to settle the score.</p>
+      <div class="notes-row"><span class="chip">Sicilian Lemon</span><span class="chip">Cinnamon Milk</span><span class="chip">Pistachio</span></div>
+
+      <div class="note"><b>Decision stack, one screen</b>Everything a buyer needs before committing fits above the ATC: validation (4.9 · 2,113), price, scent shorthand, and one contained upsell. No accordions to open, nothing to hunt for.</div>
+
+      <label class="upsell">
+        <div class="upsell__thumb art-wash"></div>
+        <div class="upsell__label">Add Cannoli Body Wash<small>Same scent · shower version</small></div>
+        <span class="upsell__price">+$26</span>
+        <input type="checkbox" id="upsellA">
+      </label>
+
+      <div class="note"><b>Riddle Oil pattern</b>The only bordered, image-bearing card in the buy box — highest-contrast <i>shape</i> in the section, quiet typography so it never competes with ATC. One tap, price delta only ($26 bundled vs $32 alone), ATC price updates live below.</div>
+
+      <div class="sub-row">
+        <div class="sub-opt on" data-sub="one"><b>One-time · $90</b>Ships within 12 hours</div>
+        <div class="sub-opt" data-sub="sub"><b>Subscribe · $76.50</b>Every 90 days · save 15% · cancel anytime</div>
+      </div>
+
+      <button class="btn btn--ink" id="pdpAtc" data-add>Add to cart — $90</button>
+      <div style="margin-top:8px"><button class="btn" style="background:#5a31f4;color:#fff">Buy now · Shop&nbsp;Pay</button></div>
+
+      <div class="note"><b>Express lane</b>Shop Pay / one-click sits directly under ATC — impulse buyers skip the cart entirely. Checkout-to-purchase already converts at ~38%; this shortens the path to it.</div>
+
+      <div class="trust-mini"><span>Free ship $29+</span><span>30-day returns</span><span>Vegan · cruelty-free</span><span>Ships in 12h</span></div>
+
+      <div class="edu">
+        <h3>What you'll smell.</h3>
+        <div class="pyr">
+          <div class="pyr__row"><div class="pyr__dot" style="background:linear-gradient(140deg,#f2e28a,#d8b74a)"></div><div><b>Sicilian Lemon</b><span>First 15 min · bright, sugared</span></div></div>
+          <div class="pyr__row"><div class="pyr__dot" style="background:linear-gradient(140deg,#e8cdb0,#c49a6c)"></div><div><b>Cinnamon Milk</b><span>The heart · warm, edible</span></div></div>
+          <div class="pyr__row"><div class="pyr__dot" style="background:linear-gradient(140deg,#b5c49a,#7a9e65)"></div><div><b>Pistachio</b><span>Dry-down · what lingers on skin</span></div></div>
+        </div>
+        <h3>Why it wears longer.</h3>
+        <p style="font:400 13px/1.6 var(--sans);color:var(--muted);max-width:38ch;margin-bottom:16px">Givaudan natural oils, 19 iterations, hand-filled in Los Angeles. No stabilizers — the scent evolves on skin instead of sitting on top of it.</p>
+      </div>
+
+      <div class="note"><b>Education, not buried</b>Notes pyramid and craftsmanship are open sections with visual anchors — never accordions. Kept tight on Concept A (speed is the priority); Concept C blows this out fully. Rows blur-reveal on scroll.</div>
+    </div>
+
+    <div class="sticky-atc" id="stickyAtc">
+      <span class="p" id="stickyPrice">$90</span>
+      <button class="btn btn--ink" data-add style="flex:1">Add to cart</button>
+    </div>
+  </div>
+</div>
+
+</div></div>
+
+<script>
+  // chrome
+  const screens={home:document.getElementById('home'),pdp:document.getElementById('pdp')};
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    Object.values(screens).forEach(s=>s.classList.remove('on'));screens[b.dataset.screen].classList.add('on');
+    window.scrollTo({top:0});
+  }));
+  const nb=document.getElementById('notesBtn');
+  nb.addEventListener('click',()=>{document.body.classList.toggle('notes-on');nb.classList.toggle('on');nb.textContent='Notes: '+(document.body.classList.contains('notes-on')?'On':'Off');});
+
+  // cart
+  let count=0;
+  function bump(){count++;document.querySelectorAll('.cart-pill em').forEach(e=>{e.textContent=count;e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),320)});}
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+    bump();
+    if(b.classList.contains('qadd')){const t=b.textContent;b.classList.add('added');b.textContent='Added ✓';setTimeout(()=>{b.classList.remove('added');b.textContent=t},1600);}
+  }));
+
+  // upsell price math
+  const upsell=document.getElementById('upsellA'),atc=document.getElementById('pdpAtc'),
+        pdpPrice=document.getElementById('pdpPrice'),sticky=document.getElementById('stickyPrice');
+  let base=90;
+  function price(){const t=base+(upsell.checked?26:0);atc.textContent=`Add to cart — $${t}`;sticky.textContent=`$${t}`;pdpPrice.textContent=`$${base}`;}
+  upsell.addEventListener('change',price);
+  document.querySelectorAll('.sub-opt').forEach(o=>o.addEventListener('click',()=>{
+    document.querySelectorAll('.sub-opt').forEach(x=>x.classList.remove('on'));o.classList.add('on');
+    base=o.dataset.sub==='sub'?76.5:90;price();
+  }));
+
+  // sticky ATC appears when main ATC scrolls out
+  const io=new IntersectionObserver(([e])=>{document.getElementById('stickyAtc').classList.toggle('show',!e.isIntersecting&&screens.pdp.classList.contains('on'))},{threshold:0});
+  io.observe(atc);
+
+  // scroll reveals
+  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>rio.observe(el));
+</script>
+</body>
+</html>

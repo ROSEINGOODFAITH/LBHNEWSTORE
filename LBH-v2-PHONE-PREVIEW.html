@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laurel Bath House — Custom-crafted scents, universally adored</title>
+<meta name="description" content="Fine fragrance, body wash and serum deodorant. Hand-filled in Los Angeles. 4.9★ from 12,000+ orders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   LAUREL BATH HOUSE — v2 (fused A+B+C)
+   Mobile-first · 390px base · Instrument Serif italic + Geist
+   ============================================================ */
+:root{
+  --ink:#2a2418; --cream:#f5ecdc; --cream-deep:#ede0c8; --pink:#e08a99;
+  --sage:#6f8466; --paper:#faf6ef;
+  --muted:rgba(42,36,24,.55); --faint:rgba(42,36,24,.35); --border:rgba(42,36,24,.12);
+  --serif:'Instrument Serif',Georgia,serif; --sans:'Geist',-apple-system,BlinkMacSystemFont,sans-serif;
+  --px:20px; --safe-bottom:env(safe-area-inset-bottom,0px);
+  --text-hero:clamp(2.75rem,11vw,4.5rem);
+  --text-h2:clamp(1.9rem,7vw,3rem);
+  --text-h3:clamp(1.5rem,5vw,2rem);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+button{font-family:var(--sans)}
+a{color:inherit}
+
+/* ---------- primitives ---------- */
+.eyebrow{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;
+  font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:0;width:100%;
+  transition:transform .12s ease,opacity .2s;text-decoration:none}
+.btn:active{transform:scale(.98)}
+.btn--ink{background:var(--ink);color:var(--cream)}
+.btn--cream{background:var(--cream);color:var(--ink)}
+.btn--ghost{background:none;border:1px solid var(--ink);color:var(--ink)}
+.btn--shop{background:#5a31f4;color:#fff}
+.stars{color:var(--pink);letter-spacing:2px;font-size:12px}
+.pill-badge{background:var(--sage);color:#fff;font:600 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+
+/* scroll reveal */
+.reveal{opacity:0;transform:translateY(22px);filter:blur(8px);
+  transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1),filter .8s cubic-bezier(.22,1,.36,1)}
+.reveal.in{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;filter:none;transition:none}
+  .marquee__track,.ticker__track,.kb{animation:none!important}
+}
+
+/* blur-text (word-by-word) */
+.blur-word{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(30px)}
+.blur-word.in{opacity:1;filter:blur(0);transform:none;
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+
+/* ---------- announcement marquee ---------- */
+.marquee{overflow:hidden;background:var(--ink);color:var(--cream)}
+.marquee__track{display:flex;gap:48px;white-space:nowrap;padding:9px 0;
+  font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;
+  animation:mq 24s linear infinite;width:max-content}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;
+  padding:14px var(--px);background:rgba(245,236,220,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border)}
+.nav--dark{background:rgba(28,22,14,.7);color:var(--cream);border-color:rgba(245,236,220,.12)}
+.nav__logo{font:italic 400 21px/1 var(--serif);text-decoration:none}
+.nav__link{font:500 11px/1 var(--sans);letter-spacing:.1em;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cart-pill{border:1px solid currentColor;border-radius:999px;padding:8px 14px;font:600 11px/1 var(--sans);
+  min-height:38px;display:inline-flex;align-items:center;gap:6px;background:transparent;color:inherit;cursor:pointer}
+.cart-pill em{font-style:normal;background:var(--ink);color:var(--cream);border-radius:999px;width:18px;height:18px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:10px;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.nav--dark .cart-pill em{background:var(--cream);color:var(--ink)}
+.cart-pill em.pop{transform:scale(1.45)}
+
+/* ---------- media slot (FadingVideo-ready) ---------- */
+.media-slot{position:absolute;inset:0;overflow:hidden}
+.media-slot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.media-slot .kb{position:absolute;inset:0;background-size:cover;background-position:center;
+  transform:scale(1.06);animation:ken 18s ease-in-out infinite alternate}
+@keyframes ken{to{transform:scale(1.14) translateY(-2%)}}
+
+/* ---------- HERO (world hero + fast buy) ---------- */
+.hero{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;
+  color:var(--cream);padding:0 var(--px) 26px}
+.hero .media-slot .kb{background:linear-gradient(160deg,#3d3121 0%,#7a5c33 42%,#c9a86a 100%)}
+.hero__scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,22,14,.25) 0%,transparent 35%,rgba(28,22,14,.78) 88%)}
+.hero__content{position:relative;z-index:2}
+.hero__proof{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,236,220,.4);
+  background:rgba(28,22,14,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  border-radius:999px;padding:8px 15px;font:500 11px/1 var(--sans);margin-bottom:14px}
+.hero__tag{font:500 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#e8c98a;margin-bottom:10px;display:block}
+.hero h1{font:italic 400 var(--text-hero)/0.92 var(--serif);letter-spacing:-.03em;padding-bottom:.08em}
+.hero__line{font:italic 400 17px/1.4 var(--serif);color:rgba(245,236,220,.88);max-width:30ch;margin:8px 0 18px}
+.hero__buy{background:var(--paper);color:var(--ink);border-radius:20px;padding:16px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.hero__buyrow{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+.hero__buyrow .name{font:italic 400 20px/1 var(--serif)}
+.hero__buyrow .price{font:italic 400 20px/1 var(--serif)}
+.hero__meta{font:500 9px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.hero__cta-row{display:flex;gap:10px;margin-top:10px}
+.hero__cta-row .btn--ghost{border-color:rgba(42,36,24,.35)}
+
+/* ---------- trust strip ---------- */
+.trust-strip{display:flex;justify-content:center;gap:12px;padding:13px var(--px);flex-wrap:wrap;
+  font:500 9px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);
+  background:var(--cream);border-bottom:1px solid var(--border)}
+
+/* ---------- section headers ---------- */
+.shead{display:flex;align-items:baseline;justify-content:space-between;padding:0 var(--px);margin-bottom:16px}
+.shead h2{font:italic 400 var(--text-h2)/1 var(--serif);letter-spacing:-.02em}
+.shead a{font:500 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+
+/* ---------- product rail + quick add ---------- */
+.rail{padding:34px 0 10px;background:var(--cream)}
+.rail__scroll{display:flex;gap:12px;overflow-x:auto;padding:4px var(--px) 22px;
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rail__scroll::-webkit-scrollbar{display:none}
+.pcard{flex:0 0 224px;scroll-snap-align:start;background:var(--paper);border:1px solid var(--border);
+  border-radius:18px;overflow:hidden;text-decoration:none;color:inherit}
+.pcard__art{aspect-ratio:4/5;position:relative;display:flex;align-items:flex-end;padding:10px;overflow:hidden}
+.pcard__art .kb-mini{position:absolute;inset:0;background-size:cover;transition:transform .6s ease}
+.pcard:active .kb-mini{transform:scale(1.05)}
+.sticker{position:relative;background:var(--pink);color:#fff;font:600 8px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.sticker--sage{background:var(--sage)}
+.pcard__info{padding:14px 14px 16px}
+.pcard__name{font:italic 400 21px/1 var(--serif)}
+.pcard__notes{font:400 10px/1.5 var(--sans);color:var(--faint);margin:5px 0 10px}
+.pcard__row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pcard__price{font:italic 400 17px/1 var(--serif)}
+.qadd{min-height:42px;min-width:104px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);
+  font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,border-color .25s}
+.qadd--sm{min-width:82px}
+.qadd.added{background:var(--sage);border-color:var(--sage)}
+
+/* ---------- sets (B) ---------- */
+.sets{padding:34px var(--px);background:var(--paper);border-top:1px solid var(--border)}
+.sets__intro{font:400 13px/1.6 var(--sans);color:var(--muted);max-width:36ch;margin:-8px 0 18px;padding:0}
+.set-card{position:relative;border:1px solid var(--border);border-radius:22px;overflow:hidden;background:var(--cream);margin-bottom:14px}
+.set-card--featured{box-shadow:0 0 0 2px var(--ink),0 20px 44px rgba(42,36,24,.14)}
+.set-card__flag{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--cream);
+  font:600 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;z-index:2}
+.set-card__art{height:180px;position:relative;display:flex;align-items:center;justify-content:center;gap:10px;overflow:hidden}
+.set-card__body{padding:18px}
+.set-card__body h3{font:italic 400 var(--text-h3)/1.05 var(--serif)}
+.set-card__body p{font:400 12.5px/1.55 var(--sans);color:var(--muted);margin:6px 0 12px}
+.savebar{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.savebar b{font:italic 400 22px/1 var(--serif);font-weight:400}
+.savebar s{color:var(--faint);font:400 14px/1 var(--sans)}
+.mini-bottle{width:44px;height:84px;border-radius:22px 22px 16px 16px;position:relative}
+.mini-bottle::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:inherit}
+
+/* ---------- worlds portal (C) ---------- */
+.worlds-sec{padding:34px 0;background:var(--cream)}
+.worlds{display:flex;gap:14px;overflow-x:auto;padding:4px var(--px) 24px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.worlds::-webkit-scrollbar{display:none}
+.world{flex:0 0 302px;scroll-snap-align:center;height:470px;border-radius:26px;position:relative;overflow:hidden;
+  color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;padding:22px;
+  text-decoration:none;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+.world:active{transform:scale(.97)}
+.world .media-slot{border-radius:26px}
+.world__scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(28,24,17,.74))}
+.world__tag{position:relative;font:500 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.85;margin-bottom:8px}
+.world h3{position:relative;font:italic 400 38px/.95 var(--serif);letter-spacing:-.02em;margin-bottom:6px}
+.world p{position:relative;font:italic 400 15px/1.35 var(--serif);opacity:.9;margin-bottom:14px;max-width:26ch}
+.world .enter{position:relative;display:inline-flex;align-items:center;gap:8px;font:600 10px/1 var(--sans);
+  letter-spacing:.16em;text-transform:uppercase;border:1px solid rgba(245,236,220,.55);border-radius:999px;
+  padding:12px 18px;width:max-content;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(245,236,220,.08)}
+
+/* ---------- discovery ---------- */
+.disc{margin:0 var(--px) 34px;background:var(--ink);color:var(--cream);border-radius:22px;padding:26px 20px}
+.disc h2{font:italic 400 var(--text-h2)/1.05 var(--serif);letter-spacing:-.02em;margin:10px 0 8px}
+.disc p{font:400 13px/1.6 var(--sans);color:rgba(245,236,220,.75);max-width:32ch;margin-bottom:16px}
+
+/* ---------- duo (body wash + deo) ---------- */
+.duo{padding:0 var(--px) 34px;background:var(--cream)}
+.duo__grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.duo .pcard{flex:none}
+.duo .pcard__art{aspect-ratio:1/1}
+
+/* ---------- tiers ---------- */
+.tier{background:var(--paper);border-top:1px solid var(--border);padding:30px var(--px)}
+.tier p{font:400 12px/1.5 var(--sans);color:var(--muted);margin:4px 0 16px}
+.tier h2{font:italic 400 var(--text-h3)/1.05 var(--serif)}
+.tier__row{display:flex;gap:8px}
+.tier__cell{flex:1;border:1px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;background:var(--cream)}
+.tier__cell b{display:block;font:italic 400 24px/1 var(--serif);font-weight:400}
+.tier__cell span{font:500 9px/1.5 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tier__cell--hot{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.tier__cell--hot span{color:rgba(245,236,220,.65)}
+
+/* ---------- reviews ---------- */
+.reviews{background:var(--cream);padding:34px var(--px);border-top:1px solid var(--border)}
+.reviews h2{font:italic 400 var(--text-h3)/1.1 var(--serif);margin-bottom:6px}
+.reviews__sub{font:500 11px/1 var(--sans);color:var(--muted);margin-bottom:10px}
+.rev{border-top:1px solid var(--border);padding:16px 0}
+.rev p{font:italic 400 16px/1.45 var(--serif)}
+.rev span{display:block;font:500 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+
+/* ---------- email ---------- */
+.capture{background:var(--ink);color:var(--cream);padding:38px var(--px) calc(38px + var(--safe-bottom))}
+.capture h2{font:italic 400 var(--text-h2)/1.05 var(--serif);margin:10px 0 8px}
+.capture p{font:400 13px/1.6 var(--sans);color:rgba(245,236,220,.7);margin-bottom:16px;max-width:34ch}
+.capture form{display:flex;flex-direction:column;gap:10px}
+.capture input{min-height:52px;border-radius:999px;border:1px solid rgba(245,236,220,.35);background:transparent;
+  color:var(--cream);padding:0 20px;font:400 14px/1 var(--sans)}
+.capture input::placeholder{color:rgba(245,236,220,.45)}
+.footer{background:var(--ink);color:rgba(245,236,220,.55);padding:0 var(--px) calc(28px + var(--safe-bottom));
+  font:400 11px/1.8 var(--sans);text-align:center;border-top:1px solid rgba(245,236,220,.1)}
+.footer .pad{padding-top:20px}
+
+/* ============================================================
+   PDP — world page (fused)
+   ============================================================ */
+.wpdp{background:#241a10;color:var(--cream)}
+.ticker{overflow:hidden;background:#1a1209;border-bottom:1px solid rgba(245,236,220,.12)}
+.ticker__track{display:flex;gap:40px;white-space:nowrap;padding:10px 0;
+  font:italic 400 15px/1 var(--serif);color:rgba(245,236,220,.6);animation:mq 18s linear infinite;width:max-content}
+.wpdp__hero{position:relative;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--px) 24px}
+.wpdp__hero .media-slot .kb{background:linear-gradient(165deg,#3d3121,#7a5c33 60%,#a5854c)}
+.wpdp__hero .hero__scrim{background:linear-gradient(180deg,rgba(26,18,9,.3) 0%,transparent 30%,rgba(26,18,9,.85) 82%)}
+
+/* fast buy card (A inside C) */
+.buycard{position:relative;z-index:2;background:var(--paper);color:var(--ink);border-radius:20px;padding:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.buycard__rating{display:flex;align-items:center;gap:8px;font:500 11.5px/1 var(--sans);margin-bottom:6px}
+.buycard__rating u{text-underline-offset:3px;color:var(--muted)}
+.buycard__row{display:flex;align-items:baseline;justify-content:space-between}
+.buycard__row .name{font:italic 400 22px/1 var(--serif)}
+.buycard__row .price{font:italic 400 22px/1 var(--serif)}
+.buycard__meta{font:500 9px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:4px 0 12px}
+.buycard .btn+.btn{margin-top:8px}
+
+/* ritual upsell (B) */
+.ritual{border:1px solid rgba(42,36,24,.28);border-radius:14px;background:var(--paper);padding:4px 8px;margin-bottom:12px;position:relative}
+.ritual::before{content:attr(data-label);position:absolute;top:-8px;left:12px;background:var(--paper);padding:0 8px;
+  font:600 8.5px/1 var(--sans);letter-spacing:.16em;color:var(--sage);text-transform:uppercase}
+.add-row{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 6px;cursor:pointer;user-select:none}
+.add-row+.add-row{border-top:1px dashed var(--border)}
+.add-row__thumb{width:40px;height:40px;border-radius:8px;flex:0 0 40px;background-size:cover}
+.add-row__label{font:400 13px/1.3 var(--sans);flex:1}
+.add-row__label small{display:block;font-size:10px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+.add-row__price{font:600 13px/1 var(--sans);white-space:nowrap}
+.add-row__price s{color:var(--faint);font-weight:400;margin-right:4px}
+.add-row input{width:20px;height:20px;accent-color:var(--ink)}
+.ritual__total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding:11px 6px;font:500 12px/1 var(--sans)}
+.ritual__total b{font:italic 400 18px/1 var(--serif);font-weight:400}
+.ritual__total .save{color:var(--sage);font-weight:600}
+.assure{display:flex;justify-content:space-between;gap:6px;margin-top:12px;
+  font:500 8.5px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+
+/* acts (C) */
+.act{padding:38px var(--px);border-top:1px solid rgba(245,236,220,.1)}
+.act .eyebrow{color:#e8c98a}
+.act h2{font:italic 400 var(--text-h2)/1 var(--serif);letter-spacing:-.02em;margin:10px 0 12px;padding-bottom:.06em}
+.act>p{font:400 13.5px/1.7 var(--sans);color:rgba(245,236,220,.72);max-width:38ch}
+.mood{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mood div{border-radius:14px;aspect-ratio:1/1;position:relative;overflow:hidden}
+.mood div:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.mood span{position:absolute;bottom:8px;left:10px;font:500 8px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:rgba(245,236,220,.75)}
+.note-hero{position:relative;min-height:225px;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:18px;margin-top:14px}
+.note-hero small{font:500 9px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.8;margin-bottom:6px;position:relative}
+.note-hero b{font:italic 400 32px/1 var(--serif);font-weight:400;position:relative}
+.note-hero span{font:400 12px/1.5 var(--sans);opacity:.82;margin-top:5px;max-width:30ch;position:relative}
+.craft{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.craft__row{display:flex;gap:14px;align-items:center;background:rgba(245,236,220,.06);
+  border:1px solid rgba(245,236,220,.12);border-radius:16px;padding:14px}
+.craft__ico{width:42px;height:42px;border-radius:50%;background:rgba(232,201,138,.15);border:1px solid rgba(232,201,138,.4);
+  flex:0 0 42px;display:flex;align-items:center;justify-content:center;font:italic 400 17px/1 var(--serif);color:#e8c98a}
+.craft__row b{font:italic 400 16px/1.25 var(--serif);font-weight:400;display:block}
+.craft__row span{font:400 11px/1.55 var(--sans);color:rgba(245,236,220,.6)}
+
+/* pdp reviews on dark */
+.wrev{padding:38px var(--px);border-top:1px solid rgba(245,236,220,.1)}
+.wrev h2{font:italic 400 var(--text-h3)/1.1 var(--serif);margin-bottom:4px}
+.wrev .sub{font:500 11px/1 var(--sans);color:rgba(245,236,220,.55);margin-bottom:8px}
+.wrev .rev{border-color:rgba(245,236,220,.12)}
+.wrev .rev span{color:rgba(245,236,220,.5)}
+
+/* final buy (C exit) */
+.buy-final{background:var(--cream);color:var(--ink);border-radius:26px 26px 0 0;padding:30px var(--px) calc(120px + var(--safe-bottom))}
+.buy-final .eyebrow{color:var(--sage)}
+.buy-final h2{font:italic 400 var(--text-h2)/1 var(--serif);margin:10px 0 12px}
+
+/* sticky ATC */
+.sticky-atc{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--border);
+  padding:12px 16px calc(12px + var(--safe-bottom));display:flex;gap:10px;align-items:center;z-index:50;color:var(--ink);
+  transform:translateY(110%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.sticky-atc.show{transform:none}
+.sticky-atc .p{font:italic 400 17px/1 var(--serif);white-space:nowrap}
+.sticky-atc .btn{min-height:48px;flex:1}
+
+/* ---------- cart drawer ---------- */
+.drawer-veil{position:fixed;inset:0;background:rgba(28,24,17,.5);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.drawer{position:fixed;left:0;right:0;bottom:0;background:var(--paper);color:var(--ink);border-radius:22px 22px 0 0;
+  padding:18px 18px calc(18px + var(--safe-bottom));transform:translateY(105%);
+  transition:transform .4s cubic-bezier(.22,1,.36,1);z-index:61;max-height:82dvh;overflow-y:auto}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+.drawer h4{font:italic 400 22px/1 var(--serif);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.drawer h4 button{background:none;border:0;font:500 11px/1 var(--sans);letter-spacing:.1em;cursor:pointer;color:var(--muted);min-height:44px}
+.ship-bar{height:6px;background:var(--cream-deep);border-radius:99px;overflow:hidden;margin:4px 0}
+.ship-bar i{display:block;height:100%;width:0;background:var(--sage);border-radius:99px;transition:width .5s ease}
+.ship-label{font:400 11px/1.4 var(--sans);color:var(--muted);margin-bottom:12px}
+.cart-lines{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.cart-line{display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:var(--cream)}
+.cart-line__thumb{width:38px;height:38px;border-radius:8px;flex:0 0 38px;background-size:cover}
+.cart-line__label{font:400 12.5px/1.3 var(--sans);flex:1}
+.cart-line__label small{display:block;font-size:10px;color:var(--muted)}
+.cart-line__price{font:600 12.5px/1 var(--sans)}
+.cart-line button{background:none;border:0;color:var(--faint);cursor:pointer;font-size:14px;min-width:32px;min-height:32px}
+.cart-empty{font:italic 400 15px/1.5 var(--serif);color:var(--muted);padding:8px 0 14px}
+.drawer .add-row{border:1px solid rgba(42,36,24,.25);border-radius:12px;background:var(--cream);margin-bottom:12px}
+.cart-tier{font:500 10.5px/1.5 var(--sans);color:var(--sage);margin-bottom:12px;letter-spacing:.04em}
+
+/* ---------- desktop enhancement (min-width only) ---------- */
+@media(min-width:900px){
+  :root{--px:48px}
+  .hero{min-height:92vh}
+  .hero__content{max-width:520px}
+  .duo__grid{grid-template-columns:repeat(2,minmax(0,320px))}
+  .sets{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+  .sets .shead,.sets .sets__intro{grid-column:1/-1}
+  .set-card{margin-bottom:0}
+  .capture form{flex-direction:row;max-width:520px}
+  .capture input{flex:1}
+  .capture .btn{width:auto;padding:0 28px}
+  .buycard{max-width:440px}
+  .act>p{max-width:52ch}
+  .mood{grid-template-columns:repeat(3,1fr)}
+  .mood div:first-child{grid-column:auto;aspect-ratio:1/1}
+}
+
+</style>
+</head>
+<body>
+
+<!-- announcement -->
+<div class="marquee"><div class="marquee__track">
+  <span>Free US shipping over $29</span><span>4.9 ★ from 12,000+ orders</span><span>Hand-filled in Los Angeles</span><span>2nd item 10% · 3rd 15% · 4th+ 20% off</span>
+  <span>Free US shipping over $29</span><span>4.9 ★ from 12,000+ orders</span><span>Hand-filled in Los Angeles</span><span>2nd item 10% · 3rd 15% · 4th+ 20% off</span>
+</div></div>
+
+<!-- nav -->
+<nav class="nav">
+  <a class="nav__link" href="#worlds">WORLDS</a>
+  <a class="nav__logo" href="index.html">Laurel Bath House</a>
+  <button class="cart-pill" data-open-drawer>Cart <em>0</em></button>
+</nav>
+
+<!-- HERO — Cannoli world + fast buy (A×C) -->
+<header class="hero">
+  <div class="media-slot" data-video-src=""><div class="kb"></div></div>
+  <div class="hero__scrim"></div>
+  <div class="hero__content">
+    <span class="hero__proof">★★★★★ <b>4.9</b> · 12,000+ orders · 45% repeat</span>
+    <span class="hero__tag">Chapter 06 · Little Italy, 1970s</span>
+    <h1 data-blur-text>Cannoli.</h1>
+    <p class="hero__line">The scent of an ’80s NYC pastry shop. Our No.&nbsp;1, by a mile.</p>
+    <div class="hero__buy reveal">
+      <div class="hero__buyrow"><span class="name">Cannoli Eau de Parfum</span><span class="price">$90</span></div>
+      <div class="hero__meta">EDP · 50ml · Sicilian Lemon · Cinnamon Milk · Pistachio</div>
+      <button class="btn btn--ink" data-add data-id="cannoli-edp" data-name="Cannoli Eau de Parfum" data-price="90" data-meta="EDP · 50ml" data-art="linear-gradient(160deg,#7a9e65,#d4c9a8)">Add to cart — $90</button>
+      <div class="hero__cta-row">
+        <a class="btn btn--ghost" href="LBH-v2-PHONE-PREVIEW-PDP.html" style="background:rgba(250,246,239,.7)">Enter the world →</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="trust-strip"><span>Vegan</span><span>·</span><span>Phthalate-free</span><span>·</span><span>30-day returns</span><span>·</span><span>Made in LA</span></div>
+
+<!-- TRENDING — quick-add rail (A) -->
+<section class="rail">
+  <div class="shead"><h2>Trending <em>now.</em></h2><a href="#">All →</a></div>
+  <div class="rail__scroll">
+    <article class="pcard reveal">
+      <div class="pcard__art"><div class="kb-mini" style="background:linear-gradient(160deg,#f0dce8,#d4b8d4)"></div><span class="sticker">★ No. 2</span></div>
+      <div class="pcard__info">
+        <div class="pcard__name">E-Mochi</div>
+        <div class="pcard__notes">Mochi Rice · White Tea · Sandalwood</div>
+        <div class="pcard__row"><span class="pcard__price">$90</span>
+          <button class="qadd" data-add data-id="emochi-edp" data-name="E-Mochi EDP" data-price="90" data-meta="EDP · 50ml" data-art="linear-gradient(160deg,#f0dce8,#d4b8d4)">Quick add</button></div>
+      </div>
+    </article>
+    <article class="pcard reveal">
+      <div class="pcard__art"><div class="kb-mini" style="background:linear-gradient(160deg,#d8e8f0,#a8c4d8)"></div><span class="sticker">★ No. 3</span></div>
+      <div class="pcard__info">
+        <div class="pcard__name">Après Ski</div>
+        <div class="pcard__notes">Whiskey &amp; Clove · Cold Musk · Cherry</div>
+        <div class="pcard__row"><span class="pcard__price">$90</span>
+          <button class="qadd" data-add data-id="apres-edp" data-name="Après Ski EDP" data-price="90" data-meta="EDP · 50ml" data-art="linear-gradient(160deg,#d8e8f0,#a8c4d8)">Quick add</button></div>
+      </div>
+    </article>
+    <article class="pcard reveal">
+      <div class="pcard__art"><div class="kb-mini" style="background:linear-gradient(160deg,#e8dcc8,#b89d78)"></div><span class="sticker">Cult fave</span></div>
+      <div class="pcard__info">
+        <div class="pcard__name">Not Vanilla</div>
+        <div class="pcard__notes">Anything but ordinary</div>
+        <div class="pcard__row"><span class="pcard__price">$90</span>
+          <button class="qadd" data-add data-id="notvanilla-edp" data-name="Not Vanilla EDP" data-price="90" data-meta="EDP · 50ml" data-art="linear-gradient(160deg,#e8dcc8,#b89d78)">Quick add</button></div>
+      </div>
+    </article>
+    <article class="pcard reveal">
+      <div class="pcard__art"><div class="kb-mini" style="background:linear-gradient(160deg,#2d1a1a,#7a3545)"></div></div>
+      <div class="pcard__info">
+        <div class="pcard__name">Mourning Wood</div>
+        <div class="pcard__notes">Oud · Black Rose · Upcycled Cedar</div>
+        <div class="pcard__row"><span class="pcard__price">$90</span>
+          <button class="qadd" data-add data-id="mw-edp" data-name="Mourning Wood EDP" data-price="90" data-meta="EDP · 50ml" data-art="linear-gradient(160deg,#2d1a1a,#7a3545)">Quick add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- DISCOVERY (risk reversal) -->
+<section class="disc reveal">
+  <span class="eyebrow">★ Try before you commit ★</span>
+  <h2>The whole house, $25.</h2>
+  <p>Three 2ml vials + a $20 credit toward your full size. Effectively five bucks.</p>
+  <button class="btn btn--cream" data-add data-id="discovery" data-name="Discovery Set" data-price="25" data-meta="3×2ml + $20 credit" data-art="linear-gradient(160deg,#e6d3b3,#c9a86a)">Get the Discovery Set — $25</button>
+</section>
+
+<!-- SETS (B) -->
+<section class="sets">
+  <div class="shead" style="padding:0"><h2>Nothing here travels <em>alone.</em></h2></div>
+  <p class="sets__intro">Every scent comes in three forms — parfum, wash, deodorant. Stack them, save up to 24%.</p>
+
+  <article class="set-card set-card--featured reveal">
+    <span class="set-card__flag">Best value</span>
+    <div class="set-card__art" style="background:linear-gradient(160deg,#7a9e65,#d4c9a8)">
+      <div class="mini-bottle" style="background:#8e2a20"></div>
+      <div class="mini-bottle" style="background:#5c4438;height:64px;width:38px"></div>
+      <div class="mini-bottle" style="background:#8ba382;height:56px;width:34px"></div>
+    </div>
+    <div class="set-card__body">
+      <h3>The Full Cannoli.</h3>
+      <p>Parfum + body wash + serum deodorant. One scent, whole bathroom.</p>
+      <div class="savebar"><b>$114</b><s>$150</s><span class="pill-badge">Save $36</span></div>
+      <button class="btn btn--ink" data-add data-id="set-cannoli" data-name="The Full Cannoli" data-price="114" data-meta="Set of 3" data-art="linear-gradient(160deg,#7a9e65,#d4c9a8)">Add the set — $114</button>
+    </div>
+  </article>
+
+  <article class="set-card reveal">
+    <div class="set-card__art" style="background:linear-gradient(160deg,#e6d3b3,#c9a86a)">
+      <div class="mini-bottle" style="background:#c0392b;height:60px;width:30px"></div>
+      <div class="mini-bottle" style="background:#b48ead;height:60px;width:30px"></div>
+      <div class="mini-bottle" style="background:#7a9e65;height:60px;width:30px"></div>
+    </div>
+    <div class="set-card__body">
+      <h3>Build your house.</h3>
+      <p>Any 3 parfums, mix &amp; match. The signature move.</p>
+      <div class="savebar"><b>$216</b><s>$270</s><span class="pill-badge">Save 24%</span></div>
+      <a class="btn btn--ghost" href="#">Configure your 3-pack →</a>
+    </div>
+  </article>
+
+  <article class="set-card reveal">
+    <div class="set-card__art" style="background:linear-gradient(160deg,#ede0c8,#d9c49a)">
+      <div class="mini-bottle" style="background:#8e2a20;height:44px;width:22px"></div>
+      <div class="mini-bottle" style="background:#d4b8d4;height:44px;width:22px"></div>
+      <div class="mini-bottle" style="background:#a8c4d8;height:44px;width:22px"></div>
+    </div>
+    <div class="set-card__body">
+      <h3>Morning ritual.</h3>
+      <p>Any parfum + matching deodorant. Your whole morning, one scent.</p>
+      <div class="savebar"><b>$108</b><s>$118</s><span class="pill-badge">Save $10</span></div>
+      <a class="btn btn--ghost" href="#">Pick your pair →</a>
+    </div>
+  </article>
+</section>
+
+<!-- WORLDS PORTAL (C) -->
+<section class="worlds-sec" id="worlds">
+  <div class="shead"><h2>Pick a <em>door.</em></h2><a href="#">All worlds →</a></div>
+  <div class="worlds">
+    <a class="world" href="LBH-v2-PHONE-PREVIEW-PDP.html">
+      <div class="media-slot" data-video-src=""><div class="kb" style="background:linear-gradient(150deg,#3d3121 0%,#7a5c33 45%,#c9a86a 100%)"></div></div>
+      <div class="world__scrim"></div>
+      <span class="world__tag">Chapter 06 · Little Italy, 1970s</span>
+      <h3>Cannoli.</h3>
+      <p>The scent of power, baked daily on Arthur Avenue.</p>
+      <span class="enter">Enter the world →</span>
+    </a>
+    <a class="world" href="#">
+      <div class="media-slot" data-video-src=""><div class="kb" style="background:linear-gradient(150deg,#0e1c26 0%,#39586b 55%,#a8c4d8 100%)"></div></div>
+      <div class="world__scrim"></div>
+      <span class="world__tag">Chapter 08 · Swiss Alps, 1979</span>
+      <h3>Après Ski.</h3>
+      <p>Whiskey tumblers held in fur-lined gloves.</p>
+      <span class="enter">Enter the world →</span>
+    </a>
+    <a class="world" href="#">
+      <div class="media-slot" data-video-src=""><div class="kb" style="background:linear-gradient(150deg,#4a3644 0%,#8f6a86 55%,#e8cede 100%)"></div></div>
+      <div class="world__scrim"></div>
+      <span class="world__tag">Chapter 07 · Tokyo, after dark</span>
+      <h3>E-Mochi.</h3>
+      <p>Sweet rice, white tea, neon on wet streets.</p>
+      <span class="enter">Enter the world →</span>
+    </a>
+  </div>
+</section>
+
+<!-- DUO — hero product ladder -->
+<section class="duo">
+  <div class="shead" style="padding:0"><h2>Wear it. <em>Then live in it.</em></h2></div>
+  <div class="duo__grid">
+    <article class="pcard reveal">
+      <div class="pcard__art"><div class="kb-mini" style="background:linear-gradient(160deg,#5c4438,#a3705c)"></div><span class="sticker sticker--sage">The viral one</span></div>
+      <div class="pcard__info">
+        <div class="pcard__name" style="font-size:18px">Body Wash</div>
+        <div class="pcard__notes">4 scents · 12oz · niacinamide</div>
+        <div class="pcard__row"><span class="pcard__price">$32</span>
+          <button class="qadd qadd--sm" data-add data-id="wash-cannoli" data-name="Cannoli Body Wash" data-price="32" data-meta="12oz" data-art="linear-gradient(160deg,#5c4438,#a3705c)">Add</button></div>
+      </div>
+    </article>
+    <article class="pcard reveal">
+      <div class="pcard__art"><div class="kb-mini" style="background:linear-gradient(160deg,#c8d4c0,#8ba382)"></div></div>
+      <div class="pcard__info">
+        <div class="pcard__name" style="font-size:18px">Serum Deo</div>
+        <div class="pcard__notes">3 scents · solid serum · all-day</div>
+        <div class="pcard__row"><span class="pcard__price">$28</span>
+          <button class="qadd qadd--sm" data-add data-id="deo-cannoli" data-name="Cannoli Serum Deodorant" data-price="28" data-meta="Solid serum" data-art="linear-gradient(160deg,#c8d4c0,#8ba382)">Add</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- TIERS (B) -->
+<section class="tier reveal">
+  <h2>Stack the <em>house.</em></h2>
+  <p>Discounts apply automatically. Anything counts, mix categories freely.</p>
+  <div class="tier__row">
+    <div class="tier__cell"><b>2</b><span>items<br>10% off</span></div>
+    <div class="tier__cell tier__cell--hot"><b>3</b><span>items<br>15% off</span></div>
+    <div class="tier__cell"><b>4+</b><span>items<br>20% off</span></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+  <h2>12,000 orders in. <em>The reviews are in.</em></h2>
+  <div class="reviews__sub">★★★★★ 4.9 average · verified buyers</div>
+  <div class="rev reveal"><span class="stars">★★★★★</span><p>“Cannoli is truly one of the best scents I own.”</p><span>Arivas L. · Verified · Cannoli EDP</span></div>
+  <div class="rev reveal"><span class="stars">★★★★★</span><p>“Sold out for 2 months. Worth the wait.”</p><span>Steph H. · Verified · Body Wash</span></div>
+  <div class="rev reveal"><span class="stars">★★★★★</span><p>“The deodorant actually works AND smells like dessert.”</p><span>Bay S. · Verified · Serum Deo</span></div>
+</section>
+
+<!-- EMAIL -->
+<section class="capture">
+  <span class="eyebrow">★ Stay in the house ★</span>
+  <h2>10% off your first order.</h2>
+  <p>New chapters, restocks, and the occasional bad joke.</p>
+  <form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;font:italic 400 18px/1.4 var(--serif)&quot;>Welcome to the house. Check your inbox.</p>'">
+    <input type="email" placeholder="Email address" required aria-label="Email address">
+    <button class="btn btn--cream" type="submit">Join →</button>
+  </form>
+</section>
+<footer class="footer"><div class="pad">Laurel Bath House · Los Angeles<br>Goop · Nordstrom · FWRD<br>© 2026 — Not all natural brands have the same mission.</div></footer>
+
+<!-- CART DRAWER -->
+<div class="drawer-veil" data-close-drawer></div>
+<aside class="drawer" aria-label="Cart">
+  <h4>Your house <button data-close-drawer>CLOSE ✕</button></h4>
+  <div class="ship-bar"><i id="shipFill"></i></div>
+  <div class="ship-label" id="shipLabel">You’re $29 from free shipping.</div>
+  <div class="cart-lines" id="cartLines"></div>
+  <div class="cart-tier" id="cartTier"></div>
+  <label class="add-row">
+    <div class="add-row__thumb" style="background:linear-gradient(160deg,#c8d4c0,#8ba382)"></div>
+    <div class="add-row__label">Add Cannoli Deodorant<small>Counts toward your next discount tier</small></div>
+    <span class="add-row__price">+$28</span>
+    <input type="checkbox" onchange="if(this.checked){window.cart.add({id:'deo-cannoli',name:'Cannoli Serum Deodorant',price:28,meta:'Solid serum',art:'linear-gradient(160deg,#c8d4c0,#8ba382)'});this.checked=false;}">
+  </label>
+  <button class="btn btn--ink" id="checkoutBtn">Checkout · $0</button>
+</aside>
+
+<script>
+/* ============================================================
+   LBH v2 — shared JS
+   Cart (localStorage, tier discounts, free-ship bar) ·
+   FadingVideo (rAF crossfade per motion spec) ·
+   BlurText · scroll reveals · sticky ATC · ritual price math
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------------- FadingVideo ----------------
+     Custom rAF crossfade, no CSS transitions, manual loop.
+     Usage: <div class="media-slot" data-video-src="URL"><div class="kb"></div></div>
+     If data-video-src is empty, the .kb gradient (Ken Burns) stays. */
+  var FADE_MS = 500, FADE_OUT_LEAD = 0.55;
+
+  function initFadingVideo(slot) {
+    var src = slot.getAttribute('data-video-src');
+    if (!src) return;
+    var v = document.createElement('video');
+    v.muted = true; v.playsInline = true; v.autoplay = true; v.preload = 'auto';
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+    v.src = src; v.style.opacity = '0';
+    slot.appendChild(v);
+
+    var raf = null, fadingOut = false;
+
+    function fadeTo(target, dur) {
+      if (raf) cancelAnimationFrame(raf);
+      var start = parseFloat(v.style.opacity) || 0, t0 = null;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var p = Math.min((ts - t0) / dur, 1);
+        v.style.opacity = String(start + (target - start) * p);
+        if (p < 1) raf = requestAnimationFrame(step);
+      }
+      raf = requestAnimationFrame(step);
+    }
+
+    v.addEventListener('loadeddata', function () {
+      v.style.opacity = '0';
+      v.play().catch(function () {});
+      fadeTo(1, FADE_MS);
+    });
+    v.addEventListener('timeupdate', function () {
+      var rem = v.duration - v.currentTime;
+      if (!fadingOut && rem <= FADE_OUT_LEAD && rem > 0) { fadingOut = true; fadeTo(0, FADE_MS); }
+    });
+    v.addEventListener('ended', function () {
+      v.style.opacity = '0';
+      setTimeout(function () {
+        v.currentTime = 0; v.play().catch(function () {});
+        fadingOut = false; fadeTo(1, FADE_MS);
+      }, 100);
+    });
+  }
+  document.querySelectorAll('.media-slot[data-video-src]').forEach(initFadingVideo);
+
+  /* ---------------- BlurText (word-by-word) ---------------- */
+  document.querySelectorAll('[data-blur-text]').forEach(function (el) {
+    var words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(function (w) {
+      return '<span class="blur-word">' + w + '</span>';
+    }).join(' ');
+    var spans = el.querySelectorAll('.blur-word');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        spans.forEach(function (s, i) {
+          setTimeout(function () { s.classList.add('in'); }, i * 100);
+        });
+        io.unobserve(el);
+      });
+    }, { threshold: 0.1 });
+    io.observe(el);
+  });
+
+  /* ---------------- scroll reveals ---------------- */
+  var rio = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { rio.observe(el); });
+
+  /* ---------------- Cart ---------------- */
+  var SHIP_FREE = 29;
+  function load() { try { return JSON.parse(localStorage.getItem('lbh-cart-v2')) || []; } catch (e) { return []; } }
+  function save(items) { localStorage.setItem('lbh-cart-v2', JSON.stringify(items)); }
+
+  var cart = {
+    items: load(),
+    add: function (item) {
+      var found = this.items.find(function (i) { return i.id === item.id; });
+      if (found) found.qty += 1; else this.items.push(Object.assign({ qty: 1 }, item));
+      save(this.items); render(); bumpPills();
+    },
+    remove: function (id) {
+      this.items = this.items.filter(function (i) { return i.id !== id; });
+      save(this.items); render();
+    },
+    count: function () { return this.items.reduce(function (n, i) { return n + i.qty; }, 0); },
+    subtotal: function () { return this.items.reduce(function (n, i) { return n + i.price * i.qty; }, 0); },
+    tierDiscount: function () {
+      var c = this.count();
+      return c >= 4 ? 0.20 : c === 3 ? 0.15 : c === 2 ? 0.10 : 0;
+    },
+    total: function () { return this.subtotal() * (1 - this.tierDiscount()); }
+  };
+  window.cart = cart;
+
+  function bumpPills() {
+    document.querySelectorAll('.cart-pill em').forEach(function (e) {
+      e.textContent = cart.count();
+      e.classList.add('pop');
+      setTimeout(function () { e.classList.remove('pop'); }, 320);
+    });
+  }
+
+  function render() {
+    document.querySelectorAll('.cart-pill em').forEach(function (e) { e.textContent = cart.count(); });
+    var lines = document.getElementById('cartLines');
+    if (!lines) return;
+    if (!cart.items.length) {
+      lines.innerHTML = '<div class="cart-empty">The house is empty. For now.</div>';
+    } else {
+      lines.innerHTML = cart.items.map(function (i) {
+        return '<div class="cart-line">' +
+          '<div class="cart-line__thumb" style="background:' + (i.art || 'var(--cream-deep)') + '"></div>' +
+          '<div class="cart-line__label">' + i.name + '<small>' + (i.meta || '') + (i.qty > 1 ? ' · ×' + i.qty : '') + '</small></div>' +
+          '<span class="cart-line__price">$' + (i.price * i.qty).toFixed(0) + '</span>' +
+          '<button aria-label="Remove" data-remove="' + i.id + '">✕</button></div>';
+      }).join('');
+      lines.querySelectorAll('[data-remove]').forEach(function (b) {
+        b.addEventListener('click', function () { cart.remove(b.getAttribute('data-remove')); });
+      });
+    }
+    var fill = document.getElementById('shipFill'), label = document.getElementById('shipLabel');
+    if (fill && label) {
+      var sub = cart.subtotal();
+      fill.style.width = Math.min(sub / SHIP_FREE * 100, 100) + '%';
+      label.textContent = sub >= SHIP_FREE ? 'Free shipping unlocked. Naturally.' :
+        'You’re $' + (SHIP_FREE - sub).toFixed(0) + ' from free shipping.';
+    }
+    var tierEl = document.getElementById('cartTier');
+    if (tierEl) {
+      var c = cart.count(), d = cart.tierDiscount();
+      tierEl.textContent = d > 0
+        ? 'House discount: ' + (d * 100) + '% off applied' + (c < 4 ? ' — add ' + (c === 2 ? 1 : 1) + ' more for ' + (c === 2 ? 15 : 20) + '%' : '')
+        : c === 1 ? 'Add a 2nd item — 10% off everything' : '';
+    }
+    var ck = document.getElementById('checkoutBtn');
+    if (ck) ck.textContent = 'Checkout · $' + cart.total().toFixed(0);
+  }
+
+  /* add buttons: data-add + data-id/name/price/meta/art */
+  document.querySelectorAll('[data-add]').forEach(function (b) {
+    b.addEventListener('click', function (ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      cart.add({
+        id: b.getAttribute('data-id') || b.getAttribute('data-name'),
+        name: b.getAttribute('data-name') || 'Item',
+        price: parseFloat(b.getAttribute('data-price') || '0'),
+        meta: b.getAttribute('data-meta') || '',
+        art: b.getAttribute('data-art') || ''
+      });
+      if (b.classList.contains('qadd')) {
+        var t = b.textContent;
+        b.classList.add('added'); b.textContent = 'Added ✓';
+        setTimeout(function () { b.classList.remove('added'); b.textContent = t; }, 1600);
+      }
+    });
+  });
+
+  /* drawer */
+  document.querySelectorAll('[data-open-drawer]').forEach(function (b) {
+    b.addEventListener('click', function () { document.body.classList.add('drawer-open'); render(); });
+  });
+  document.querySelectorAll('[data-close-drawer]').forEach(function (b) {
+    b.addEventListener('click', function () { document.body.classList.remove('drawer-open'); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') document.body.classList.remove('drawer-open');
+  });
+
+  /* ---------------- ritual price math (PDP) ---------------- */
+  var ritual = document.querySelector('[data-ritual]');
+  if (ritual) {
+    var base = parseFloat(ritual.getAttribute('data-base'));
+    var boxes = ritual.querySelectorAll('input[type=checkbox]');
+    var tot = document.getElementById('ritTotal'), sv = document.getElementById('ritSave');
+    var atc = document.getElementById('mainAtc'), sticky = document.getElementById('stickyPrice');
+    function recalc() {
+      var extra = 0, saveAmt = 0;
+      boxes.forEach(function (c) {
+        if (c.checked) { extra += parseFloat(c.dataset.price); saveAmt += parseFloat(c.dataset.save || 0); }
+      });
+      var t = base + extra;
+      if (tot) tot.textContent = '$' + t;
+      if (sv) sv.textContent = saveAmt ? 'saving $' + saveAmt : '';
+      if (atc) {
+        atc.textContent = extra ? 'Add the ritual — $' + t : 'Add to cart — $' + base;
+        atc.setAttribute('data-price', t);
+        atc.setAttribute('data-name', extra ? 'The Full Cannoli (ritual)' : 'Cannoli Eau de Parfum');
+      }
+      if (sticky) sticky.textContent = '$' + t;
+    }
+    boxes.forEach(function (c) { c.addEventListener('change', recalc); });
+    recalc();
+  }
+
+  /* ---------------- sticky ATC ---------------- */
+  var mainAtc = document.getElementById('mainAtc'), stickyBar = document.getElementById('stickyAtc');
+  if (mainAtc && stickyBar) {
+    var sio = new IntersectionObserver(function (entries) {
+      stickyBar.classList.toggle('show', !entries[0].isIntersecting);
+    }, { threshold: 0 });
+    sio.observe(mainAtc);
+  }
+
+  render();
+})();
+
+</script>
+</body>
+</html>

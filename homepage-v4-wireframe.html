@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LBH Homepage v4 — Pulse Launch Hero (for approval)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  :root{--cream:#f5ecdc;--paper:#faf6ef;--ink:#2a2418;--pink:#e08a99;--hotpink:#f7668e;--sage:#6f8466;--gold:#ab8103;--goldlight:#e8c98a;--green:#19d25f;--faint:rgba(42,36,24,.6);--rule:rgba(42,36,24,.14);--light:#fafaed}
+  *{box-sizing:border-box;margin:0}
+  body{background:#e9e2d2;font-family:Inter,sans-serif;color:var(--ink);display:flex;justify-content:center;gap:28px;padding:40px 16px;flex-wrap:wrap}
+  .phone{width:390px;background:var(--paper);border:1px solid var(--rule);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(42,36,24,.18);position:relative}
+  .annos{width:340px;font-size:13px;line-height:1.55}
+  .annos h2{font:italic 26px "Instrument Serif";margin-bottom:10px}
+  .annos .a{padding:10px 12px;border-left:2px solid var(--gold);background:#fff;margin-bottom:8px;border-radius:0 8px 8px 0}
+  .annos .a b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+  .annos .a.new{border-left-color:var(--hotpink)}
+  .annos .a.kill{border-left-color:#b3402e}
+  .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  section{position:relative}
+  .tag{position:absolute;top:6px;right:8px;font-size:9px;letter-spacing:.08em;background:var(--gold);color:#fff;padding:2px 7px;border-radius:99px;font-weight:600;z-index:5}
+  .tag--new{background:var(--hotpink)}
+  .ph{background:repeating-linear-gradient(45deg,#d8cbb2,#d8cbb2 8px,#e3d8c2 8px,#e3d8c2 16px);border:1px dashed var(--rule);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+
+  .ann{background:var(--ink);color:var(--cream);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
+  .hdr{display:flex;justify-content:space-between;align-items:center;background:rgba(245,236,220,.95);padding:12px 14px;border-bottom:1px solid var(--rule);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+  .hdr .logo{font:italic 18px "Instrument Serif";text-transform:none;letter-spacing:0}
+
+  /* HERO — PULSE coming soon */
+  .hero{background:linear-gradient(165deg,#2a1a2e 0%,#6b2a55 45%,var(--hotpink) 100%);color:#fff;padding:24px 16px 26px;overflow:hidden}
+  .hero .soon{display:inline-block;background:var(--green);color:#fff;font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:5px 11px;border-radius:99px;margin-bottom:10px}
+  .hero .era{font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
+  .hero .split{display:grid;grid-template-columns:1fr 128px;gap:10px;align-items:center;margin:6px 0 4px}
+  .hero h1{font:italic 64px/0.95 "Instrument Serif"}
+  .hero .bottle{width:128px;height:170px;border-radius:12px;background:rgba(255,255,255,.14);border:1px dashed rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+  .hero .notes{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.92;margin-bottom:8px}
+  .hero .kick{font:italic 17px/1.35 "Instrument Serif";max-width:30ch;margin-bottom:14px}
+  .cap{background:rgba(250,246,239,.97);color:var(--ink);border-radius:14px;padding:12px}
+  .cap .lbl{font-size:11.5px;font-weight:600;margin-bottom:8px}
+  .cap .row{display:flex;gap:6px}
+  .cap input{flex:1;border:1px solid var(--rule);border-radius:99px;padding:11px 14px;font-size:12px;background:#fff;color:var(--faint)}
+  .cap .go{background:var(--green);color:#fff;border-radius:99px;padding:11px 16px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  .cap .sub{font-size:10px;color:var(--faint);margin-top:6px}
+  .hero .links{display:flex;justify-content:space-between;margin-top:12px;font-size:11px}
+  .hero .links a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+  .press{background:var(--cream);padding:12px 14px;text-align:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+
+  /* VALUES banner */
+  .vals{background:var(--sage);color:var(--paper);padding:26px 18px;text-align:left}
+  .vals .vline{font:italic 22px/1.3 "Instrument Serif";display:block}
+  .vals .vline b{font-weight:400;color:#dfe8d8}
+  .vals .tagl{display:block;margin-top:10px;font:italic 17px "Instrument Serif";color:var(--goldlight)}
+
+  .rail{background:var(--paper);padding:24px 0 22px}
+  .rail .shead{display:flex;justify-content:space-between;align-items:baseline;padding:0 14px;margin-bottom:12px}
+  .rail h2{font:italic 32px/1 "Instrument Serif"}
+  .rail .all{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);font-weight:600}
+  .cards{display:flex;gap:10px;padding:0 14px;overflow:hidden}
+  .card{flex:0 0 155px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
+  .card .ph{height:150px;border:0;position:relative}
+  .card .no{position:absolute;top:6px;left:6px;background:var(--hotpink);color:#fff;font-size:8px;font-weight:600;padding:3px 7px;border-radius:99px}
+  .card .in{padding:8px}
+  .card b{font:italic 15px "Instrument Serif";display:block}
+  .card .era2{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .card .notes{font-size:9.5px;color:var(--faint);margin:3px 0}
+  .card .qa{background:var(--green);color:#fff;border-radius:99px;text-align:center;font-size:9.5px;font-weight:600;padding:7px}
+  .card .qa s{opacity:.7;font-weight:400;margin-left:4px}
+
+  .cats{background:var(--cream);padding:24px 0 4px}
+  .cats .shead{padding:0 14px;margin-bottom:12px}
+  .cats h2{font:italic 32px "Instrument Serif"}
+  .cats p{font-size:12.5px;color:var(--faint);margin-top:4px}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .ct{aspect-ratio:1/1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff}
+  .ct b{font:italic 20px "Instrument Serif";font-weight:400}
+  .ct span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.9}
+  .c1{background:linear-gradient(180deg,#00000022,#000000aa),linear-gradient(160deg,var(--hotpink),#6b2a44)}
+  .c2{background:linear-gradient(180deg,#00000022,#000000aa),linear-gradient(160deg,#8ba34a,#2e4a33)}
+  .c3{background:linear-gradient(180deg,#00000022,#000000aa),linear-gradient(160deg,#a8c4d8,#2c3f52)}
+  .c4{background:linear-gradient(180deg,#00000022,#000000aa),linear-gradient(160deg,var(--goldlight),#5c4320)}
+
+  .smp{background:var(--ink);color:var(--cream);padding:22px 16px;display:grid;grid-template-columns:1fr 84px;gap:12px;align-items:center}
+  .smp .eyebrow{color:var(--goldlight)}
+  .smp h2{font:italic 24px "Instrument Serif";margin:6px 0 4px}
+  .smp p{font-size:12px;color:rgba(245,236,220,.8);margin-bottom:10px}
+  .smp .atc{background:var(--green);color:#fff;border-radius:99px;text-align:center;padding:11px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+  .smp .ph{width:84px;height:84px;border-radius:10px}
+
+  .rit{background:#e9e2f2;padding:22px 16px}
+  .rit h2{font:italic 28px "Instrument Serif";margin:4px 0 2px}
+  .rit p{font-size:12px;color:var(--faint);margin-bottom:12px}
+  .rrow{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:8px;margin-bottom:6px}
+  .rrow .ph{width:40px;height:48px;border-radius:6px}
+  .rrow b{font:italic 14px "Instrument Serif"}
+  .rrow .pr{margin-left:auto;font-size:11px;font-weight:600}
+  .rit .total{font-size:12px;text-align:center;margin:8px 0}
+  .rit .total b{color:var(--gold)}
+  .rit .atc{background:var(--green);color:#fff;border-radius:99px;text-align:center;padding:12px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+
+  .revs{background:var(--light);padding:22px 16px}
+  .revs h2{font:italic 28px "Instrument Serif";margin-bottom:8px}
+  .rev{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px;font-size:11px;margin-bottom:6px}
+  .rev .stars{color:var(--gold);font-size:10px}
+  .foot{background:var(--ink);color:rgba(245,236,220,.7);padding:22px 16px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+  .sticky{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--rule);display:flex;gap:10px;align-items:center;padding:8px 12px;z-index:9}
+  .sticky .ph{width:34px;height:40px;border-radius:6px}
+  .sticky .nm{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .sticky .pp{font:italic 15px "Instrument Serif"}
+  .sticky .atc{flex:1;background:var(--green);color:#fff;border-radius:99px;text-align:center;padding:11px;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="ann">FREE US SHIP $29+ · 40,000+ HAPPY CUSTOMERS · HAND-FILLED IN LOS ANGELES</div>
+  <div class="hdr"><span>Menu · Samplers · Bundles</span><span class="logo">Laurel Bath House</span><span>⌕ · Cart</span></div>
+
+  <!-- HERO: PULSE COMING SOON -->
+  <section class="hero"><span class="tag tag--new">S3 · PULSE LAUNCH</span>
+    <span class="soon">Coming soon · Our 12th scent</span><br>
+    <span class="era">THE '80S WORKOUT CRAZE</span>
+    <div class="split">
+      <h1>Pulse.</h1>
+      <div class="bottle">bottle render</div>
+    </div>
+    <div class="notes">NEROLI BLOSSOM · JASMINE LYCRA · CONCORD MUSK</div>
+    <p class="kick">Perfume set in a place and a year. This one's set to a heart rate.</p>
+    <div class="cap">
+      <div class="lbl">Be first on the list — Pulse drops to email before anyone else.</div>
+      <div class="row"><input placeholder="Email address"><span class="go">Get early access</span></div>
+      <div class="sub">One email when it drops. No spam — we're too busy hand-filling bottles.</div>
+    </div>
+    <div class="links"><a>Preview the world →</a><a>Shop bestsellers ↓</a></div>
+  </section>
+
+  <div class="press">AS SEEN IN [logo] [logo] [logo] · ALSO AT GOOP · NORDSTROM · FWRD</div>
+
+  <!-- VALUES BANNER -->
+  <section class="vals"><span class="tag tag--new">S5 · NEW · the "why us" band</span>
+    <span class="vline">Custom-crafted <b>scents.</b></span>
+    <span class="vline">Naturally derived <b>oils.</b></span>
+    <span class="vline">Ethically sourced <b>ingredients.</b></span>
+    <span class="tagl">— because you come first.</span>
+  </section>
+
+  <section class="rail">
+    <div class="shead"><h2>Now trending <em>at the House.</em></h2><span class="all">Every scent →</span></div>
+    <div class="cards">
+      <div class="card"><div class="ph"><span class="no">★ NO. 1</span></div><div class="in"><b>Banana Hammock</b><span class="era2">Malibu, high summer</span><p class="notes">bergamot · coconut · teak</p><div class="qa">+ Add — $79.99 <s>$120</s></div></div></div>
+      <div class="card"><div class="ph"><span class="no">★ NO. 2</span></div><div class="in"><b>Cannoli</b><span class="era2">Little Italy, 1970s</span><p class="notes">lemon · cinnamon milk</p><div class="qa">+ Add — $68</div></div></div>
+      <div class="card"><div class="ph"></div><div class="in"><b>e-Mochi</b><span class="era2">a smaller internet</span><p class="notes">mochi · rice milk · fig</p><div class="qa">+ Add — $79.99</div></div></div>
+    </div>
+  </section>
+
+  <section class="cats">
+    <div class="shead">
+      <span class="eyebrow">Four ways to wear a world</span>
+      <h2>Explore <em>The House.</em></h2>
+      <p>Every scent world, in every form — perfume to shower to skin.</p>
+    </div>
+    <div class="cgrid">
+      <div class="ct c1"><b>Fine Fragrance</b><span>Shop fragrance →</span></div>
+      <div class="ct c2"><b>Body Wash</b><span>Shop wash →</span></div>
+      <div class="ct c3"><b>Deodorant</b><span>Shop deodorant →</span></div>
+      <div class="ct c4"><b>Body Cream</b><span>Shop cream →</span></div>
+    </div>
+  </section>
+
+  <section class="smp">
+    <div><span class="eyebrow">★ Try before you commit ★</span>
+      <h2>Meet the Samplers.</h2>
+      <p>Every world we've built, poured small. All of them for less than one bottle.</p>
+      <div class="atc">Get the Samplers — $33</div>
+    </div>
+    <div class="ph">set img</div>
+  </section>
+
+  <section class="rit">
+    <span class="eyebrow">Wear it. Then live in it.</span>
+    <h2>One world, head to toe.</h2>
+    <p>Your scent, in every form you touch all day.</p>
+    <div class="rrow"><div class="ph"></div><b>Banana Hammock EDP</b><span class="pr">$79.99</span></div>
+    <div class="rrow"><div class="ph"></div><b>The Body Wash</b><span class="pr">$32</span></div>
+    <div class="rrow"><div class="ph"></div><b>The Deodorant</b><span class="pr">$28</span></div>
+    <div class="total"><s>$139.99</s> → <b>$118.99 in the builder (15%)</b></div>
+    <div class="atc">Wear the whole world</div>
+  </section>
+
+  <section class="revs">
+    <h2>40,000+ of us. <em>Says who?</em></h2>
+    <div class="rev"><span class="stars">★★★★★</span> "Bought blind. Gladdest blind buy of my life." — Verified</div>
+    <div class="rev"><span class="stars">★★★★★</span> "Smells like a memory I never had." — Verified</div>
+  </section>
+
+  <div class="foot">FOOTER — BUILD-6 · ("We bottle places you miss" → ABOUT US, BUILD-5)</div>
+  <div class="sticky"><div class="ph"></div><div><div class="nm">No.1 · Banana Hammock</div><div class="pp">$79.99</div></div><div class="atc">Add to Bag</div></div>
+</div>
+
+<div class="annos">
+  <h2>v4 — <em>Pulse launch hero</em></h2>
+  <div class="a new"><b>S3 Hero — Pulse (Pre-Release)</b>Real product confirmed in Shopify: "Pulse Eau de Parfum (Pre-Release)", unlisted, $68, 1000 units. World: THE '80S WORKOUT CRAZE — neon-friendly, perfectly playful. Green "Coming soon" chip → era tag → 64px "Pulse." beside the bottle render → notes caps line → kicker "Perfume set in a place and a year. This one's set to a heart rate." Email capture card is the PRIMARY action ("Get early access" — same verb as your explore pages). "Preview the world →" links to the Pulse EXPLORE PDP (you supply the URL when live). "Shop bestsellers ↓" keeps commerce one tap away.</div>
+  <div class="a new"><b>Email capture</b>Wired to Klaviyo (company SFF72y) via the same list-subscribe pattern as the PDP retail alerts. NEEDED FROM YOU: a "Pulse Waitlist" Klaviyo list ID (or authorize the Klaviyo connector and I'll create it). Sub-line stays truth-layer safe: "One email when it drops."</div>
+  <div class="a new"><b>S5 Values banner (NEW)</b>The comps-style "why us" band (lore.world / snif.co): sage color block, three serif claims stacked left-aligned — "Custom-crafted scents. / Naturally derived oils. / Ethically sourced ingredients." — closed by the cheeky gold tagline "— because you come first." (already yours: the explore-page footer line, now doing double duty as innuendo). Placed after press, before Trending: confidence lands before the first quick-add, costs one screen beat. Motion: three lines fade+rise staggered 80ms on scroll-in, tagline +150ms; reduced-motion static.</div>
+  <div class="a kill"><b>Killed per your note</b>Scent Worlds section (S9) — fragrance depth now lives in Trending + the Fine Fragrance category tile. Also gone with it: the House-statement hero and mosaic from v3.</div>
+  <div class="a"><b>Held from v3</b>Press under hero · Trending w/ price-on-quick-add · Explore The House 4-grid · Samplers ink banner · One world head-to-toe · promoted reviews · sticky mini-ATC (now the page's main commerce anchor since the hero sells nothing yet).</div>
+  <div class="a"><b>Motion (hero)</b>Chip pops in (200ms) → "Pulse." fades+rises w/ bottle (450ms) → notes line +150ms → capture card rises +150ms. Subtle heartbeat: the green chip pulses scale 1→1.04 every 2.4s (it's called Pulse — one wink, nothing else moves). Reduced-motion: all static, no pulse.</div>
+  <div class="a"><b>Color rhythm</b>Pulse-world plum→hot-pink hero → cream press → paper rail → cream cats → ink samplers → lilac ritual → light reviews → ink footer. No adjacent repeats.</div>
+</div>
+
+</body>
+</html>

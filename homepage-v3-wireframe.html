@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LBH Homepage v3 — The House, Playful (for approval)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  :root{--cream:#f5ecdc;--paper:#faf6ef;--ink:#2a2418;--pink:#e08a99;--hotpink:#f7668e;--sage:#6f8466;--gold:#ab8103;--goldlight:#e8c98a;--kraft:#e3d5b8;--green:#19d25f;--faint:rgba(42,36,24,.6);--rule:rgba(42,36,24,.14);--light:#fafaed;--nv:#d9d824}
+  *{box-sizing:border-box;margin:0}
+  body{background:#e9e2d2;font-family:Inter,sans-serif;color:var(--ink);display:flex;justify-content:center;gap:28px;padding:40px 16px;flex-wrap:wrap}
+  .phone{width:390px;background:var(--paper);border:1px solid var(--rule);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(42,36,24,.18);position:relative}
+  .annos{width:340px;font-size:13px;line-height:1.55}
+  .annos h2{font:italic 26px "Instrument Serif";margin-bottom:10px}
+  .annos .a{padding:10px 12px;border-left:2px solid var(--gold);background:#fff;margin-bottom:8px;border-radius:0 8px 8px 0}
+  .annos .a b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+  .annos .a.new{border-left-color:var(--hotpink)}
+  .annos .a.kill{border-left-color:#b3402e}
+  .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  section{position:relative}
+  .tag{position:absolute;top:6px;right:8px;font-size:9px;letter-spacing:.08em;background:var(--gold);color:#fff;padding:2px 7px;border-radius:99px;font-weight:600;z-index:5}
+  .tag--new{background:var(--hotpink)}
+  .ph{background:repeating-linear-gradient(45deg,#d8cbb2,#d8cbb2 8px,#e3d8c2 8px,#e3d8c2 16px);border:1px dashed var(--rule);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+
+  .ann{background:var(--ink);color:var(--cream);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
+  .hdr{display:flex;justify-content:space-between;align-items:center;background:rgba(245,236,220,.95);padding:12px 14px;border-bottom:1px solid var(--rule);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+  .hdr .logo{font:italic 18px "Instrument Serif";text-transform:none;letter-spacing:0}
+
+  /* HERO — The House, playful */
+  .hero{background:var(--light);padding:26px 16px 0;text-align:left;overflow:hidden}
+  .hero .hi{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage);font-weight:600}
+  .hero h1{font:italic 54px/0.98 "Instrument Serif";margin:8px 0 10px}
+  .hero h1 .w1{color:var(--hotpink)}
+  .hero h1 .w2{color:var(--gold)}
+  .hero h1 .w3{color:var(--sage)}
+  .hero .kick{font:italic 18px/1.35 "Instrument Serif";color:var(--ink);max-width:30ch;margin-bottom:14px}
+  .hero .ctas{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+  .atc{background:var(--green);color:#fff;border-radius:99px;text-align:center;padding:13px 20px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .hero .alt{font-size:11px;color:var(--sage);font-weight:600;text-decoration:underline}
+  .hero .micro{font-size:10.5px;color:var(--faint);margin-bottom:14px}
+  .mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;transform:translateY(8px)}
+  .mo{aspect-ratio:3/4;border-radius:10px 10px 0 0;display:flex;align-items:flex-end;padding:6px;color:#fff;font-size:8px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+  .m1{background:linear-gradient(160deg,var(--hotpink),#8f6a86)}
+  .m2{background:linear-gradient(160deg,var(--goldlight),#7a5c33)}
+  .m3{background:linear-gradient(160deg,#8ba34a,#3d8b5e)}
+  .m4{background:linear-gradient(160deg,#a8c4d8,#39586b)}
+
+  .press{background:var(--cream);padding:12px 14px;text-align:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);border-top:1px solid var(--rule)}
+
+  /* RAIL */
+  .rail{background:var(--paper);padding:24px 0 22px}
+  .rail .shead{display:flex;justify-content:space-between;align-items:baseline;padding:0 14px;margin-bottom:12px}
+  .rail h2{font:italic 32px/1 "Instrument Serif"}
+  .rail .all{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);font-weight:600}
+  .cards{display:flex;gap:10px;padding:0 14px;overflow:hidden}
+  .card{flex:0 0 155px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
+  .card .ph{height:150px;border:0;position:relative}
+  .card .no{position:absolute;top:6px;left:6px;background:var(--hotpink);color:#fff;font-size:8px;font-weight:600;padding:3px 7px;border-radius:99px}
+  .card .in{padding:8px}
+  .card b{font:italic 15px "Instrument Serif";display:block}
+  .card .era2{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .card .notes{font-size:9.5px;color:var(--faint);margin:3px 0}
+  .card .qa{background:var(--green);color:#fff;border-radius:99px;text-align:center;font-size:9.5px;font-weight:600;padding:7px;letter-spacing:.04em}
+  .card .qa s{opacity:.7;font-weight:400;margin-left:4px}
+
+  /* EXPLORE THE HOUSE — 4 grid */
+  .cats{background:var(--cream);padding:24px 0 4px}
+  .cats .shead{padding:0 14px;margin-bottom:12px}
+  .cats h2{font:italic 32px "Instrument Serif"}
+  .cats p{font-size:12.5px;color:var(--faint);margin-top:4px}
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .ct{aspect-ratio:1/1;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff}
+  .ct b{font:italic 20px "Instrument Serif";font-weight:400}
+  .ct span{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.9}
+  .c1{background:linear-gradient(180deg,#00000022,#000000aa),linear-gradient(160deg,var(--hotpink),#6b2a44)}
+  .c2{background:linear-gradient(180deg,#00000022,#000000aa),linear-gradient(160deg,#8ba34a,#2e4a33)}
+  .c3{background:linear-gradient(180deg,#00000022,#000000aa),linear-gradient(160deg,#a8c4d8,#2c3f52)}
+  .c4{background:linear-gradient(180deg,#00000022,#000000aa),linear-gradient(160deg,var(--goldlight),#5c4320)}
+
+  /* SAMPLERS */
+  .smp{background:var(--ink);color:var(--cream);padding:22px 16px;display:grid;grid-template-columns:1fr 84px;gap:12px;align-items:center}
+  .smp .eyebrow{color:var(--goldlight)}
+  .smp h2{font:italic 24px "Instrument Serif";margin:6px 0 4px}
+  .smp p{font-size:12px;color:rgba(245,236,220,.8);margin-bottom:10px}
+  .smp .atc{padding:11px;font-size:11px}
+  .smp .ph{width:84px;height:84px;border-radius:10px}
+
+  /* WEAR THE WORLD */
+  .rit{background:#e9e2f2;padding:22px 16px}
+  .rit h2{font:italic 28px "Instrument Serif";margin:4px 0 2px}
+  .rit p{font-size:12px;color:var(--faint);margin-bottom:12px}
+  .rrow{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:8px;margin-bottom:6px}
+  .rrow .ph{width:40px;height:48px;border-radius:6px}
+  .rrow b{font:italic 14px "Instrument Serif"}
+  .rrow .pr{margin-left:auto;font-size:11px;font-weight:600}
+  .rit .total{font-size:12px;text-align:center;margin:8px 0}
+  .rit .total b{color:var(--gold)}
+  .rit .atc{font-size:11px;padding:12px;display:block;text-align:center}
+
+  /* WORLDS */
+  .worlds{background:var(--light);padding:24px 14px}
+  .worlds h2{font:italic 32px "Instrument Serif";margin:4px 0 12px}
+  .wcard{border-radius:14px;padding:14px;margin-bottom:8px;color:#fff;position:relative}
+  .wcard small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;display:block}
+  .wcard b{font:italic 22px "Instrument Serif"}
+  .w1{background:linear-gradient(120deg,#4a3644,var(--hotpink))}
+  .w2{background:linear-gradient(120deg,#2e2418,var(--gold))}
+  .worlds .more{text-align:center;font-size:10px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+
+  .revs{background:var(--paper);padding:22px 16px;border-top:1px solid var(--rule)}
+  .revs h2{font:italic 28px "Instrument Serif";margin-bottom:8px}
+  .rev{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px;font-size:11px;margin-bottom:6px}
+  .rev .stars{color:var(--gold);font-size:10px}
+  .foot{background:var(--ink);color:rgba(245,236,220,.7);padding:22px 16px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+  .sticky{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--rule);display:flex;gap:10px;align-items:center;padding:8px 12px;z-index:9}
+  .sticky .ph{width:34px;height:40px;border-radius:6px}
+  .sticky .nm{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .sticky .pp{font:italic 15px "Instrument Serif"}
+  .sticky .atc{flex:1;padding:11px;font-size:10.5px}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="ann">FREE US SHIP $29+ · 40,000+ HAPPY CUSTOMERS · HAND-FILLED IN LOS ANGELES</div>
+  <div class="hdr"><span>Menu · Samplers · Bundles</span><span class="logo">Laurel Bath House</span><span>⌕ · Cart</span></div>
+
+  <!-- HERO: THE HOUSE -->
+  <section class="hero"><span class="tag tag--new">S3 · THE HOUSE</span>
+    <span class="hi">WELCOME TO THE HOUSE</span>
+    <h1>Scents with a <span class="w1">past.</span><br>Products for <span class="w2">every</span> <span class="w3">inch.</span></h1>
+    <p class="kick">Perfume set in a place and a year — worn head to toe. Fine fragrance, body wash, deodorant, cream.</p>
+    <div class="ctas"><div class="atc">Shop bestsellers →</div><span class="alt">Try the Samplers →</span></div>
+    <div class="micro">30-day returns · Ships in 12 hours</div>
+    <div class="mosaic">
+      <div class="mo m1">e-Mochi EDP</div>
+      <div class="mo m2">Cannoli wash</div>
+      <div class="mo m3">B.H. deo</div>
+      <div class="mo m4">Drench cream</div>
+    </div>
+  </section>
+
+  <!-- PRESS under hero -->
+  <div class="press">AS SEEN IN [logo] [logo] [logo] · ALSO AT GOOP · NORDSTROM · FWRD</div>
+
+  <!-- TRENDING -->
+  <section class="rail"><span class="tag">S5 · price on quick-add</span>
+    <div class="shead"><h2>Now trending <em>at the House.</em></h2><span class="all">Every scent →</span></div>
+    <div class="cards">
+      <div class="card"><div class="ph"><span class="no">★ NO. 1</span></div><div class="in"><b>Banana Hammock</b><span class="era2">Malibu, high summer</span><p class="notes">bergamot · coconut · teak</p><div class="qa">+ Add — $79.99 <s>$120</s></div></div></div>
+      <div class="card"><div class="ph"><span class="no">★ NO. 2</span></div><div class="in"><b>Cannoli</b><span class="era2">Little Italy, 1970s</span><p class="notes">lemon · cinnamon milk</p><div class="qa">+ Add — $68</div></div></div>
+      <div class="card"><div class="ph"></div><div class="in"><b>e-Mochi</b><span class="era2">a smaller internet</span><p class="notes">mochi · rice milk · fig</p><div class="qa">+ Add — $79.99</div></div></div>
+    </div>
+  </section>
+
+  <!-- EXPLORE THE HOUSE = 4 CATEGORIES -->
+  <section class="cats"><span class="tag">S6 · restored 4-grid</span>
+    <div class="shead">
+      <span class="eyebrow">Four ways to wear a world</span>
+      <h2>Explore <em>The House.</em></h2>
+      <p>Every scent world, in every form — perfume to shower to skin.</p>
+    </div>
+    <div class="cgrid">
+      <div class="ct c1"><b>Fine Fragrance</b><span>Shop fragrance →</span></div>
+      <div class="ct c2"><b>Body Wash</b><span>Shop wash →</span></div>
+      <div class="ct c3"><b>Deodorant</b><span>Shop deodorant →</span></div>
+      <div class="ct c4"><b>Body Cream</b><span>Shop cream →</span></div>
+    </div>
+  </section>
+
+  <!-- SAMPLERS -->
+  <section class="smp"><span class="tag">S7</span>
+    <div><span class="eyebrow">★ Try before you commit ★</span>
+      <h2>Meet the Samplers.</h2>
+      <p>Every world we've built, poured small. All of them for less than one bottle.</p>
+      <div class="atc">Get the Samplers — $33</div>
+    </div>
+    <div class="ph">set img</div>
+  </section>
+
+  <!-- WEAR THE WORLD -->
+  <section class="rit"><span class="tag tag--new">S8 · breadth proof</span>
+    <span class="eyebrow">Wear it. Then live in it.</span>
+    <h2>One world, head to toe.</h2>
+    <p>Your scent, in every form you touch all day.</p>
+    <div class="rrow"><div class="ph"></div><b>Banana Hammock EDP</b><span class="pr">$79.99</span></div>
+    <div class="rrow"><div class="ph"></div><b>The Body Wash</b><span class="pr">$32</span></div>
+    <div class="rrow"><div class="ph"></div><b>The Deodorant</b><span class="pr">$28</span></div>
+    <div class="total"><s>$139.99</s> → <b>$118.99 in the builder (15%)</b></div>
+    <div class="atc">Wear the whole world</div>
+  </section>
+
+  <!-- SCENT WORLDS -->
+  <section class="worlds"><span class="tag">S9 · fragrance depth</span>
+    <span class="eyebrow">Every scent is a place and a year</span>
+    <h2>The Scent <em>Worlds.</em></h2>
+    <div class="wcard w1"><small>CHAPTER 09 · A SMALLER INTERNET, 2003</small><b>e-Mochi</b></div>
+    <div class="wcard w2"><small>LATE NIGHT · CLOSER THAN IT LOOKS</small><b>Not Vanilla</b></div>
+    <div class="more">… all 11 worlds · bg tints toward each world's accent</div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="revs"><span class="tag">S10</span>
+    <h2>40,000+ of us. <em>Says who?</em></h2>
+    <div class="rev"><span class="stars">★★★★★</span> "Bought blind. Gladdest blind buy of my life." — Verified</div>
+    <div class="rev"><span class="stars">★★★★★</span> "Smells like a memory I never had." — Verified</div>
+  </section>
+
+  <div class="foot">FOOTER — BUILD-6 · ("We bottle places you miss" → ABOUT US page, BUILD-5)</div>
+  <div class="sticky"><div class="ph"></div><div><div class="nm">No.1 · Banana Hammock</div><div class="pp">$79.99</div></div><div class="atc">Add to Bag</div></div>
+</div>
+
+<div class="annos">
+  <h2>v3 — <em>The House, playful</em></h2>
+  <div class="a new"><b>S3 Hero — The House itself</b>No single product. Playful two-line serif at 54px with per-word color pops (e-Mochi-page energy on #fafaed), takeaway line = story + breadth ("worn head to toe" + the four formats named). Primary green CTA anchors to Trending; sampler off-ramp + guarantee micro-line survive. Product MOSAIC (4 world-colored tiles: EDP · wash · deo · cream) crests the fold — this IS the "rail peek" evolved: breadth is the scroll cue now. Motion: headline words color-pop in sequence (300ms, stagger 80ms), mosaic tiles rise 12px staggered; all <700ms; reduced-motion static.</div>
+  <div class="a"><b>S4 Press</b>Moved directly under the hero per your note — one compressed row.</div>
+  <div class="a"><b>S5 Trending</b>Quick-adds now carry live price + strike ("+ Add — $79.99 ~~$120~~"). Note teasers + era tags + No.1–3 stickers stay.</div>
+  <div class="a"><b>S6 Explore The House</b>Restored as your 4-category grid, full-bleed 2×2, each category in its own color scrim, specific CTAs. This is the breadth statement: four product lines, equal billing.</div>
+  <div class="a"><b>S7 Samplers</b>Ink banner, savings math, unchanged position logic (within two swipes of the categories).</div>
+  <div class="a new"><b>S8 One world, head to toe</b>Kept (it IS the "many products" proof) but reframed to breadth language. Live math only; routes to the builder.</div>
+  <div class="a"><b>S9 Scent Worlds</b>Fragrance depth lives here (all 11, accent colors) — clearly a chapter of the house, not the whole house.</div>
+  <div class="a kill"><b>Killed per your notes</b>Tier-ladder strip (too dense — /bundles' job) · "We bottle places you miss" section (→ About Us, BUILD-5) · single-product hero · cinematic-moody hero treatment.</div>
+  <div class="a"><b>Color rhythm</b>light → cream → paper → cream → ink → lilac → light → paper → ink. No adjacent repeats; playful saturation lives in the mosaic, category scrims, and world cards.</div>
+  <div class="a"><b>Held from v2</b>Sticky mini-ATC (shows live No.1) · truth layer once + micro-lines · one green action per screen · motion system (fade+rise, color washes, no blur/word-stagger).</div>
+</div>
+
+</body>
+</html>

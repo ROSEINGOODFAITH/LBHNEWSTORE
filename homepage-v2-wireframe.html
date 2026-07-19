@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LBH Homepage v2 — Audit-Driven Wireframe (for approval)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  :root{--cream:#f5ecdc;--paper:#faf6ef;--ink:#2a2418;--pink:#e08a99;--sage:#6f8466;--gold:#ab8103;--kraft:#e3d5b8;--green:#19d25f;--faint:rgba(42,36,24,.6);--rule:rgba(42,36,24,.14);--emochi:#f7668e;--light:#fafaed}
+  *{box-sizing:border-box;margin:0}
+  body{background:#e9e2d2;font-family:Inter,sans-serif;color:var(--ink);display:flex;justify-content:center;gap:28px;padding:40px 16px;flex-wrap:wrap}
+  .phone{width:390px;background:var(--paper);border:1px solid var(--rule);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(42,36,24,.18);position:relative}
+  .annos{width:340px;font-size:13px;line-height:1.55}
+  .annos h2{font:italic 26px "Instrument Serif";margin-bottom:10px}
+  .annos .a{padding:10px 12px;border-left:2px solid var(--gold);background:#fff;margin-bottom:8px;border-radius:0 8px 8px 0}
+  .annos .a b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+  .annos .a.new{border-left-color:var(--pink)}
+  .annos .a.kill{border-left-color:#b3402e}
+  .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  section{position:relative}
+  .tag{position:absolute;top:6px;right:8px;font-size:9px;letter-spacing:.08em;background:var(--gold);color:#fff;padding:2px 7px;border-radius:99px;font-weight:600;z-index:5}
+  .tag--new{background:var(--pink)}
+  .ph{background:repeating-linear-gradient(45deg,#d8cbb2,#d8cbb2 8px,#e3d8c2 8px,#e3d8c2 16px);border:1px dashed var(--rule);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+
+  /* 1 announcement */
+  .ann{background:var(--ink);color:var(--cream);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
+  .ann b{color:var(--green);font-weight:600}
+  /* 2 header */
+  .hdr{display:flex;justify-content:space-between;align-items:center;background:rgba(245,236,220,.95);padding:12px 14px;border-bottom:1px solid var(--rule);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+  .hdr .logo{font:italic 18px "Instrument Serif";text-transform:none;letter-spacing:0}
+  /* 3 hero */
+  .hero{background:linear-gradient(150deg,#3d8b5e 0%,#8ba34a 55%,#e8c730 100%);color:#fff;padding:120px 18px 12px;position:relative}
+  .hero__scrim{position:absolute;inset:auto 0 0 0;height:75%;background:linear-gradient(180deg,transparent,rgba(26,18,9,.72))}
+  .hero *{position:relative}
+  .hero .era{font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
+  .hero h1{font:italic 48px/1 "Instrument Serif";margin:6px 0 4px}
+  .hero .kick{font:italic 17px/1.3 "Instrument Serif";margin-bottom:12px}
+  .buyrow{background:rgba(250,246,239,.96);color:var(--ink);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+  .buyrow .l1{display:flex;justify-content:space-between;align-items:baseline;font-size:12px}
+  .buyrow .l1 .stars{color:var(--gold)}
+  .buyrow .price{font:italic 17px "Instrument Serif"}
+  .buyrow .price s{font:11px Inter;color:var(--faint)}
+  .atc{background:var(--green);color:#fff;border-radius:99px;text-align:center;padding:13px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .buyrow .micro{font-size:10.5px;color:var(--faint);display:flex;justify-content:space-between}
+  .buyrow .micro a{color:var(--sage);font-weight:600;text-decoration:underline}
+  .hero .proof{display:block;text-align:center;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(26,18,9,.55);border-radius:99px;padding:6px;margin-top:8px}
+  .peek{display:flex;gap:8px;padding:10px 14px 0;transform:translateY(12px)}
+  .peek .ph{width:120px;height:44px;border-radius:10px 10px 0 0}
+  /* 4 rail */
+  .rail{background:var(--cream);padding:26px 0 22px;border-top:1px solid var(--rule)}
+  .rail .shead{display:flex;justify-content:space-between;align-items:baseline;padding:0 14px;margin-bottom:12px}
+  .rail h2{font:italic 32px/1 "Instrument Serif"}
+  .rail .all{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);font-weight:600}
+  .cards{display:flex;gap:10px;padding:0 14px;overflow:hidden}
+  .card{flex:0 0 150px;background:var(--paper);border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
+  .card .ph{height:150px;border:0;position:relative}
+  .card .no{position:absolute;top:6px;left:6px;background:var(--pink);color:#fff;font-size:8px;font-weight:600;padding:3px 7px;border-radius:99px}
+  .card .in{padding:8px}
+  .card b{font:italic 15px "Instrument Serif";display:block}
+  .card .era2{font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .card .notes{font-size:9.5px;color:var(--faint);margin:3px 0}
+  .card .qa{background:var(--green);color:#fff;border-radius:99px;text-align:center;font-size:9px;font-weight:600;padding:7px;letter-spacing:.08em}
+  /* 5 samplers */
+  .smp{background:var(--ink);color:var(--cream);padding:22px 16px;display:grid;grid-template-columns:1fr 84px;gap:12px;align-items:center}
+  .smp .eyebrow{color:var(--gold)}
+  .smp h2{font:italic 24px "Instrument Serif";margin:6px 0 4px}
+  .smp p{font-size:12px;color:rgba(245,236,220,.8);margin-bottom:10px}
+  .smp .atc{padding:11px;font-size:11px}
+  .smp .ph{width:84px;height:84px;border-radius:10px}
+  /* 6 tiers */
+  .tiers{background:var(--kraft);padding:22px 16px}
+  .tiers h3{font:italic 24px "Instrument Serif";margin:4px 0 10px}
+  .tiers .row{display:flex;gap:8px}
+  .tier{flex:1;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);text-align:center;padding:10px 4px}
+  .tier b{font:italic 20px "Instrument Serif";display:block}
+  .tier span{font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  .tier.hit{background:var(--gold);color:#fff}
+  .tier.hit span{color:rgba(255,255,255,.8)}
+  .tiers .math{font-size:11px;margin-top:10px;text-align:center}
+  .tiers .cta2{display:block;background:var(--ink);color:var(--cream);border-radius:99px;text-align:center;padding:12px;font-size:10.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-top:10px;text-decoration:none}
+  /* 7 worlds */
+  .worlds{background:var(--light);padding:26px 14px}
+  .worlds h2{font:italic 32px "Instrument Serif";margin:4px 0 12px}
+  .wcard{border-radius:14px;padding:14px;margin-bottom:8px;color:#fff;position:relative;overflow:hidden}
+  .wcard small{font-size:9px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;display:block}
+  .wcard b{font:italic 22px "Instrument Serif"}
+  .wcard .own{font-size:9.5px;background:rgba(255,255,255,.2);border-radius:99px;padding:4px 9px;position:absolute;right:12px;bottom:12px}
+  .w1{background:linear-gradient(120deg,#4a3644,var(--emochi))}
+  .w2{background:linear-gradient(120deg,#2e2418,#ab8103)}
+  .worlds .more{text-align:center;font-size:10px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase}
+  /* 8 ritual */
+  .rit{background:#e2e8dd;padding:22px 16px}
+  .rit h2{font:italic 28px "Instrument Serif";margin:4px 0 2px}
+  .rit p{font-size:12px;color:var(--faint);margin-bottom:12px}
+  .rrow{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:8px;margin-bottom:6px}
+  .rrow .ph{width:40px;height:48px;border-radius:6px}
+  .rrow b{font:italic 14px "Instrument Serif"}
+  .rrow .pr{margin-left:auto;font-size:11px;font-weight:600}
+  .rit .total{font-size:12px;text-align:center;margin:8px 0}
+  .rit .total b{color:var(--gold)}
+  .rit .atc{font-size:11px;padding:12px}
+  /* 9-12 compressed */
+  .press{background:var(--cream);padding:14px;text-align:center;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .house{background:var(--paper);padding:22px 16px;border-top:1px solid var(--rule)}
+  .house h2{font:italic 28px "Instrument Serif";margin:4px 0 8px}
+  .house .tiles{display:flex;gap:6px}
+  .house .ph{flex:1;height:64px;border-radius:8px}
+  .revs{background:var(--light);padding:22px 16px}
+  .revs h2{font:italic 28px "Instrument Serif";margin-bottom:8px}
+  .rev{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:10px;font-size:11px;margin-bottom:6px}
+  .rev .stars{color:var(--gold);font-size:10px}
+  .foot{background:var(--ink);color:rgba(245,236,220,.7);padding:22px 16px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;text-align:center}
+  /* sticky */
+  .sticky{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--rule);display:flex;gap:10px;align-items:center;padding:8px 12px;z-index:9}
+  .sticky .ph{width:34px;height:40px;border-radius:6px}
+  .sticky .nm{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .sticky .pp{font:italic 15px "Instrument Serif"}
+  .sticky .atc{flex:1;padding:11px;font-size:10.5px}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <!-- 1 -->
+  <div class="ann">FREE US SHIP $29+ · <b>BUY 2+ SAVE 15% →</b> · 40,000+ HAPPY CUSTOMERS</div>
+  <!-- 2 -->
+  <div class="hdr"><span>Menu · Samplers · Bundles</span><span class="logo">Laurel Bath House</span><span>⌕ · Cart</span></div>
+  <!-- 3 HERO -->
+  <section class="hero"><span class="tag">S3 · rebuilt</span>
+    <div class="hero__scrim"></div>
+    <span class="era">CHAPTER 05 · MALIBU, HIGH SUMMER · EAU DE PARFUM 50ML</span>
+    <h1>Banana Hammock.</h1>
+    <p class="kick">Perfume set in a place and a year.</p>
+    <div class="buyrow">
+      <div class="l1"><span class="stars">★★★★★ <span style="color:var(--faint)">4.9 · live</span></span><span class="price">$79.99 <s>$120</s></span></div>
+      <div class="atc">Add to Bag — $79.99</div>
+      <div class="micro"><span>30-day returns · Ships in 12 hrs</span><a>Not sure? Try the Samplers →</a></div>
+    </div>
+    <span class="proof">40,000+ HAPPY CUSTOMERS · HAND-FILLED IN LOS ANGELES</span>
+    <div class="peek"><div class="ph">rail peek</div><div class="ph">rail peek</div><div class="ph">peek</div></div>
+  </section>
+  <!-- 4 RAIL -->
+  <section class="rail"><span class="tag">S4 · moved up</span>
+    <div class="shead"><h2>Now trending <em>at the House.</em></h2><span class="all">Every scent →</span></div>
+    <div class="cards">
+      <div class="card"><div class="ph"><span class="no">★ NO. 1</span></div><div class="in"><b>Banana Hammock</b><span class="era2">Malibu, high summer</span><p class="notes">bergamot · coconut · teak</p><div class="qa">+ Quick add</div></div></div>
+      <div class="card"><div class="ph"><span class="no">★ NO. 2</span></div><div class="in"><b>Cannoli</b><span class="era2">Little Italy, 1970s</span><p class="notes">lemon · cinnamon milk</p><div class="qa">+ Quick add</div></div></div>
+      <div class="card"><div class="ph"></div><div class="in"><b>e-Mochi</b><span class="era2">a smaller internet</span><p class="notes">mochi · rice milk · fig</p><div class="qa">+ Quick add</div></div></div>
+    </div>
+  </section>
+  <!-- 5 SAMPLERS -->
+  <section class="smp"><span class="tag">S5 · promoted</span>
+    <div><span class="eyebrow">★ Try before you commit ★</span>
+      <h2>Meet the Samplers.</h2>
+      <p>Every world we've built, poured small. All 11 for less than one bottle.</p>
+      <div class="atc">Get the Samplers — $33</div>
+    </div>
+    <div class="ph">set img</div>
+  </section>
+  <!-- 6 TIERS -->
+  <section class="tiers"><span class="tag tag--new">S6 · NEW</span>
+    <span class="eyebrow">Build your house</span>
+    <h3>The more you house, the less you pay.</h3>
+    <div class="row"><div class="tier hit"><b>15%</b><span>2–3 items</span></div><div class="tier"><b>25%</b><span>4–5 items</span></div><div class="tier"><b>40%</b><span>6+ items</span></div></div>
+    <div class="math">2 from Trending: <s>$159.98</s> → <b>$135.98</b> in the builder</div>
+    <a class="cta2">Start a bundle →</a>
+  </section>
+  <!-- 7 WORLDS -->
+  <section class="worlds"><span class="tag">S7 · all 11 + color</span>
+    <span class="eyebrow">The index</span>
+    <h2>Explore <em>The House.</em></h2>
+    <div class="wcard w1"><small>CHAPTER 09 · A SMALLER INTERNET, 2003</small><b>e-Mochi</b><span class="own">Own this world →</span></div>
+    <div class="wcard w2"><small>LATE NIGHT · CLOSER THAN IT LOOKS</small><b>Not Vanilla</b><span class="own">Own this world →</span></div>
+    <div class="more">… all 11 worlds, each in its own accent · bg crossfades per card</div>
+  </section>
+  <!-- 8 RITUAL -->
+  <section class="rit"><span class="tag tag--new">S8 · NEW (replaces Duo)</span>
+    <span class="eyebrow">Wear it. Then live in it.</span>
+    <h2>Wear the whole world.</h2>
+    <p>Wash, deodorant, cream — in your scent.</p>
+    <div class="rrow"><div class="ph"></div><b>Banana Hammock EDP</b><span class="pr">$79.99</span></div>
+    <div class="rrow"><div class="ph"></div><b>The Body Wash</b><span class="pr">$32</span></div>
+    <div class="rrow"><div class="ph"></div><b>The Deodorant</b><span class="pr">$28</span></div>
+    <div class="total"><s>$139.99</s> → <b>$118.99 — save $21 (15%)</b></div>
+    <div class="atc">Wear the whole world</div>
+  </section>
+  <!-- 9-12 -->
+  <div class="press">AS SEEN IN [logos] · ALSO AT GOOP · NORDSTROM · FWRD</div>
+  <section class="house"><span class="tag">S10 · halved + rewritten</span>
+    <span class="eyebrow">From the House</span><h2>We bottle places <em>you miss.</em></h2>
+    <div class="tiles"><div class="ph">ing.</div><div class="ph">ing.</div><div class="ph">ing.</div></div>
+  </section>
+  <section class="revs"><span class="tag">S11 · promoted</span>
+    <h2>40,000+ of us. <em>Says who?</em></h2>
+    <div class="rev"><span class="stars">★★★★★</span> "Bought blind. Gladdest blind buy of my life." — Verified</div>
+    <div class="rev"><span class="stars">★★★★★</span> "Smells like a memory I never had." — Verified</div>
+  </section>
+  <div class="foot">FOOTER — BUILD-6 (nav · legal · email capture) — dependency before ship</div>
+  <!-- sticky -->
+  <div class="sticky"><div class="ph"></div><div><div class="nm">Banana Hammock</div><div class="pp">$79.99</div></div><div class="atc">Add to Bag</div></div>
+</div>
+
+<div class="annos">
+  <h2>Homepage v2 — <em>the winning direction</em></h2>
+  <div class="a"><b>The law</b>Every screen: ONE message + ONE action (the 8% explore rule). No two adjacent sections share a background. One green action per screen.</div>
+  <div class="a"><b>S3 Hero</b>Live No.1 bestseller world. 4-element stack: era+category line (12px) → 48px serif name → positioning kicker → buy row w/ stars, green ATC, guarantee micro-line + sampler off-ramp. Proof pill demoted below. Motion: bg 300ms → era+h1 450ms → buy row +150ms, ALL legible <700ms. Rail cards peek = scroll cue.</div>
+  <div class="a"><b>S4 Rail</b>Top-5 live BEST_SELLING. Cards gain era tag + 3-word note teaser (the comparison framework) + stars. 60ms stagger entrance. "Every scent →".</div>
+  <div class="a"><b>S5 Samplers</b>Promoted to slot 5 — the skeptic's answer within two swipes. Savings math per explore pattern.</div>
+  <div class="a new"><b>S6 Tier ladder (NEW)</b>15/25/40 with LIVE example math; gold fill sweeps to the earned tier on any quick-add (450ms, reduced-motion: static). The only stated reason to buy 2+ — AOV $62.70→$99 lever.</div>
+  <div class="a"><b>S7 Worlds</b>ALL 11 worlds, per-world accent gradients + era tags; section bg crossfades toward each card's accent at 60% visibility (500ms; cut for reduced-motion). "Own this world →" prefills /bundles.</div>
+  <div class="a new"><b>S8 Wear the World (NEW)</b>Replaces Duo. Hero-world EDP+wash+deo with live math and −15% story. The brand's own logic as an AOV machine.</div>
+  <div class="a"><b>S9–S11</b>Press demoted to one row. Brand-edu halved: "We bottle places you miss." Reviews promoted w/ skeptic-curated quotes + claims folded into header.</div>
+  <div class="a new"><b>Sticky mini-ATC (NEW)</b>Docks when hero buy row exits (250ms slide; reduced-motion: instant). Swaps to "Shop bestsellers ↑" after rail passes. Attacks the 8.4% cart-add leak directly.</div>
+  <div class="a kill"><b>Killed</b>Trust strip (§4 dupe) · claims marquee (§12) · word-stagger BlurText · Reveal blur filter · "Custom-crafted scents. Universally adored." · gold #e8c98a as text (→ #ab8103) · category tiles as a top-level section (folded into nav chips + ritual logic; Phase 2 test).</div>
+  <div class="a"><b>Dependencies</b>Footer = BUILD-6 before homepage ships. Cart drawer gains next-tier progress bar (replaces free-ship bar — $29 is already cleared by everyone).</div>
+  <div class="a"><b>Full spec</b>See HOMEPAGE-AUDIT-BRIEF.md — 8 agent verdicts, debate rulings, A–I brief, 4-phase plan, 7 A/B tests.</div>
+</div>
+
+</body>
+</html>

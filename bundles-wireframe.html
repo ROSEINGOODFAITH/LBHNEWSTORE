@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LBH /bundles — Wireframe (folder system)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+  :root{--cream:#f5ecdc;--paper:#faf6ef;--ink:#2a2418;--pink:#e08a99;--sage:#6f8466;--gold:#e8c98a;--kraft:#e3d5b8;--faint:rgba(42,36,24,.55);--rule:rgba(42,36,24,.14)}
+  *{box-sizing:border-box;margin:0}
+  body{background:#e9e2d2;font-family:Inter,sans-serif;color:var(--ink);display:flex;justify-content:center;gap:28px;padding:40px 16px;flex-wrap:wrap}
+  .phone{width:390px;background:var(--paper);border:1px solid var(--rule);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(42,36,24,.18)}
+  .annos{width:330px;font-size:13px;line-height:1.55}
+  .annos h2{font:italic 26px "Instrument Serif";margin-bottom:10px}
+  .annos .a{padding:10px 12px;border-left:2px solid var(--gold);background:#fff;margin-bottom:8px;border-radius:0 8px 8px 0}
+  .annos .a b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+  .annos .a.new{border-left-color:var(--pink)}
+  .eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
+  section{padding:22px 18px;border-bottom:1px solid var(--rule);position:relative}
+  .tag{position:absolute;top:8px;right:10px;font-size:9px;letter-spacing:.1em;background:var(--gold);color:var(--ink);padding:2px 7px;border-radius:99px;font-weight:600;z-index:3}
+  .ph{background:repeating-linear-gradient(45deg,#eee3cf,#eee3cf 8px,#f5eee0 8px,#f5eee0 16px);border:1px dashed var(--rule);display:flex;align-items:center;justify-content:center;color:var(--faint);font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+  .bar{background:var(--ink);color:var(--cream);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:8px}
+  h1.hero{font:italic 44px/1 "Instrument Serif"}
+  .chips{display:flex;gap:6px;margin-top:10px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+  .chips span{border:1px solid var(--rule);padding:4px 9px;border-radius:99px}
+  /* folders */
+  .folder{position:relative;background:var(--kraft);border:1.5px solid var(--ink);border-radius:0 12px 12px 12px;margin-top:26px;padding:14px}
+  .folder:before{content:"";position:absolute;top:-14px;left:-1.5px;width:44%;height:14px;background:var(--kraft);border:1.5px solid var(--ink);border-bottom:0;border-radius:8px 14px 0 0}
+  .folder .fname{font:italic 21px "Instrument Serif"}
+  .folder .save{position:absolute;top:10px;right:12px;background:var(--pink);color:#fff;font-size:10px;font-weight:600;padding:3px 9px;border-radius:99px}
+  .folder .contents{font-size:11px;color:var(--faint);margin:8px 0 10px;line-height:1.6}
+  .folder .frow{display:flex;gap:8px;align-items:center}
+  .folder .frow .ph{width:44px;height:52px;flex:none;background:#efe6d2}
+  .folder .cta{margin-left:auto;background:var(--ink);color:var(--cream);border-radius:99px;padding:8px 14px;font-size:10.5px;font-weight:600;letter-spacing:.08em;white-space:nowrap}
+  .folder .price{font-size:12px;font-weight:600}
+  .folder .price s{color:var(--faint);font-weight:400;font-size:11px}
+  /* tiers */
+  .tiers{display:flex;gap:8px;margin-top:12px}
+  .tier{flex:1;border:1.5px solid var(--ink);border-radius:12px;text-align:center;padding:10px 4px;background:#fff}
+  .tier.hit{background:var(--gold)}
+  .tier b{font:italic 20px "Instrument Serif";display:block}
+  .tier span{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+  /* tabs */
+  .tabs{display:flex;gap:12px;overflow:auto;margin-top:14px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+  .tabs span i{font-style:normal;color:var(--sage);margin-right:3px;font-size:9px}
+  .tabs .on{border-bottom:2px solid var(--ink);font-weight:600}
+  /* grid */
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .item{border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
+  .item .ph{height:92px;border:0;border-bottom:1px solid var(--rule)}
+  .item .in{padding:8px}
+  .item b{font:italic 13px "Instrument Serif";display:block}
+  .item span{font-size:10px;color:var(--faint)}
+  .item .add{display:block;margin-top:6px;text-align:center;border:1px solid var(--ink);border-radius:99px;padding:5px;font-size:10px;font-weight:600}
+  .item.inb{outline:2px solid var(--gold)}
+  .item.inb .add{background:var(--ink);color:var(--cream)}
+  /* tray */
+  .tray{position:sticky;bottom:0;background:var(--ink);color:var(--cream);padding:10px 14px}
+  .tray .row{display:flex;align-items:center;gap:10px;font-size:11px}
+  .tray .thumbs{display:flex}
+  .tray .thumbs i{width:26px;height:32px;background:#453c2d;border:1px solid rgba(245,236,220,.3);border-radius:4px;margin-left:-8px}
+  .tray .thumbs i:first-child{margin-left:0}
+  .tray .meter{height:4px;background:rgba(245,236,220,.2);border-radius:99px;margin:8px 0 6px;position:relative}
+  .tray .meter i{position:absolute;left:0;top:0;bottom:0;width:55%;background:var(--gold);border-radius:99px}
+  .tray .b{margin-left:auto;background:var(--cream);color:var(--ink);border-radius:99px;padding:9px 14px;font-weight:600;font-size:11px;white-space:nowrap}
+  .tray .sub{font-size:9.5px;color:rgba(245,236,220,.65)}
+  h3.sec{font:italic 24px "Instrument Serif";margin-top:4px}
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="bar">Free US shipping over $29 · Bundle &amp; save</div>
+
+  <!-- HERO -->
+  <section>
+    <span class="tag">HERO</span>
+    <span class="eyebrow">Save up to 20%</span>
+    <h1 class="hero">Bundle &amp; Save.</h1>
+    <p style="font-size:13px;color:var(--faint);margin-top:8px">More in your ritual, less out of your wallet. Choose a curated folder — or build your own.</p>
+    <div class="chips"><span>[ bundle &amp; save ]</span><span>[ same scent ]</span><span>[ less $$ ]</span></div>
+  </section>
+
+  <!-- CURATED FOLDERS -->
+  <section>
+    <span class="tag">CURATED FOLDERS</span>
+    <span class="eyebrow">The house folders — real live SKUs</span>
+
+    <div class="folder">
+      <div class="save">Save $·live</div>
+      <div class="fname">Cuffing Season</div>
+      <div class="contents">— Cuffed Body Wash 2-Pack<br>— contents from live bundle product</div>
+      <div class="frow"><div class="ph"></div><div class="ph"></div><div class="price"><s>$·compareAt</s> $·live</div><div class="cta">Open folder →</div></div>
+    </div>
+
+    <div class="folder">
+      <div class="save">Save $·live</div>
+      <div class="fname">Deo Discovery Pack</div>
+      <div class="contents">— 3 Solid Serum Deodorants — one of each scent</div>
+      <div class="frow"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="price">$·live</div><div class="cta">Open folder →</div></div>
+    </div>
+
+    <div class="folder">
+      <div class="save">Save $·live</div>
+      <div class="fname">Body Wash Discovery Set</div>
+      <div class="contents">— The house in four washes</div>
+      <div class="frow"><div class="ph"></div><div class="ph"></div><div class="price">$·live</div><div class="cta">Open folder →</div></div>
+    </div>
+
+    <div class="folder">
+      <div class="save">Save $·live</div>
+      <div class="fname">2 &amp; 3-Packs</div>
+      <div class="contents">— Nudie 2-Pack · Nudie 3-Pack · Araki 6-Pack — per-unit price shown on each</div>
+      <div class="frow"><div class="ph"></div><div class="ph"></div><div class="price">$·live /unit</div><div class="cta">Open folder →</div></div>
+    </div>
+  </section>
+
+  <!-- MIX & MATCH -->
+  <section style="background:var(--cream)">
+    <span class="tag">MIX &amp; MATCH</span>
+    <h3 class="sec">Build your own.</h3>
+    <p style="font-size:12px;color:var(--faint);margin-top:6px">Pick 3 or more. The more you add, the deeper the discount — applied automatically at checkout.</p>
+    <div class="tiers">
+      <div class="tier hit"><b>10%</b><span>3–4 items</span></div>
+      <div class="tier"><b>15%</b><span>5–7 items</span></div>
+      <div class="tier"><b>20%</b><span>8+ items</span></div>
+    </div>
+    <div class="tabs">
+      <span class="on"><i>01</i>All</span>
+      <span><i>02</i>Fragrance</span>
+      <span><i>03</i>Body Wash</span>
+      <span><i>04</i>Deodorant</span>
+      <span><i>05</i>Body Cream</span>
+      <span><i>06</i>Samplers</span>
+    </div>
+    <p style="font:italic 15px 'Instrument Serif';margin-top:12px">Add items to your folder ↓</p>
+    <div class="grid">
+      <div class="item inb"><div class="ph"></div><div class="in"><b>Not Vanilla EDP</b><span>fragrance · $·live</span><div class="add">✓ In folder</div></div></div>
+      <div class="item"><div class="ph"></div><div class="in"><b>Mourning Wood Wash</b><span>body wash · $·live</span><div class="add">+ Add</div></div></div>
+      <div class="item inb"><div class="ph"></div><div class="in"><b>Cuffed Deo</b><span>deodorant · $·live</span><div class="add">✓ In folder</div></div></div>
+      <div class="item"><div class="ph"></div><div class="in"><b>Banana Hammock Cream</b><span>body cream · $·live</span><div class="add">+ Add</div></div></div>
+      <div class="item inb"><div class="ph"></div><div class="in"><b>Samplers</b><span>discovery · $·live</span><div class="add">✓ In folder</div></div></div>
+      <div class="item"><div class="ph"></div><div class="in"><b>Nudie Wash</b><span>body wash · $·live</span><div class="add">+ Add</div></div></div>
+    </div>
+  </section>
+
+  <!-- STICKY TRAY -->
+  <div class="tray">
+    <div class="row">
+      <div class="thumbs"><i></i><i></i><i></i></div>
+      <div><b>3 items</b> · <span style="color:var(--gold)">10% unlocked</span><br><span class="sub">2 more for 15% · Save: $·live · Total: $·live</span></div>
+      <div class="b">Checkout folder</div>
+    </div>
+    <div class="meter"><i></i></div>
+  </div>
+</div>
+
+<div class="annos">
+  <h2>/bundles — the folder system</h2>
+  <div class="a"><b>Adaptation</b>Doron's structure, LBH's world: manila "house folders" in kraft #e3d5b8 with real folder-tab die cuts and ink borders — each curated card IS a live bundle SKU (Cuffing Season, Deo Discovery, Wash Discovery Set, 2/3-packs), so every Save $ chip and price is live Shopify data. "Open folder →" goes to the bundle's PDP.</div>
+  <div class="a new"><b>Mix &amp; Match mechanics</b>Tiers are REAL Shopify automatic discounts I'll create with your sign-off: proposing 10% at 3–4 items / 15% at 5–7 / 20% at 8+ (all products eligible incl. EDPs, per your call). Builder totals = checkout totals, always. Tier chips light gold as you cross thresholds.</div>
+  <div class="a new"><b>The tray</b>Sticky bottom folder tray: stacked thumbnails, item count, current tier, "2 more for 15%" nudge (honest math, not fake urgency), live save/total, one-tap Checkout folder (single cart add of all lines). Progress meter to the next tier.</div>
+  <div class="a"><b>Tabs + grid</b>01–06 numbered tabs (Doron's device) filter the full catalog: All / Fragrance / Body Wash / Deodorant / Body Cream / Samplers. Cards: serif name, category + live price, + Add toggles to "✓ In folder" with a gold outline. Sold-out items never render.</div>
+  <div class="a"><b>Integration</b>Nav gets a "Bundles" link; the PDP bundle slots (wash pack line, deo pack ladder, cream ritual card) deep-link here with the same-scent items pre-added to the folder. Cart drawer later shows the tier meter (BUILD-7).</div>
+  <div class="a"><b>Needs your sign-off</b>The exact tier numbers (10/15/20 at 3/5/8 is my proposal — with EDPs eligible, a $360 3-EDP folder discounts $36 at 10%). Confirm or adjust and I'll create the automatic discounts in Shopify as part of the build.</div>
+</div>
+
+</body>
+</html>

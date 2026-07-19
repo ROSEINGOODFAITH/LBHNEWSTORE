@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your House — Laurel Bath House</title>
+  <meta name="description" content="Pick 3 scents, save 24%. Bundle your way through the house — Mourning Wood, Cuffed, Araki 40, Rocket Moon, Banana Hammock, Cannoli." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%232a2418'/><text x='4' y='22' font-family='monospace' font-size='10' fill='%23f5ecdc'>LBH</text></svg>" />
+  <style>
+    /* ── BUILD-YOUR-HOUSE PAGE EXTRAS ── */
+    .byh-hero {
+      background: var(--ink);
+      color: var(--cream);
+      text-align: center;
+      padding: 32px 16px 24px;
+    }
+    .byh-hero__eyebrow {
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: .12em;
+      color: var(--pink);
+      margin-bottom: 20px;
+    }
+    .byh-hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 300;
+      line-height: 1.1;
+      margin: 0 0 16px;
+    }
+    .byh-hero__title em {
+      font-style: italic;
+      color: var(--pink);
+    }
+    .byh-hero__sub {
+      font-size: 1rem;
+      line-height: 1.65;
+      opacity: .8;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+    .byh-hero__pills {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .byh-hero__pill {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      font-family: var(--font-body);
+      font-size: 8px;
+    }
+
+    /* ── CONFIGURATOR LAYOUT ── */
+    .configurator {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* Step indicators */
+    .config-steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin-bottom: 40px;
+      justify-content: center;
+    }
+    .config-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 8px;
+      letter-spacing: .06em;
+      color: var(--ink);
+      opacity: .35;
+      transition: opacity .2s, background .2s;
+      cursor: default;
+    }
+    .config-step__num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: currentColor;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--cream);
+    }
+    .config-step--done .config-step__num { background: var(--sage); }
+    .config-step--done { opacity: .55; }
+    .config-step--active { opacity: 1; }
+    .config-step--active .config-step__num { background: var(--ink); }
+    .config-step-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--ink);
+      opacity: .2;
+    }
+
+    /* Main layout: body + sidebar */
+    .config-body {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .config-body { grid-template-columns: 1fr; }
+    }
+
+    /* Panels */
+    .config-panel { display: none; }
+    .config-panel.active { display: block; }
+
+    .config-panel__title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin: 0 0 6px;
+    }
+    .config-panel__sub {
+      font-size: .88rem;
+      opacity: .6;
+      margin: 0 0 28px;
+    }
+
+    /* Scent grid */
+    .config-scent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .config-card {
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .15s, box-shadow .15s;
+      position: relative;
+    }
+    .config-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+    .config-card.selected {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px var(--ink);
+    }
+    .config-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .config-card__art {
+      height: 100px;
+      position: relative;
+    }
+    .config-card__art::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg, transparent, transparent 4px, rgba(255,255,255,.04) 4px, rgba(255,255,255,.04) 8px
+      );
+    }
+    .config-card__name {
+      font-family: var(--font-body);
+      font-size: 8px;
+      padding: 12px 12px 4px;
+      line-height: 1.6;
+    }
+    .config-card__notes {
+      font-size: .75rem;
+      color: var(--ink);
+      opacity: .6;
+      padding: 0 12px 4px;
+      line-height: 1.5;
+    }
+    .config-card__price {
+      font-family: var(--font-body);
+      font-size: 9px;
+      padding: 4px 12px 12px;
+    }
+
+    /* Size step */
+    .config-size-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .config-size-card {
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 24px;
+      cursor: pointer;
+      transition: box-shadow .15s;
+      position: relative;
+    }
+    .config-size-card.selected {
+      box-shadow: 0 0 0 3px var(--ink);
+    }
+    .config-size-card.selected::after {
+      content: '✓';
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 20px;
+      height: 20px;
+      background: var(--ink);
+      color: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+    .config-size-card__vol {
+      font-family: var(--font-body);
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    .config-size-card__label {
+      font-size: .8rem;
+      opacity: .6;
+      margin-bottom: 12px;
+    }
+    .config-size-card__price {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 300;
+    }
+    .config-size-card__badge {
+      display: inline-block;
+      background: var(--pink);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 7px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    /* Review step */
+    .config-review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .config-review-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid rgba(42,36,24,.15);
+      border-radius: 4px;
+    }
+    .config-review-item__art {
+      width: 48px;
+      height: 48px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .config-review-item__name {
+      font-family: var(--font-body);
+      font-size: 8px;
+      line-height: 1.6;
+    }
+    .config-review-item__notes {
+      font-size: .78rem;
+      opacity: .6;
+      margin-top: 2px;
+    }
+    .config-review-summary {
+      background: var(--cream);
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      padding: 20px;
+    }
+    .config-review-summary__row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      font-size: .88rem;
+      border-bottom: 1px solid rgba(42,36,24,.1);
+    }
+    .config-review-summary__row:last-child { border-bottom: none; }
+    .config-review-summary__row--total {
+      font-family: var(--font-body);
+      font-size: 10px;
+      padding-top: 12px;
+    }
+    .config-review-summary__savings {
+      color: var(--sage);
+      font-family: var(--font-body);
+      font-size: 8px;
+    }
+
+    /* Sidebar */
+    .config-sidebar {
+      position: sticky;
+      top: 88px;
+    }
+    .config-sidebar__inner {
+      border: 2px solid var(--ink);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .config-sidebar__head {
+      background: var(--ink);
+      color: var(--cream);
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: .1em;
+      padding: 14px 16px;
+    }
+    .config-slots {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .config-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(42,36,24,.04);
+      border-radius: 4px;
+      border: 1.5px dashed rgba(42,36,24,.2);
+      transition: border-color .2s, background .2s;
+    }
+    .config-slot.filled {
+      border-style: solid;
+      border-color: var(--ink);
+      background: rgba(42,36,24,.06);
+    }
+    .config-slot__num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(42,36,24,.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: 8px;
+      flex-shrink: 0;
+    }
+    .config-slot.filled .config-slot__num {
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .config-slot__name {
+      font-family: var(--font-body);
+      font-size: 7px;
+      line-height: 1.5;
+      opacity: .5;
+    }
+    .config-slot.filled .config-slot__name { opacity: 1; }
+
+    .config-savings {
+      padding: 16px;
+      border-top: 1px solid rgba(42,36,24,.12);
+    }
+    .config-savings__price {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 300;
+      line-height: 1;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .config-savings__you-save {
+      font-family: var(--font-body);
+      font-size: 7px;
+      color: var(--sage);
+      line-height: 1.6;
+      display: block;
+    }
+
+    .config-atc {
+      display: block;
+      width: 100%;
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      font-family: var(--font-body);
+      font-size: 9px;
+      letter-spacing: .08em;
+      padding: 18px 16px;
+      cursor: pointer;
+      transition: opacity .2s;
+      text-align: center;
+    }
+    .config-atc:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+    .config-atc:not(:disabled):hover { opacity: .85; }
+
+    .config-nav {
+      padding: 16px;
+      border-top: 1px solid rgba(42,36,24,.12);
+      display: flex;
+      gap: 10px;
+    }
+    .config-nav button {
+      flex: 1;
+      padding: 10px 12px;
+      font-family: var(--font-body);
+      font-size: 8px;
+      letter-spacing: .06em;
+      border: 2px solid var(--ink);
+      background: transparent;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background .15s, color .15s;
+    }
+    .config-nav [data-config-next] {
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .config-nav [data-config-next]:hover { opacity: .85; }
+    .config-nav [data-config-back]:hover { background: var(--ink); color: var(--cream); }
+
+    /* Social proof strip under hero */
+    .byh-proof {
+      background: var(--pink);
+      text-align: center;
+      padding: 14px 24px;
+      font-family: var(--font-body);
+      font-size: 8px;
+      letter-spacing: .1em;
+      color: var(--ink);
+    }
+
+    /* FAQ below configurator */
+    .byh-faq {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px 48px;
+    }
+    .byh-faq__title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 300;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    @media (min-width: 640px) {
+      .byh-hero { padding: 56px 48px 40px; }
+      .byh-body { padding: 40px 48px 72px; }
+      .byh-faq  { padding: 0 48px 72px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- SKIP LINK -->
+<a href="#main" class="sr-only">Skip to main content</a>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce" role="region" aria-label="Site announcement">
+  <div class="announce__track" aria-hidden="true">
+    <span>★ BUILD YOUR HOUSE · 3 SCENTS FOR $216 ★</span>
+    <span>★ THAT'S 24% OFF RETAIL ★</span>
+    <span>★ FREE U.S. SHIPPING OVER $75 ★</span>
+    <span>★ DISCOVERY SET: 3 SAMPLES + $20 CREDIT ★</span>
+    <span>★ BUILD YOUR HOUSE · 3 SCENTS FOR $216 ★</span>
+    <span>★ THAT'S 24% OFF RETAIL ★</span>
+    <span>★ FREE U.S. SHIPPING OVER $75 ★</span>
+    <span>★ DISCOVERY SET: 3 SAMPLES + $20 CREDIT ★</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav__inner">
+    <a href="index.html" class="nav__logo" aria-label="Laurel Bath House home">
+      <svg viewBox="0 0 260 28" width="200" height="22" aria-hidden="true">
+        <text x="0" y="18" font-family="'Geist',system-ui,sans-serif" font-size="11" fill="currentColor" letter-spacing="1">LAUREL BATH HOUSE</text>
+      </svg>
+    </a>
+    <nav class="nav__links" aria-label="Primary navigation">
+      <a href="shop.html">Shop</a>
+      <a href="collections/functional-fragrance.html">Fragrance</a>
+      <a href="build-your-house.html" aria-current="page">Bundles</a>
+      <a href="the-house.html">The House</a>
+      <a href="journal.html">Journal</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="nav__hamburger" data-menu-toggle aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a href="quiz.html" class="nav__icon" aria-label="Find your scent">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <button class="nav__icon" data-theme-toggle aria-label="Toggle dark mode"></button>
+      <button class="nav__cart" data-open-cart aria-label="Open cart">
+        <span>BAG</span><span class="nav__cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="nav__mobile" aria-label="Mobile navigation" aria-hidden="true">
+  <a href="index.html" class="nav__mobile__logo" aria-label="Laurel Bath House home">
+    <svg viewBox="0 0 260 28" width="160" height="18" aria-hidden="true">
+      <text x="0" y="18" font-family="'Geist',system-ui,sans-serif" font-size="11" fill="currentColor" letter-spacing="1">LAUREL BATH HOUSE</text>
+    </svg>
+  </a>
+  <button class="nav__mobile__close" data-menu-toggle aria-label="Close menu">✕</button>
+  <a href="shop.html">Shop</a>
+  <a href="collections/functional-fragrance.html">Fragrance</a>
+  <a href="build-your-house.html">Bundles</a>
+  <a href="the-house.html">The House</a>
+  <a href="journal.html">Journal</a>
+</div>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="byh-hero" aria-label="Build Your House">
+    <div class="byh-hero__eyebrow">★ THE BUNDLE ★</div>
+    <h1 class="byh-hero__title">Build <em>Your</em> House.</h1>
+    <p class="byh-hero__sub">Pick any 3 fragrances. Save 24%. Free shipping always included. No subscription, no tricks — just the best way to own the room in three rooms at once.</p>
+    <div class="byh-hero__pills">
+      <span class="byh-hero__pill">3 × 50ML EDP</span>
+      <span class="byh-hero__pill">$216 (SAVE $54)</span>
+      <span class="byh-hero__pill">FREE U.S. SHIPPING</span>
+      <span class="byh-hero__pill">30-DAY RETURNS</span>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF STRIP -->
+  <div class="byh-proof">
+    "WE HAVE NEVER SEEN A BRAND LIKE THIS" — BEAUTY INDEPENDENT &nbsp;&nbsp;★&nbsp;&nbsp; 4.9 / 5 AVERAGE RATING &nbsp;&nbsp;★&nbsp;&nbsp; AS SEEN AT GOOP, NORDSTROM &amp; FWRD
+  </div>
+
+  <!-- CONFIGURATOR -->
+  <section class="configurator" aria-label="Build your fragrance bundle">
+
+    <!-- Step indicators -->
+    <div class="config-steps" role="list" aria-label="Configurator steps">
+      <div class="config-step config-step--active" role="listitem">
+        <div class="config-step__num">1</div>
+        <span>PICK YOUR SCENTS</span>
+      </div>
+      <div class="config-step-divider" aria-hidden="true"></div>
+      <div class="config-step" role="listitem">
+        <div class="config-step__num">2</div>
+        <span>CHOOSE SIZE</span>
+      </div>
+      <div class="config-step-divider" aria-hidden="true"></div>
+      <div class="config-step" role="listitem">
+        <div class="config-step__num">3</div>
+        <span>REVIEW &amp; ADD</span>
+      </div>
+    </div>
+
+    <!-- Body: main panel + sidebar -->
+    <div class="config-body">
+
+      <!-- ── PANELS ── -->
+      <div class="config-panels">
+
+        <!-- PANEL 0: Pick scents -->
+        <div class="config-panel active" id="config-panel-0">
+          <h2 class="config-panel__title">Pick three scents.</h2>
+          <p class="config-panel__sub">Select up to 3 fragrances. Mix, match, layer. There's no wrong answer — only slightly less interesting ones.</p>
+          <!-- JS renders the scent cards into this grid -->
+          <div class="config-scent-grid" role="list" aria-label="Available fragrances"></div>
+        </div>
+
+        <!-- PANEL 1: Size -->
+        <div class="config-panel" id="config-panel-1">
+          <h2 class="config-panel__title">Choose your size.</h2>
+          <p class="config-panel__sub">All bundle pricing applies to the 50mL full-size EDP — the one you'll actually use.</p>
+          <div class="config-size-grid">
+            <div class="config-size-card selected" data-size="50ml">
+              <div class="config-size-card__vol">50ML</div>
+              <div class="config-size-card__label">Full Size · EDP · ~800 sprays</div>
+              <div class="config-size-card__price">$72/ea</div>
+              <div class="config-size-card__badge">★ BEST VALUE</div>
+            </div>
+            <div class="config-size-card" data-size="discovery">
+              <div class="config-size-card__vol">2ML</div>
+              <div class="config-size-card__label">Discovery Vial · EDP · ~30 sprays</div>
+              <div class="config-size-card__price">$25 set</div>
+              <p style="font-size:.78rem; opacity:.6; margin-top:12px; line-height:1.5;">Try before you commit. Includes 3 vials + $20 off your first full-size order.</p>
+            </div>
+          </div>
+          <p style="font-size:.82rem; opacity:.55; margin-top:20px; line-height:1.6;">
+            ★ Bundle pricing ($216 / 3 = $72 each) applies to 50mL EDP only. Discovery set is a separate SKU.
+          </p>
+        </div>
+
+        <!-- PANEL 2: Review -->
+        <div class="config-panel" id="config-panel-2">
+          <h2 class="config-panel__title">Your house.</h2>
+          <p class="config-panel__sub">Looking good. Review your picks below, then add the whole bundle in one shot.</p>
+
+          <!-- JS will render items here, but we give it a hook -->
+          <div class="config-review-list" id="config-review-list">
+            <!-- Populated by JS on step render; fallback shows placeholder -->
+            <p style="opacity:.4; font-size:.85rem;">Select your scents in step 1 to see them here.</p>
+          </div>
+
+          <div class="config-review-summary">
+            <div class="config-review-summary__row">
+              <span>3 × 50ML EDP (retail)</span>
+              <span>$270.00</span>
+            </div>
+            <div class="config-review-summary__row">
+              <span>Bundle discount (24% off)</span>
+              <span class="config-review-summary__savings">−$54.00</span>
+            </div>
+            <div class="config-review-summary__row">
+              <span>Free U.S. shipping</span>
+              <span class="config-review-summary__savings">✓ INCLUDED</span>
+            </div>
+            <div class="config-review-summary__row config-review-summary__row--total">
+              <span>Bundle total</span>
+              <span>$216</span>
+            </div>
+          </div>
+
+          <p style="font-size:.8rem; opacity:.5; margin-top:16px; line-height:1.6;">
+            30-day returns. No questions. Free U.S. shipping always included with bundles. International rates at checkout.
+          </p>
+        </div>
+
+      </div><!-- /config-panels -->
+
+      <!-- ── SIDEBAR ── -->
+      <aside class="config-sidebar" aria-label="Bundle summary">
+        <div class="config-sidebar__inner">
+          <div class="config-sidebar__head">YOUR BUNDLE</div>
+
+          <!-- Slots -->
+          <div class="config-slots">
+            <div class="config-slot" aria-live="polite">
+              <div class="config-slot__num">1</div>
+              <div class="config-slot__name" data-slot-name>Choose a scent…</div>
+            </div>
+            <div class="config-slot" aria-live="polite">
+              <div class="config-slot__num">2</div>
+              <div class="config-slot__name" data-slot-name>Choose a scent…</div>
+            </div>
+            <div class="config-slot" aria-live="polite">
+              <div class="config-slot__num">3</div>
+              <div class="config-slot__name" data-slot-name>Choose a scent…</div>
+            </div>
+          </div>
+
+          <!-- Pricing / savings -->
+          <div class="config-savings" aria-live="polite">
+            <span class="config-savings__price">$—</span>
+            <span class="config-savings__you-save">Select 3 more for max savings</span>
+          </div>
+
+          <!-- ATC -->
+          <button class="config-atc" disabled aria-label="Add bundle to bag">PICK 3 MORE</button>
+
+          <!-- Navigation -->
+          <div class="config-nav">
+            <button data-config-back aria-label="Previous step">← BACK</button>
+            <button data-config-next aria-label="Next step">NEXT →</button>
+          </div>
+
+        </div><!-- /config-sidebar__inner -->
+
+        <!-- Trust -->
+        <div style="padding:16px 0; display:flex; flex-direction:column; gap:6px;">
+          <div style="font-size:.78rem; opacity:.6; display:flex; align-items:center; gap:8px;">
+            <span>♡</span><span>Cruelty-free · Phthalate-free · Vegan</span>
+          </div>
+          <div style="font-size:.78rem; opacity:.6; display:flex; align-items:center; gap:8px;">
+            <span>⟳</span><span>30-day returns, no questions asked</span>
+          </div>
+          <div style="font-size:.78rem; opacity:.6; display:flex; align-items:center; gap:8px;">
+            <span>★</span><span>Free U.S. shipping with any bundle</span>
+          </div>
+        </div>
+      </aside>
+
+    </div><!-- /config-body -->
+  </section><!-- /configurator -->
+
+  <!-- FAQ -->
+  <section class="byh-faq" aria-label="Bundle FAQ">
+    <h2 class="byh-faq__title">Questions, answered.</h2>
+    <details class="acc__item">
+      <summary class="acc__q">Can I pick the same scent twice?</summary>
+      <div class="acc__a">
+        <p>Not in the configurator — but email us and we'll build a custom order for you. Yes, we do that.</p>
+      </div>
+    </details>
+    <details class="acc__item">
+      <summary class="acc__q">Can I add body wash or deodorant to the bundle?</summary>
+      <div class="acc__a">
+        <p>The Build Your House bundle is 3 × 50mL EDP. If you want to mix in body wash or our Solid Serum Deo, add those separately — they'll qualify for the volume tier discount in your cart (2 items = 10%, 3+ = 15–20% off).</p>
+      </div>
+    </details>
+    <details class="acc__item">
+      <summary class="acc__q">What if I haven't tried any of these?</summary>
+      <div class="acc__a">
+        <p>Grab the <a href="products/discovery-set.html">Discovery Set</a> first. Three 2mL vials plus $20 credit toward your first full-size order. It's basically a free trial with no asterisk.</p>
+      </div>
+    </details>
+    <details class="acc__item">
+      <summary class="acc__q">Is the 24% discount stackable with other promos?</summary>
+      <div class="acc__a">
+        <p>Bundle pricing is already our best-available rate — it doesn't stack with additional codes. That said, free shipping is always included with any bundle.</p>
+      </div>
+    </details>
+    <details class="acc__item">
+      <summary class="acc__q">What's the return policy?</summary>
+      <div class="acc__a">
+        <p>30 days, no questions. If it's not right, let us know and we'll sort it out. We're small — we actually read the emails.</p>
+      </div>
+    </details>
+  </section>
+
+  <!-- DISCOVERY BANNER -->
+  <section class="disc" aria-label="Discovery Set">
+    <div class="disc__inner">
+      <div class="disc__vials" aria-hidden="true">
+        <div class="disc__vial" style="background:linear-gradient(170deg,#2d1a1a,#7a3545)"></div>
+        <div class="disc__vial" style="background:linear-gradient(170deg,#3d2a14,#8b5e30)"></div>
+        <div class="disc__vial" style="background:linear-gradient(170deg,#12121f,#e8762a)"></div>
+      </div>
+      <div class="disc__copy">
+        <div class="disc__eyebrow">★ NOT SURE YET? ★</div>
+        <h2 class="disc__title">Try before you commit.</h2>
+        <p class="disc__sub">3 × 2mL samples + $20 credit toward any full-size order. No coupon code. No expiry. Just good faith.</p>
+        <a href="products/discovery-set.html" class="btn btn--primary">GET THE DISCOVERY SET · $25</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="foot__inner">
+    <div class="foot__logo">
+      <svg viewBox="0 0 260 28" width="180" height="20" aria-hidden="true">
+        <text x="0" y="18" font-family="'Geist',system-ui,sans-serif" font-size="11" fill="currentColor" letter-spacing="1">LAUREL BATH HOUSE</text>
+      </svg>
+      <p class="foot__tagline">Clean formulas. Wild names.</p>
+    </div>
+    <nav class="foot__nav" aria-label="Footer navigation">
+      <div class="foot__col">
+        <strong>SHOP</strong>
+        <a href="collections/functional-fragrance.html">Fine Fragrance</a>
+        <a href="collections/body-wash.html">Body Wash</a>
+        <a href="collections/solid-serum-deodorant.html">Deodorant</a>
+        <a href="products/discovery-set.html">Discovery Set</a>
+        <a href="build-your-house.html">Build Your House</a>
+      </div>
+      <div class="foot__col">
+        <strong>THE HOUSE</strong>
+        <a href="the-house.html">Our Story</a>
+        <a href="journal.html">Journal</a>
+        <a href="quiz.html">Scent Quiz</a>
+        <a href="stocklist.html">Stockists</a>
+      </div>
+      <div class="foot__col">
+        <strong>SUPPORT</strong>
+        <a href="#">FAQ</a>
+        <a href="#">Shipping &amp; Returns</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </nav>
+    <div class="foot__bottom">
+      <p>© 2025 Laurel Bath House. All rights reserved.</p>
+      <p>Cruelty-free · Phthalate-free · Vegan · Made in California</p>
+    </div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" aria-hidden="true"></div>
+<aside class="cart-drawer" aria-label="Shopping bag" aria-hidden="true">
+  <div class="cart-drawer__head">
+    <span class="cart-drawer__title">YOUR BAG (<span data-cart-count>0</span>)</span>
+    <button class="cart-drawer__close" aria-label="Close cart">✕</button>
+  </div>
+  <div class="cart-drawer__body">
+    <div class="cart-empty">
+      <p>Your bag is empty.</p>
+      <a href="shop.html" class="btn btn--outline">SHOP NOW</a>
+    </div>
+  </div>
+  <div class="cart-drawer__foot">
+    <div class="cart-subtotal">
+      <span>SUBTOTAL</span>
+      <span class="cart-subtotal__amount">$0.00</span>
+    </div>
+    <p class="cart-savings-note" style="display:none;font-family:var(--font-body);font-size:8px;color:var(--sage);padding:0 16px 8px;"></p>
+    <a href="#" class="btn btn--primary" style="display:block;text-align:center;margin:0 16px 16px;border-radius:2px;">CHECKOUT</a>
+  </div>
+</aside>
+
+<script src="js/main.js"></script>
+<script>
+  // Size card toggle (step 2 — simple click, no JS hook needed in main)
+  document.querySelectorAll('.config-size-card').forEach(function(card) {
+    card.addEventListener('click', function() {
+      document.querySelectorAll('.config-size-card').forEach(function(c) { c.classList.remove('selected'); });
+      card.classList.add('selected');
+    });
+  });
+
+  // Step 2 review: re-render the review list from configurator state
+  // (main.js handles this via renderStep; we hook into the panel activation)
+  // Additional: populate review list when panel 2 becomes active
+  var origRenderStep = window._lbhConfigRender;
+</script>
+
+</body>
+</html>

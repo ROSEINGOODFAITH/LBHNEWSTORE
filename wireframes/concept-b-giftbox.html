@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LBH Wireframe — Concept B: The Giftbox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a2418; --cream:#f5ecdc; --cream-deep:#ede0c8; --pink:#e08a99;
+    --sage:#6f8466; --paper:#faf6ef;
+    --muted:rgba(42,36,24,.55); --faint:rgba(42,36,24,.35); --border:rgba(42,36,24,.12);
+    --serif:'Instrument Serif',Georgia,serif; --sans:'Geist',-apple-system,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#1c1811;font-family:var(--sans);color:var(--ink);min-height:100dvh}
+  .chrome{position:sticky;top:0;z-index:90;display:flex;align-items:center;gap:10px;padding:12px 16px;background:#1c1811;color:var(--cream);flex-wrap:wrap}
+  .chrome h1{font:italic 400 22px/1.1 var(--serif);letter-spacing:-.02em;margin-right:auto}
+  .chrome h1 span{color:var(--pink)}
+  .seg{display:flex;border:1px solid rgba(245,236,220,.3);border-radius:999px;overflow:hidden}
+  .seg button{background:none;border:0;color:var(--cream);font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;cursor:pointer;min-height:40px}
+  .seg button.on{background:var(--cream);color:var(--ink)}
+  .notes-toggle{background:none;border:1px dashed var(--pink);color:var(--pink);border-radius:999px;font:500 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;cursor:pointer;min-height:40px}
+  .notes-toggle.on{background:var(--pink);color:#1c1811;border-style:solid}
+  .stage{display:flex;justify-content:center;padding:24px 0 64px}
+  .phone{width:100%;max-width:400px;background:var(--cream);min-height:100dvh;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+  @media(min-width:520px){.phone{border-radius:40px;border:6px solid #0d0b07;min-height:auto;overflow:hidden}}
+  .screen{display:none}.screen.on{display:block}
+  .note{display:none;margin:0;padding:12px 16px;background:#241f15;color:#e8dfc9;font:400 12px/1.55 var(--sans);border-left:3px solid var(--pink)}
+  .note b{color:var(--pink);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:10px;display:block;margin-bottom:3px}
+  body.notes-on .note{display:block}
+
+  .marquee{overflow:hidden;background:var(--ink);color:var(--cream)}
+  .marquee__track{display:flex;gap:48px;white-space:nowrap;padding:9px 0;font:500 10px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;animation:mq 22s linear infinite;width:max-content}
+  @keyframes mq{to{transform:translateX(-50%)}}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--cream);border-bottom:1px solid var(--border)}
+  .nav__logo{font:italic 400 21px/1 var(--serif)}
+  .cart-pill{border:1px solid var(--ink);border-radius:999px;padding:8px 14px;font:600 11px/1 var(--sans);min-height:36px;display:inline-flex;align-items:center;gap:6px;background:var(--paper);cursor:pointer}
+  .cart-pill em{font-style:normal;background:var(--ink);color:var(--cream);border-radius:999px;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:10px;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+  .cart-pill em.pop{transform:scale(1.45)}
+  .eyebrow{font:500 10px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--pink)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:999px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;border:0;width:100%;transition:transform .12s ease}
+  .btn:active{transform:scale(.98)}
+  .btn--ink{background:var(--ink);color:var(--cream)}
+  .reveal{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+  .reveal.in{opacity:1;transform:none;filter:none}
+  .bottle{width:96px;height:176px;background:linear-gradient(170deg,#c0392b,#8e2a20);border-radius:48px 48px 36px 36px;position:relative;box-shadow:0 24px 44px rgba(42,36,24,.3)}
+  .bottle::before{content:"";position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:52px;height:52px;background:linear-gradient(170deg,#c0392b,#992d22);border-radius:50%}
+  .media-tag{position:absolute;top:10px;right:10px;background:rgba(42,36,24,.75);color:var(--cream);font:500 8px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;border-radius:4px;max-width:150px;z-index:2}
+  .stars{color:var(--pink);letter-spacing:2px;font-size:12px}
+  .art-cannoli{background:linear-gradient(160deg,#7a9e65,#d4c9a8)}
+  .art-emochi{background:linear-gradient(160deg,#f0dce8,#d4b8d4)}
+  .art-apres{background:linear-gradient(160deg,#d8e8f0,#a8c4d8)}
+  .art-wash{background:linear-gradient(160deg,#5c4438,#a3705c)}
+  .art-deo{background:linear-gradient(160deg,#c8d4c0,#8ba382)}
+  .art-set{background:linear-gradient(160deg,#e6d3b3,#c9a86a)}
+
+  /* HOME */
+  .hero{background:var(--cream);padding:30px 20px 8px;text-align:left}
+  .hero h2{font:italic 400 42px/1 var(--serif);letter-spacing:-.03em;margin:10px 0 8px}
+  .hero p{font:400 14px/1.55 var(--sans);color:var(--muted);max-width:34ch}
+  .stack{padding:20px;display:flex;flex-direction:column;gap:14px;background:var(--cream)}
+  .stack-card{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--border);background:var(--paper)}
+  .stack-card__art{height:190px;position:relative;display:flex;align-items:center;justify-content:center}
+  .stack-card__body{padding:18px}
+  .stack-card__body h3{font:italic 400 26px/1.05 var(--serif)}
+  .stack-card__body p{font:400 12.5px/1.5 var(--sans);color:var(--muted);margin:6px 0 12px}
+  .savebar{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+  .savebar s{color:var(--faint);font:400 14px/1 var(--sans)}
+  .savebar b{font:italic 400 22px/1 var(--serif);font-weight:400}
+  .savebar .pill{background:var(--sage);color:#fff;font:600 9px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+  .featured{box-shadow:0 0 0 2px var(--ink),0 20px 44px rgba(42,36,24,.16)}
+  .featured .flag{position:absolute;top:14px;left:14px;background:var(--ink);color:var(--cream);font:600 9px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:999px;z-index:2}
+  .trio{display:flex;gap:8px;align-items:center;justify-content:center}
+  .mini-bottle{width:44px;height:84px;border-radius:22px 22px 16px 16px;position:relative}
+  .mini-bottle::before{content:"";position:absolute;top:-14px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:inherit}
+  .tier{background:var(--paper);border-top:1px solid var(--border);padding:26px 20px}
+  .tier h3{font:italic 400 27px/1.05 var(--serif);margin-bottom:4px}
+  .tier>p{font:400 12px/1.5 var(--sans);color:var(--muted);margin-bottom:16px}
+  .tier__row{display:flex;gap:8px}
+  .tier__cell{flex:1;border:1px solid var(--border);border-radius:14px;padding:14px 10px;text-align:center;background:var(--cream)}
+  .tier__cell b{display:block;font:italic 400 22px/1 var(--serif);font-weight:400}
+  .tier__cell span{font:500 9px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .tier__cell.hot{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .tier__cell.hot span{color:rgba(245,236,220,.65)}
+
+  /* PDP */
+  .pdp__media{position:relative;background:linear-gradient(165deg,#7a9e65,#d4c9a8);height:340px;display:flex;align-items:center;justify-content:center}
+  .pdp__body{padding:20px 20px 120px;background:var(--cream)}
+  .pdp__rating{display:flex;align-items:center;gap:8px;font:500 12px/1 var(--sans);margin-bottom:8px}
+  .pdp__title-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .pdp h2{font:italic 400 36px/1 var(--serif);letter-spacing:-.02em}
+  .pdp .price{font:italic 400 24px/1 var(--serif)}
+  .pdp__meta{font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:8px 0 14px}
+  .ritual{border:1px solid rgba(42,36,24,.28);border-radius:16px;background:var(--paper);padding:16px 14px 14px;margin:6px 0 14px;position:relative}
+  .ritual::before{content:"COMPLETE THE RITUAL — ONE SCENT, WHOLE BATHROOM";position:absolute;top:-8px;left:14px;background:var(--paper);padding:0 8px;font:600 8.5px/1 var(--sans);letter-spacing:.16em;color:var(--sage)}
+  .add-row{display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 6px;cursor:pointer;user-select:none;border-radius:10px;transition:background .2s}
+  .add-row:active{background:var(--cream-deep)}
+  .add-row+.add-row{border-top:1px dashed var(--border)}
+  .add-row__thumb{width:40px;height:40px;border-radius:8px;flex:0 0 40px}
+  .add-row__label{font:400 13px/1.3 var(--sans);flex:1}
+  .add-row__label small{display:block;font-size:10px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+  .add-row__price{font:600 13px/1 var(--sans);white-space:nowrap}
+  .add-row__price s{color:var(--faint);font-weight:400;margin-right:4px}
+  .add-row input{width:20px;height:20px;accent-color:var(--ink)}
+  .ritual__total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);margin-top:8px;padding:12px 6px 2px;font:500 12px/1 var(--sans)}
+  .ritual__total b{font:italic 400 18px/1 var(--serif);font-weight:400}
+  .ritual__total .save{color:var(--sage);font-weight:600}
+  .byh{border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:14px;display:flex;gap:12px;align-items:center;background:var(--paper)}
+  .byh__label{flex:1;font:400 13px/1.4 var(--sans)}
+  .byh__label b{font:italic 400 17px/1.2 var(--serif);font-weight:400;display:block}
+  .byh__label small{color:var(--muted);font-size:11px}
+  .byh__cta{font:600 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;border:1px solid var(--ink);border-radius:999px;padding:12px 14px;background:none;cursor:pointer;min-height:42px}
+  .trust-mini{display:flex;justify-content:space-between;gap:6px;margin:14px 0 8px;font:500 8.5px/1.35 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .sticky-atc{position:fixed;left:0;right:0;bottom:0;background:var(--paper);border-top:1px solid var(--border);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:50;transform:translateY(110%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+  .sticky-atc.show{transform:none}
+  @media(min-width:520px){.sticky-atc{position:absolute;border-radius:0 0 34px 34px}}
+  .sticky-atc .p{font:italic 400 17px/1 var(--serif);white-space:nowrap}
+  .sticky-atc .btn{min-height:48px}
+
+  /* cart drawer */
+  .drawer-veil{position:absolute;inset:0;background:rgba(28,24,17,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+  .drawer{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .4s cubic-bezier(.22,1,.36,1);z-index:61}
+  .phone.drawer-open .drawer{transform:none}
+  .phone.drawer-open .drawer-veil{opacity:1;pointer-events:auto}
+  .drawer h4{font:italic 400 22px/1 var(--serif);margin-bottom:12px;display:flex;justify-content:space-between}
+  .drawer h4 button{background:none;border:0;font:500 11px/1 var(--sans);letter-spacing:.1em;cursor:pointer;color:var(--muted)}
+  .ship-bar{height:6px;background:var(--cream-deep);border-radius:99px;overflow:hidden;margin:6px 0 4px}
+  .ship-bar i{display:block;height:100%;width:70%;background:var(--sage);border-radius:99px;transition:width .5s ease}
+  .drawer .ship-label{font:400 11px/1.4 var(--sans);color:var(--muted);margin-bottom:12px}
+  .drawer .add-row{border:1px solid rgba(42,36,24,.25);border-radius:12px;background:var(--cream)}
+</style>
+</head>
+<body class="notes-on">
+
+<div class="chrome">
+  <h1>Concept B — <span>The Giftbox</span></h1>
+  <div class="seg">
+    <button class="on" data-screen="home">Home</button>
+    <button data-screen="pdp">PDP</button>
+  </div>
+  <button class="notes-toggle on" id="notesBtn">Notes: On</button>
+</div>
+
+<div class="stage"><div class="phone" id="phone">
+
+<!-- ============ HOME ============ -->
+<div class="screen on" id="home">
+  <div class="marquee"><div class="marquee__track">
+    <span>Every 2nd item 10% off · 3rd item 15% off</span><span>Free US shipping over $29</span><span>4.9 ★ · 12,000+ orders</span><span>Every 2nd item 10% off · 3rd item 15% off</span><span>Free US shipping over $29</span><span>4.9 ★ · 12,000+ orders</span>
+  </div></div>
+  <nav class="nav">
+    <span style="font:500 11px/1 var(--sans);letter-spacing:.1em">MENU</span>
+    <span class="nav__logo">Laurel Bath House</span>
+    <button class="cart-pill" data-open-drawer>Cart <em class="cc">0</em></button>
+  </nav>
+
+  <div class="note"><b>Thesis</b>AOV is $62.70 against a $90 hero price — people buy one thing and leave. Concept B makes the <i>set</i> the default mental model: every surface pairs products, prices show the delta, and the cart keeps selling. The Riddle Oil giftbox pattern becomes the house pattern.</div>
+
+  <section class="hero">
+    <span class="eyebrow">★ The house rule ★</span>
+    <h2>Nothing here<br>travels <em>alone.</em></h2>
+    <p>Every scent comes in three forms — parfum, wash, deodorant. Stack them, save up to 24%.</p>
+  </section>
+
+  <section class="stack">
+    <article class="stack-card featured reveal">
+      <span class="flag">Best value</span>
+      <div class="stack-card__art art-cannoli">
+        <div class="trio">
+          <div class="mini-bottle" style="background:#8e2a20"></div>
+          <div class="mini-bottle" style="background:#5c4438;height:64px;width:38px"></div>
+          <div class="mini-bottle" style="background:#8ba382;height:56px;width:34px"></div>
+        </div>
+        <div class="media-tag">Set video: 3 products assemble · staggered entrance</div>
+      </div>
+      <div class="stack-card__body">
+        <h3>The Full Cannoli.</h3>
+        <p>Parfum + body wash + serum deodorant. One scent, whole bathroom.</p>
+        <div class="savebar"><b>$114</b><s>$150</s><span class="pill">Save $36</span></div>
+        <button class="btn btn--ink" data-add>Add the set — $114</button>
+      </div>
+    </article>
+
+    <div class="note"><b>Named, themed bundles</b>Your explore.laurelbathhouse.com pages already do this ("The Full Cannoli", "The Full Day Pass") — it works because the bundle has an identity inside the scent's own world, not a generic "bundle &amp; save". Homepage leads with the ritual set, not the single SKU.</div>
+
+    <article class="stack-card reveal">
+      <div class="stack-card__art art-set">
+        <div class="trio">
+          <div class="mini-bottle" style="background:#c0392b;height:60px;width:30px"></div>
+          <div class="mini-bottle" style="background:#b48ead;height:60px;width:30px"></div>
+          <div class="mini-bottle" style="background:#7a9e65;height:60px;width:30px"></div>
+        </div>
+      </div>
+      <div class="stack-card__body">
+        <h3>Build your house.</h3>
+        <p>Any 3 parfums, mix &amp; match. The signature move.</p>
+        <div class="savebar"><b>$216</b><s>$270</s><span class="pill">Save 24%</span></div>
+        <button class="btn" style="background:none;border:1px solid var(--ink)">Configure your 3-pack →</button>
+      </div>
+    </article>
+
+    <article class="stack-card reveal">
+      <div class="stack-card__art" style="background:linear-gradient(160deg,#ede0c8,#d9c49a)">
+        <div class="trio">
+          <div class="mini-bottle" style="background:#8e2a20;height:44px;width:22px"></div>
+          <div class="mini-bottle" style="background:#d4b8d4;height:44px;width:22px"></div>
+          <div class="mini-bottle" style="background:#a8c4d8;height:44px;width:22px"></div>
+        </div>
+      </div>
+      <div class="stack-card__body">
+        <h3>Discovery Set.</h3>
+        <p>Three 2ml vials + $20 credit back. The zero-risk door in.</p>
+        <div class="savebar"><b>$25</b><span class="pill" style="background:var(--pink)">$20 credit back</span></div>
+        <button class="btn btn--ink" data-add>Try the house — $25</button>
+      </div>
+    </article>
+  </section>
+
+  <div class="note"><b>Three doors, three budgets</b>$114 ritual set (AOV play) · $216 three-pack (maximalist play) · $25 discovery (entry play). Single products still exist one level down — but the homepage sells combinations. Cards blur-reveal in sequence as you scroll.</div>
+
+  <section class="tier">
+    <h3>Stack the <em>house.</em></h3>
+    <p>Discounts apply automatically, on anything, mix categories freely.</p>
+    <div class="tier__row">
+      <div class="tier__cell"><b>2</b><span>items<br>10% off</span></div>
+      <div class="tier__cell hot"><b>3</b><span>items<br>15% off</span></div>
+      <div class="tier__cell"><b>4+</b><span>items<br>20% off</span></div>
+    </div>
+  </section>
+
+  <div class="note"><b>Tier logic made visible</b>The cart math is shown before the cart — people build bigger orders when the reward structure is legible upfront. The "3" cell is highlighted: it's the AOV sweet spot ($90+32+28 ≈ $127 net).</div>
+</div>
+
+<!-- ============ PDP ============ -->
+<div class="screen" id="pdp">
+  <div class="marquee"><div class="marquee__track">
+    <span>Every 2nd item 10% off · 3rd item 15% off</span><span>Free US shipping over $29</span><span>4.9 ★ · 12,000+ orders</span><span>Every 2nd item 10% off · 3rd item 15% off</span><span>Free US shipping over $29</span><span>4.9 ★ · 12,000+ orders</span>
+  </div></div>
+  <nav class="nav">
+    <span style="font:500 11px/1 var(--sans);letter-spacing:.1em">← BACK</span>
+    <span class="nav__logo">LBH</span>
+    <button class="cart-pill" data-open-drawer>Cart <em class="cc">0</em></button>
+  </nav>
+
+  <div class="pdp">
+    <div class="pdp__media">
+      <div class="bottle"></div>
+      <div class="media-tag">Last gallery frame = the full ritual set — pre-sells the upsell</div>
+    </div>
+    <div class="pdp__body">
+      <div class="pdp__rating"><span class="stars">★★★★★</span><b>4.9</b><u style="text-underline-offset:3px;color:var(--muted)">2,113 reviews</u></div>
+      <div class="pdp__title-row"><h2>Cannoli</h2><span class="price">$90</span></div>
+      <div class="pdp__meta">Eau de Parfum · 50ml · Sicilian Lemon · Cinnamon Milk · Pistachio</div>
+
+      <div class="ritual">
+        <label class="add-row">
+          <div class="add-row__thumb art-wash"></div>
+          <div class="add-row__label">Cannoli Body Wash<small>The viral one · 12oz</small></div>
+          <span class="add-row__price"><s>$32</s>+$26</span>
+          <input type="checkbox" class="rit" data-price="26">
+        </label>
+        <label class="add-row">
+          <div class="add-row__thumb art-deo"></div>
+          <div class="add-row__label">Cannoli Serum Deodorant<small>Solid serum · all-day</small></div>
+          <span class="add-row__price"><s>$28</s>+$22</span>
+          <input type="checkbox" class="rit" data-price="22">
+        </label>
+        <div class="ritual__total"><span>Your ritual</span><span><span class="save" id="ritSave"></span> <b id="ritTotal">$90</b></span></div>
+      </div>
+
+      <div class="note"><b>The eye-magnet, engineered</b>Riddle Oil mechanics, upgraded: (1) the only bordered card in the buy box — highest-contrast shape, quiet type; (2) real product thumbnails, not abstract options; (3) one-tap checkboxes; (4) strikethrough anchor + delta price (+$26 vs $32); (5) live total with green savings counter that ticks up. Implemented as a Shopify bundle/variant swap — one clean line item.</div>
+
+      <button class="btn btn--ink" id="atcB" data-add>Add to cart — $90</button>
+
+      <div class="byh">
+        <div class="byh__label"><b>Rather go all fragrance?</b><small>Any 3 parfums · $216 · save 24%</small></div>
+        <button class="byh__cta">Build →</button>
+      </div>
+
+      <div class="note"><b>Second path, subordinate</b>The 3-pack link is intentionally quieter (ghost button, no thumbnails) — it must not compete with the ritual card. One eye-magnet per screen.</div>
+
+      <div class="trust-mini"><span>Free ship $29+</span><span>30-day returns</span><span>Vegan · cruelty-free</span><span>Ships in 12h</span></div>
+    </div>
+
+    <div class="sticky-atc" id="stickyB">
+      <span class="p" id="stickyPriceB">$90</span>
+      <button class="btn btn--ink" data-add style="flex:1">Add ritual to cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="drawer-veil" data-close-drawer></div>
+<div class="drawer">
+  <h4>Your house <button data-close-drawer>CLOSE ✕</button></h4>
+  <div class="ship-bar"><i id="shipFill"></i></div>
+  <div class="ship-label" id="shipLabel">You're $9 from free shipping.</div>
+  <label class="add-row">
+    <div class="add-row__thumb art-deo"></div>
+    <div class="add-row__label">Add Cannoli Deodorant<small>Unlocks 15% off everything</small></div>
+    <span class="add-row__price">+$22</span>
+    <input type="checkbox">
+  </label>
+  <div class="note" style="margin:10px 0"><b>Cart keeps selling</b>Free-shipping progress bar + one contextual add (same scent family as what's in the cart) framed as the key that unlocks the next discount tier. Riddle does this too — their cart gift box costs more than on-PDP, nudging earlier adds.</div>
+  <button class="btn btn--ink" style="margin-top:10px">Checkout · $116</button>
+</div>
+
+</div></div>
+
+<script>
+  const screens={home:document.getElementById('home'),pdp:document.getElementById('pdp')};
+  document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.seg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    Object.values(screens).forEach(s=>s.classList.remove('on'));screens[b.dataset.screen].classList.add('on');
+    window.scrollTo({top:0});
+  }));
+  const nb=document.getElementById('notesBtn');
+  nb.addEventListener('click',()=>{document.body.classList.toggle('notes-on');nb.classList.toggle('on');nb.textContent='Notes: '+(document.body.classList.contains('notes-on')?'On':'Off');});
+
+  let count=0;
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>{
+    count++;document.querySelectorAll('.cc').forEach(e=>{e.textContent=count;e.classList.add('pop');setTimeout(()=>e.classList.remove('pop'),320)});
+  }));
+
+  // ritual math
+  const rits=document.querySelectorAll('.rit'),atcB=document.getElementById('atcB'),
+        tot=document.getElementById('ritTotal'),sv=document.getElementById('ritSave'),
+        stp=document.getElementById('stickyPriceB');
+  function ritual(){
+    let extra=0,save=0;
+    rits.forEach(r=>{if(r.checked){extra+=+r.dataset.price;save+=(r.dataset.price==='26'?6:6)}});
+    const t=90+extra;
+    tot.textContent=`$${t}`;stp.textContent=`$${t}`;
+    sv.textContent=save?`saving $${save}`:'';
+    atcB.textContent=extra?`Add ritual to cart — $${t}`:`Add to cart — $90`;
+  }
+  rits.forEach(r=>r.addEventListener('change',ritual));
+
+  // drawer
+  const phone=document.getElementById('phone');
+  document.querySelectorAll('[data-open-drawer]').forEach(b=>b.addEventListener('click',()=>phone.classList.add('drawer-open')));
+  document.querySelectorAll('[data-close-drawer]').forEach(b=>b.addEventListener('click',()=>phone.classList.remove('drawer-open')));
+
+  // sticky
+  const io=new IntersectionObserver(([e])=>{document.getElementById('stickyB').classList.toggle('show',!e.isIntersecting&&screens.pdp.classList.contains('on'))},{threshold:0});
+  io.observe(atcB);
+
+  const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>rio.observe(el));
+</script>
+</body>
+</html>
