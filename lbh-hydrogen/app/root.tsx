@@ -147,7 +147,9 @@ function loadDeferredData({context}: Route.LoaderArgs) {
   // resolves to null on any failure so the drawer simply renders nothing).
   const crossSell = storefront
     .query(CROSS_SELL_QUERY, {cache: storefront.CacheLong()})
-    .then((data: any) => data?.product ?? null)
+    .then((data: any) =>
+      data ? {samplers: data.samplers, wash: data.wash, deo: data.deo} : null,
+    )
     .catch(() => null);
 
   return {
@@ -158,24 +160,29 @@ function loadDeferredData({context}: Route.LoaderArgs) {
   };
 }
 
-// Samplers product for the cart-drawer cross-sell row. Live price only —
-// rendered via <Money> in PageLayout (locked rule: no hardcoded prices).
+// Cart-drawer upsell products (David 2026-07-19): the Samplers row at the
+// Discounts area + candidates for the "You may also love" tier upgrade.
+// Live prices only — rendered via <Money> (locked rule: no hardcoded prices).
 const CROSS_SELL_QUERY = `#graphql
-  query LbhCartCrossSell($country: CountryCode, $language: LanguageCode)
-  @inContext(country: $country, language: $language) {
-    product(handle: "fine-fragrance-discovery-set") {
-      id
-      title
-      handle
-      featuredImage { url altText }
-      variants(first: 1) {
-        nodes {
-          id
-          availableForSale
-          price { amount currencyCode }
-        }
+  fragment LbhCartXsell on Product {
+    id
+    title
+    handle
+    featuredImage { url altText }
+    variants(first: 1) {
+      nodes {
+        id
+        availableForSale
+        price { amount currencyCode }
+        compareAtPrice { amount currencyCode }
       }
     }
+  }
+  query LbhCartCrossSell($country: CountryCode, $language: LanguageCode)
+  @inContext(country: $country, language: $language) {
+    samplers: product(handle: "fine-fragrance-discovery-set-pre-order") { ...LbhCartXsell }
+    wash: product(handle: "natural-body-wash") { ...LbhCartXsell }
+    deo: product(handle: "solid-serum-deodorant") { ...LbhCartXsell }
   }
 ` as const;
 

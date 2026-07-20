@@ -21,6 +21,7 @@ import {Header, HeaderMenu} from '~/components/Header';
 import {CartMain} from '~/components/CartMain';
 import {Marquee} from '~/components/lbh/Motion';
 import {FeedbackOverlay} from '~/components/lbh/FeedbackOverlay';
+import {BackToTop} from '~/components/lbh/BackToTop';
 import {QuickAdd} from '~/components/lbh/LbhProductCard';
 import {ANNOUNCEMENTS, FREE_SHIPPING_THRESHOLD} from '~/lib/home-config';
 
@@ -51,7 +52,11 @@ export function PageLayout({
       </a>
       <CartAside cart={cart} crossSell={crossSell} />
       <SearchAside />
-      <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />
+      <MobileMenuAside
+        header={header}
+        publicStoreDomain={publicStoreDomain}
+        crossSell={crossSell}
+      />
       <Marquee items={ANNOUNCEMENTS} />
       {header && (
         <Header
@@ -62,6 +67,7 @@ export function PageLayout({
         />
       )}
       <main id="main-content">{children}</main>
+      <BackToTop />
       <Footer
         footer={footer}
         header={header}
@@ -133,52 +139,10 @@ function CartAsideInner({crossSell}: {crossSell?: PageLayoutProps['crossSell']})
           'Free shipping unlocked. Naturally.'
         )}
       </div>
-      <CartMain cart={originalCart} layout="aside" />
-      {lines.length > 0 && !hasSampler && crossSell ? (
-        <Suspense fallback={null}>
-          <Await resolve={crossSell}>
-            {(product: any) => <CartCrossSellRow product={product} />}
-          </Await>
-        </Suspense>
-      ) : null}
+      {/* Upsells now render INSIDE CartSummary at the Discounts area
+          (David 2026-07-19) — crossSell threads through CartMain. */}
+      <CartMain cart={originalCart} layout="aside" crossSell={crossSell} />
     </>
-  );
-}
-
-/**
- * One-tap cross-sell row in the cart drawer — the Samplers set (the AOV lever).
- * Live price only via <Money> inside QuickAdd; renders nothing when the
- * deferred query resolved to null or the variant is missing.
- */
-function CartCrossSellRow({product}: {product: any}) {
-  const variant = product?.variants?.nodes?.[0];
-  if (!product || !variant) return null;
-  return (
-    <div className="cart-xsell">
-      {product.featuredImage ? (
-        <img
-          className="cart-xsell__thumb"
-          src={product.featuredImage.url}
-          alt={product.featuredImage.altText ?? product.title}
-          width={44}
-          height={44}
-          loading="lazy"
-        />
-      ) : (
-        <span className="cart-xsell__thumb" aria-hidden="true" />
-      )}
-      <span className="cart-xsell__copy">
-        <b>Fine Fragrance Discovery Samplers</b>
-        <small>Complete the house</small>
-      </span>
-      <QuickAdd
-        variantId={variant.id}
-        available={variant.availableForSale}
-        small
-        label="＋ Add"
-        price={variant.price ?? null}
-      />
-    </div>
   );
 }
 
@@ -248,9 +212,11 @@ function SearchAside() {
 function MobileMenuAside({
   header,
   publicStoreDomain,
+  crossSell,
 }: {
   header: PageLayoutProps['header'];
   publicStoreDomain: PageLayoutProps['publicStoreDomain'];
+  crossSell?: PageLayoutProps['crossSell'];
 }) {
   return (
     header.menu &&
@@ -262,6 +228,48 @@ function MobileMenuAside({
           primaryDomainUrl={header.shop.primaryDomain.url}
           publicStoreDomain={publicStoreDomain}
         />
+        {/* Best Sellers one-tap add at the menu bottom (David 2026-07-19). */}
+        {crossSell ? (
+          <Suspense fallback={null}>
+            <Await resolve={crossSell}>
+              {(products: any) => {
+                const p = products?.samplers;
+                const v = p?.variants?.nodes?.[0];
+                if (!v?.availableForSale) return null;
+                return (
+                  <div className="menu-upsell">
+                    <span className="menu-upsell__eyebrow">
+                      ★ Start with the Best Sellers ★
+                    </span>
+                    <div className="cart-xsell">
+                      {p.featuredImage ? (
+                        <img
+                          className="cart-xsell__thumb"
+                          src={p.featuredImage.url}
+                          alt={p.featuredImage.altText ?? p.title}
+                          width={44}
+                          height={44}
+                          loading="lazy"
+                        />
+                      ) : null}
+                      <span className="cart-xsell__copy">
+                        <b>Best Sellers Sampler</b>
+                        <small>Our 4 best selling scents</small>
+                      </span>
+                      <QuickAdd
+                        variantId={v.id}
+                        available={v.availableForSale}
+                        small
+                        label="＋ Add"
+                        price={v.price ?? null}
+                      />
+                    </div>
+                  </div>
+                );
+              }}
+            </Await>
+          </Suspense>
+        ) : null}
       </Aside>
     )
   );

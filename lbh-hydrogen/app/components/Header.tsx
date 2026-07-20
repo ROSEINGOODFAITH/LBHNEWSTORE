@@ -25,18 +25,34 @@ export function Header({header, cart, publicStoreDomain}: HeaderProps) {
   const {shop, menu} = header;
   const {open} = useAside();
   return (
-    <header className="header">
-      <div className="header__nav">
+    // Two-row header (David 2026-07-19): logo centered on top, then
+    // menu icon · Samplers · Bundles · Search · Cart beneath.
+    <header className="header header--stack">
+      <div className="header__row header__row--logo">
+        <NavLink prefetch="intent" to="/" className="header__logo" end>
+          {shop.name || 'Laurel Bath House'}
+        </NavLink>
+      </div>
+      <div className="header__row header__row--nav">
         <button
-          className="header__link reset"
+          className="header__link header__link--icon reset"
           onClick={() => open('mobile')}
           aria-label="Open menu"
         >
-          Menu
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path
+              d="M4 7h16M4 12h16M4 17h16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
         </button>
+        {/* Best Sellers pack, not Core line — David 2026-07-19. */}
         <NavLink
           prefetch="intent"
-          to="/products/fine-fragrance-discovery-set"
+          to="/products/fine-fragrance-discovery-set-pre-order"
           className="header__link"
         >
           Samplers
@@ -44,11 +60,6 @@ export function Header({header, cart, publicStoreDomain}: HeaderProps) {
         <NavLink prefetch="intent" to="/bundles" className="header__link">
           Bundles
         </NavLink>
-      </div>
-      <NavLink prefetch="intent" to="/" className="header__logo" end>
-        {shop.name || 'Laurel Bath House'}
-      </NavLink>
-      <div className="header-ctas">
         <button
           type="button"
           onClick={() => open('search')}
@@ -113,6 +124,10 @@ export function HeaderMenu({
       )}
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
         if (!item.url) return null;
+        // The mobile viewport hardcodes a "Bundles" link above (→ /bundles
+        // builder) — skip the Shopify menu's own Bundles entry so it never
+        // doubles (David 2026-07-19: "Why are Bundles here 2X?").
+        if (viewport === 'mobile' && /bundle/i.test(item.title)) return null;
         // strip the domain so internal links stay internal
         const url =
           item.url.includes('myshopify.com') ||

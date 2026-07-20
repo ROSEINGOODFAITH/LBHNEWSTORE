@@ -172,7 +172,9 @@ export default function Homepage() {
             )}
           </div>
         </div>
-        <span className="press__also">Also at Goop · Nordstrom · FWRD</span>
+        <span className="press__also">
+          Also stocked at Nordstrom, FWRD, Revolve, and soon Ulta in-store.
+        </span>
       </div>
 
       <ValuesBanner />
@@ -201,10 +203,10 @@ export default function Homepage() {
 
       <RitualHome no1={fragrances[0]} extras={crossSell} />
 
+      {/* Reviews — staged strip + Add Review button live INSIDE
+          KlaviyoProductReviews (David 2026-07-19: reviews belong in the
+          reviews section, not floating above it). */}
       <section className="revs-wrap">
-        <h2 className="revs-h">
-          40,000+ of us. <em>Says who?</em>
-        </h2>
         <KlaviyoProductReviews />
       </section>
 
@@ -395,14 +397,14 @@ function SamplersBlock({product}: {product: CardProduct}) {
       <div className="samplers__row">
         <div className="samplers__text">
           <span className="eyebrow">★ Try before you commit ★</span>
-          <h2>Meet The Discovery.</h2>
+          <h2>Discover The Best Sellers.</h2>
           <p>Our 4 best selling scents. In one sample kit.</p>
           {variant ? (
             <div className="samplers__cta">
               <QuickAdd
                 variantId={variant.id}
                 available={variant.availableForSale}
-                label="Get the Samplers"
+                label="Add the Best Sellers"
                 price={variant.price ?? null}
               />
             </div>
@@ -759,14 +761,14 @@ function RitualHome({no1, extras}: {no1?: CardProduct; extras: CardProduct[]}) {
   const est = total * 0.85;
   return (
     <Reveal as="section" className="rithome">
-      <span className="eyebrow">Wear it. Then live in it.</span>
+      <span className="eyebrow">Make it a set</span>
       <h2>
-        One world, <em>head to toe.</em>
+        One House, <em>head to toe.</em>
       </h2>
       <p className="rithome__sub">
-        Your scent, in every form you touch all day.
+        Your scent, in every form — to touch all day.
       </p>
-      {rows.map((p) => {
+      {rows.map((p, ri) => {
         // Title keywords first (collection items can carry unmapped handles —
         // David caught the deo labeled as EDP), category map as fallback.
         const t = p.title.toLowerCase();
@@ -779,14 +781,24 @@ function RitualHome({no1, extras}: {no1?: CardProduct; extras: CardProduct[]}) {
               : t.includes('cream') || cat === 'bodyCream'
                 ? {icon: 'cream', label: 'Body Cream'}
                 : {icon: 'edp', label: 'Eau de Parfum'};
+        // Struck compare-at when the live variant is discounted (David
+        // notes 6–8) — same source of truth as the collection cards.
+        const rowCompareAt =
+          p.selectedOrFirstAvailableVariant?.compareAtPrice ?? null;
+        const rowDiscounted =
+          rowCompareAt && parseFloat(rowCompareAt.amount) > priceOf(p);
         return (
-        <div className="rithome__row" key={p.id}>
+        <div
+          className="rithome__row"
+          key={p.id}
+          style={{transitionDelay: `${ri * 130}ms`, zIndex: rows.length - ri}}
+        >
           {p.featuredImage ? (
             <img
               src={p.featuredImage.url}
               alt={p.featuredImage.altText ?? p.title}
-              width={40}
-              height={48}
+              width={58}
+              height={70}
               loading="lazy"
             />
           ) : (
@@ -800,7 +812,13 @@ function RitualHome({no1, extras}: {no1?: CardProduct; extras: CardProduct[]}) {
             </span>
           </span>
           <span className="rithome__pr">
+            {rowDiscounted ? (
+              <s>
+                <Money as="span" data={rowCompareAt} withoutTrailingZeros />
+              </s>
+            ) : null}
             <Money
+              as="span"
               data={{
                 amount: priceOf(p).toFixed(2),
                 currencyCode: currency as any,
@@ -828,7 +846,7 @@ function RitualHome({no1, extras}: {no1?: CardProduct; extras: CardProduct[]}) {
         in the builder (15%)
       </p>
       <Link className="rithome__cta" to="/bundles" prefetch="intent">
-        Wear the whole world →
+        Add This Bundle →
       </Link>
     </Reveal>
   );

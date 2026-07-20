@@ -20,8 +20,13 @@ export const SCENT_STORIES = {
     title: 'Cuffed',
     feelsLike: 'Sun-worn leather and tension — effortlessly magnetic',
     editionMeta: '50ML · EAU DE PARFUM',
-    notes: {top: 'Sun Bleached Leather', heart: 'Raspberry', base: 'Tobacco'},
-    heroChips: ['SUN-BLEACHED LEATHER', 'RASPBERRY', 'TOBACCO'],
+    // Heart/base per David 2026-07-19 (note 16): heart = Tobacco, base =
+    // Raspberry ("then comes the surprise" — raspberry is the late reveal).
+    notes: {top: 'Sun Bleached Leather', heart: 'Tobacco', base: 'Raspberry'},
+    heroChips: ['SUN-BLEACHED LEATHER', 'TOBACCO', 'RASPBERRY'],
+    // Act II lede — story open + David's added raspberry line (note 19, verbatim).
+    ledeText:
+      "Our most loved scent is back! Cuffed is more than just a season; it's a love letter to tension and contact. Cuffed's unisex notes open with a spark of sun-worn leather — familiar, alive, and effortlessly magnetic. Rich tobacco unfurls, wrapping everything in warmth and ease.\nThen comes the surprise — a hit of raspberry that pulls you in— bright, unexpected, addictive.",
     story: [
       "Our most loved scent is back! Cuffed is more than just a season; it's a love letter to tension and contact. Cuffed's unisex notes open with a spark of sun-worn leather — familiar, alive, and effortlessly magnetic. Rich tobacco unfurls, wrapping everything in warmth and ease.",
       'Then comes the surprise — a hit of raspberry that pulls you in — bright, unexpected, addictive. What lingers is softness with command — it’s magnetic, unforgettable.',
@@ -50,7 +55,13 @@ export const SCENT_STORIES = {
       identityLine: "It's Cuffing Season. Nostalgia with a hint of something new.",
       marqueeLine: "IT'S CUFFING SEASON",
       interstitial: {img: 'https://framerusercontent.com/images/cU2DRPXRWBHuUSiCqkQq3SHkUA.jpeg', line: 'A scent that locks to your memory, long after the moment'},
-      noteImages: ['https://framerusercontent.com/images/FH3lW5wT7iKoafcVSIVtKJ1ZY.jpg', 'https://framerusercontent.com/images/HY8J4TEjfN7hFXt94UbFG4znG7k.jpeg', 'https://framerusercontent.com/images/JMUVvq1ZxHanNagaScNSaf3v8s.jpeg'],
+      // Act II palette probed from explore/cuffed (2026-07-19): deep tobacco
+      // #1c1209 ground, warm-cream body #d8c8b4, display cream #f4e4cf.
+      actBg: '#1c1209',
+      actInk: '#d8c8b4',
+      ledeColor: '#f4e4cf',
+      // Note images re-paired: tobacco macro → heart, raspberry macro → base.
+      noteImages: ['https://framerusercontent.com/images/FH3lW5wT7iKoafcVSIVtKJ1ZY.jpg', 'https://framerusercontent.com/images/JMUVvq1ZxHanNagaScNSaf3v8s.jpeg', 'https://framerusercontent.com/images/HY8J4TEjfN7hFXt94UbFG4znG7k.jpeg'],
       inspoCollage: ['https://framerusercontent.com/images/uHN6WVS7pwbFsNJYFCfD4JQOUo.jpg', 'https://framerusercontent.com/images/2NPbYEQpiQR1nnpcvXELjEOGNG8.png', 'https://framerusercontent.com/images/AgvGLKKxZCKw8NQCuo14oFUenrU.jpeg'],
       closerImage: 'https://framerusercontent.com/images/ZuCqgvxLnwjdTzhFW0lcAIRyMHQ.png',
     },
@@ -64,8 +75,10 @@ export const SCENT_STORIES = {
     // (also the identityLine — same source line on the published page).
     marqueeLine: 'You can go a long way with a smile, but you can go a lot further with a smile and a cannoli.',
     editionMeta: 'OUR 6TH SCENT · EAU DE PARFUM · 50ML',
-    notes: {top: 'Sicilian Lemon', heart: 'Cinnamon Milk', base: 'Pistachio'},
-    heroChips: ['SICILIAN LEMON', 'CINNAMON MILK', 'PISTACHIO'],
+    // Heart/base per David 2026-07-19: heart = Pistachio, base = Cinnamon Milk
+    // (matches the explore note-order header).
+    notes: {top: 'Sicilian Lemon', heart: 'Pistachio', base: 'Cinnamon Milk'},
+    heroChips: ['SICILIAN LEMON', 'PISTACHIO', 'CINNAMON MILK'],
     story: [
       'Our 6th scent is a tribute to the golden age of Little Italy. The streets smelled of fresh pastry, warm sugared almonds, and just a hint of danger.',
       'Cannoli opens with a juicy bite of pistachio and a zesty Sicilian lemon. Then comes the creamy indulgence: vanilla and milk swirl with a dust of cinnamon and powdered sugar, with pistachio cracking underneath it all.',
@@ -90,8 +103,16 @@ export const SCENT_STORIES = {
       interstitial: {img: 'https://framerusercontent.com/images/nK7nCzAfyJtti2iTAKZgSqqfoG8.png', line: "The scent of power, baked daily in the 1970s ovens of Arthur Avenue, and carried on the skin like a signature you can't erase."},
       inspoImages: ['https://framerusercontent.com/images/Jmvur06NYoVMzm61VtRfkVlrLI.png', 'https://framerusercontent.com/images/56L9Xg0wxqYmYN8g7bVLeLY7FA.png'],
       bottleImage: 'https://framerusercontent.com/images/rJOaxU4N2IbmwfV5aT70yYsyA0.png',
-      identityLine: 'You can go a long way with a smile, but you can go a lot further with a smile and a cannoli.',
-      noteImages: ['https://framerusercontent.com/images/MjoYZDEReCxcLEx0hojqcdTsJA.png', 'https://framerusercontent.com/images/tdwKFpTpeCZ7qdpIFV8ZPhxnE4.png', 'https://framerusercontent.com/images/5MyCOei3z94Ike92cE0HelfaeOU.png'],
+      // Identity line — David 2026-07-19 (note 6), verbatim caps.
+      identityLine:
+        'THE SCENT OF POWER, BAKED DAILY IN THE 1970S OVENS OF ARTHUR AVENUE, AND CARRIED ON THE SKIN LIKE A SIGNATURE YOU CAN’T ERASE',
+      // Act II palette — David: "green with white font"; green probed from
+      // explore/cannoli (#234f21 story ground).
+      actBg: '#234f21',
+      actInk: '#ffffff',
+      ledeColor: '#ffffff',
+      // Note images re-paired to heart=Pistachio, base=Cinnamon Milk.
+      noteImages: ['https://framerusercontent.com/images/MjoYZDEReCxcLEx0hojqcdTsJA.png', 'https://framerusercontent.com/images/5MyCOei3z94Ike92cE0HelfaeOU.png', 'https://framerusercontent.com/images/tdwKFpTpeCZ7qdpIFV8ZPhxnE4.png'],
       inspoCollage: ['https://framerusercontent.com/images/6PRF20a03xyhWlzlSUbZvMq4wc.jpg', 'https://framerusercontent.com/images/dbuFRilZ0k8gYPqvPEX66eE320.jpeg', 'https://framerusercontent.com/images/AaDUKuGS7fxJTEkrVh2wv6XZMmc.png'],
       closerImage: 'https://framerusercontent.com/images/I5VqkTVS0J6IIfnte718IDuQqB8.png',
     },
@@ -99,17 +120,19 @@ export const SCENT_STORIES = {
 
   'e-mochi-edp': {
     handle: 'e-mochi-edp',
-    title: 'e-Mochi',
+    title: 'E-Mochi',
     feelsLike: 'Cozy digital nostalgia — when the internet was smaller',
-    // Act II marquee — verbatim from explore.laurelbathhouse.com/fragrance/emochi
-    marqueeLine: 'Future you is watching you now. Through your memories.',
+    // Act II marquee — David 2026-07-19 (note 21).
+    marqueeLine: 'Future you is watching you through your memories.',
     // Act II lede — the entire first section copy from the explore page,
     // VERBATIM as supplied by David 2026-07-18 (\n = paragraph breaks).
     ledeText:
       'Our newest scent. A tribute to when the internet was smaller.\nE-Mochi is a portal — A time when a single pixel could be a whole universe.\nPillowy mochi marshmallow—soft, cozy, almost glowing— pulls you in deeper with a luxurious Japanese fig — ripe and golden like a secret level you only find if you keep going.',
     editionMeta: 'OUR NEWEST SCENT · EAU DE PARFUM · 50ML',
-    notes: {top: 'Mochi Marshmallow', heart: 'Rice Milk', base: 'Japanese Fig'},
-    heroChips: ['MOCHI MARSHMALLOW', 'RICE MILK', 'JAPANESE FIG'],
+    // Heart/base per David 2026-07-19 (note 20): heart = Japanese Fig,
+    // base = Rice Milk.
+    notes: {top: 'Mochi Marshmallow', heart: 'Japanese Fig', base: 'Rice Milk'},
+    heroChips: ['MOCHI MARSHMALLOW', 'JAPANESE FIG', 'RICE MILK'],
     // Verbatim from the published product description.
     ingredients: 'Top: Fig, Mochi Marshmallow Skin. Mid: Jasmin, Sweet Rice Milk. Base: Vanilla Bean, Kinako Powder.',
     story: [
@@ -137,10 +160,10 @@ export const SCENT_STORIES = {
       interstitial: {img: 'https://framerusercontent.com/images/4AFYrWyD8ttlBevnuuEKVOX40.jpeg', line: 'CONNECTION IS TIMELESS'},
       // Identity: statement only (David removed "Through your memories."),
       // then a published still + the explore follow-up line (note 11).
-      identityLine: 'Future you is watching you through your memories.',
+      identityLine: 'This is digital nostalgia, bottled.',
       identityImage: 'https://framerusercontent.com/images/10HxLz5reL6hkW033uN3a2ra874.jpg',
       identityFollowLine: 'Cozy sweet notes are balanced with a rich fig that feels grown, evolved, grounded — real.',
-      noteImages: ['https://framerusercontent.com/images/Iul5CUk7VR1YgbmqjUzn4LdMsmk.jpg', 'https://framerusercontent.com/images/7Fmm8ldNBBdEZPSDNZlTn4hiv0.jpeg', 'https://framerusercontent.com/images/Tp8ujkf9TgjcG0JWSuG4sh338lk.jpeg'],
+      noteImages: ['https://framerusercontent.com/images/Iul5CUk7VR1YgbmqjUzn4LdMsmk.jpg', 'https://framerusercontent.com/images/Tp8ujkf9TgjcG0JWSuG4sh338lk.jpeg', 'https://framerusercontent.com/images/7Fmm8ldNBBdEZPSDNZlTn4hiv0.jpeg'],
       inspoCollage: ['https://framerusercontent.com/images/e5KQg843vEQTtAEZS5nAJo9CDP0.jpeg', 'https://framerusercontent.com/images/Wgk0vGyIRaNyye18kBE5cY5TUjM.jpeg', 'https://framerusercontent.com/images/MyzLCCvE7JMHzYicSIQ5lVkfmw.jpeg', 'https://framerusercontent.com/images/8gA16mzVzUSGPMETB7hgMIcBrk.webp'],
       closerImage: 'https://framerusercontent.com/images/wv9nctUnvKjbgEIE0PaBuFyVJlo.png',
     },
@@ -151,8 +174,9 @@ export const SCENT_STORIES = {
     title: 'Not Vanilla',
     feelsLike: 'Intimate caramel and melting amber — complex, addictive, a little evil',
     editionMeta: 'EAU DE PARFUM · 50ML',
-    notes: {top: 'Vanilla Orchid', heart: 'Jasmine Noir', base: 'Caramel Resin'},
-    heroChips: ['VANILLA ORCHID', 'JASMINE NOIR', 'CARAMEL RESIN'],
+    // Heart/base per David 2026-07-19: heart = Caramel Resin, base = Jasmine Noir.
+    notes: {top: 'Vanilla Orchid', heart: 'Caramel Resin', base: 'Jasmine Noir'},
+    heroChips: ['VANILLA ORCHID', 'CARAMEL RESIN', 'JASMINE NOIR'],
     ingredients: 'Top: Muguet. Mid: Jasmine, Caramel, Lavender. Base: Amber, Patchouli, Vanilla.',
     // Act II marquee — verbatim from explore.laurelbathhouse.com/fragrance/not-vanilla-me
     marqueeLine: 'The echo of pleasure and desire.',
@@ -181,7 +205,7 @@ export const SCENT_STORIES = {
       // other scents simply skip the sections these feed.
       interstitial: {img: 'https://framerusercontent.com/images/ypLyqq3BSiJeYHjKBc0xsFwBKU.png', line: 'Please. Please. Please. The echo of pleasure and desire.'},
       identityLine: "You're far from ordinary.",
-      noteImages: ['https://framerusercontent.com/images/oIijwOb15g0KvX9SKHrkWHCjtc.png', 'https://framerusercontent.com/images/K1zLTvfMZHq7jDZfpnXBFfVzQ.jpeg', 'https://framerusercontent.com/images/sAw7aNsboIY89zQgCxEmrycGY4.png'],
+      noteImages: ['https://framerusercontent.com/images/oIijwOb15g0KvX9SKHrkWHCjtc.png', 'https://framerusercontent.com/images/sAw7aNsboIY89zQgCxEmrycGY4.png', 'https://framerusercontent.com/images/K1zLTvfMZHq7jDZfpnXBFfVzQ.jpeg'],
       inspoCollage: ['https://framerusercontent.com/images/aDbHjFOLQGmldMsPVHYyLU9BCDs.jpeg', 'https://framerusercontent.com/images/9vlsdpTBUBVHosdYDW5erbNfM.webp', 'https://framerusercontent.com/images/hFP47hOiGHC0pbCPrTqZVs6BbI0.jpeg', 'https://framerusercontent.com/images/HLQJjvUZkfjYHv5GUkB7DVn2MaI.jpg'],
       closerImage: 'https://framerusercontent.com/images/dSesrThR0JgTUM0RDuh6ZXjwSVo.png',
     },
@@ -192,8 +216,13 @@ export const SCENT_STORIES = {
     title: 'Araki 40',
     feelsLike: 'Tokyo, 1974 — a romantic pull between past and future',
     editionMeta: 'OUR 4TH SCENT · EAU DE PARFUM · 50ML',
-    notes: {top: 'Cherry Blossom', heart: 'Cedar Wood', base: 'Almond'},
-    heroChips: ['CHERRY BLOSSOM', 'CEDAR WOOD', 'ALMOND'],
+    // Heart/base per David 2026-07-19 (notes 22/24): heart = Almond,
+    // base = Cedar Wood.
+    notes: {top: 'Cherry Blossom', heart: 'Almond', base: 'Cedar Wood'},
+    heroChips: ['CHERRY BLOSSOM', 'ALMOND', 'CEDAR WOOD'],
+    // Act II lede — story open + David's added line (note 26, verbatim).
+    ledeText:
+      "Our 4th scent. Inspired by the streets of Tokyo, 1974. It carries a quiet romantic pull to the traditional past but clashes with an unavoidable grab to the future.\nAraki 40 opens with vintage cherry blossom and toasted almond—soft, sweet, and full of memory. As it deepens, black cherry adds richness that's grounded by warm cedar wood.",
     story: [
       'Our 4th scent. Inspired by the streets of Tokyo, 1974. It carries a quiet romantic pull to the traditional past but clashes with an unavoidable grab to the future.',
       "Araki 40 opens with vintage cherry blossom and toasted almond — soft, sweet, and full of memory. As it deepens, black cherry adds richness that's grounded by warm cedar wood.",
@@ -208,6 +237,11 @@ export const SCENT_STORIES = {
     worldMeta: {
       eraTag: 'Chapter 04 · Tokyo, 1974',
       gradient: 'linear-gradient(150deg,#33222a 0%,#7a4a5c 55%,#e8b8c8 100%)',
+      // Act II palette probed from explore/araki-40 (2026-07-19): salmon
+      // #ff8989 ground, black display type, ink body.
+      actBg: '#ff8989',
+      actInk: '#2c2d31',
+      ledeColor: '#111111',
       videoSrc: '',
       // Japan-coded story-zone stills only (visually verified — RM leftovers skipped).
       inspoImages: ['https://framerusercontent.com/images/pV5IbwhCaPTlIbpdQcXAyMzk.png', 'https://framerusercontent.com/images/F6VfMwCfoy9Wtk4nBMClcpbQOo.png'],
@@ -215,7 +249,8 @@ export const SCENT_STORIES = {
       // leftovers — intentionally omitted here.
       heroBackground: 'https://framerusercontent.com/images/oZg00HEfA9UdRLYdNeiUIPNM.png',
       bottleImage: 'https://framerusercontent.com/images/Yns7HQfTR9unZr93NR9ya52VCo.png',
-      interstitial: {img: 'https://framerusercontent.com/images/WEAKA6IECHJMJF6wylwMUqqn1h0.jpg', line: 'CONNECTION IS TIMELESS'},
+      // Interstitial line — David 2026-07-19 (note 27).
+      interstitial: {img: 'https://framerusercontent.com/images/WEAKA6IECHJMJF6wylwMUqqn1h0.jpg', line: 'A connection to the past. A desire for the more.'},
       inspoCollage: ['https://framerusercontent.com/images/DMr6n8GjjS8QqlNDMphcmRMB98s.jpeg', 'https://framerusercontent.com/images/HLQJjvUZkfjYHv5GUkB7DVn2MaI.jpg', 'https://framerusercontent.com/images/66J27ZiCdOmOc37aY0ZrZ1KC7E.webp'],
     },
   },
@@ -225,8 +260,10 @@ export const SCENT_STORIES = {
     title: 'Rocket Man',
     feelsLike: 'Martinis on the terrace, full moon glowing in the pool',
     editionMeta: 'EAU DE PARFUM · 50ML',
-    notes: {top: 'Juniper & Pink Peppercorn', heart: 'Amber', base: 'Egyptian Orange Flower'},
-    heroChips: ['JUNIPER', 'AMBER', 'ORANGE FLOWER'],
+    // Heart/base per David 2026-07-19 (note 12): heart = Egyptian Orange
+    // Flower, base = Amber (explore tiles show the reverse — David's word wins).
+    notes: {top: 'Juniper & Pink Peppercorn', heart: 'Egyptian Orange Flower', base: 'Amber'},
+    heroChips: ['JUNIPER', 'ORANGE FLOWER', 'AMBER'],
     story: [
       'A tribute to the legendary parties of Hollywood, 1974: martinis on the terrace, powder on the piano, full moon glowing in the pool.',
       'Rocket Man opens like the first sip of a fresh gin martini — juniper berries and bright dry citrus swirl into a grounded, aromatic neroli, and then settle with a resinous amber and earthy glow.',
@@ -248,7 +285,13 @@ export const SCENT_STORIES = {
       bottleImage: 'https://framerusercontent.com/images/mLOWkqgE7aXFq6rEyHp2jkbaPWg.png',
       interstitial: {img: 'https://framerusercontent.com/images/8ePcOzRYpqAaLBRKKZMDWEFy4rA.jpg', line: 'The Nights We Forget Too Easily'},
       identityLine: "Zero hour. Nine Am. And I'm gonna be high as a kite by then",
-      noteImages: ['https://framerusercontent.com/images/gG5f4AsulHDSb1lkpZWavPKeEY.png', 'https://framerusercontent.com/images/z2u0R0RRYwd21eWZVgIoKGwLTEA.png', 'https://framerusercontent.com/images/gH0txlNyA2nshBFCNm9H0AJazHg.png'],
+      // Act II palette probed from explore/rocket-man (2026-07-19): periwinkle
+      // #ebedff ground, navy #2a3876 display type.
+      actBg: '#ebedff',
+      actInk: '#2a3876',
+      ledeColor: '#2a3876',
+      // Note images re-paired: orange-flower macro → heart, amber macro → base.
+      noteImages: ['https://framerusercontent.com/images/gG5f4AsulHDSb1lkpZWavPKeEY.png', 'https://framerusercontent.com/images/gH0txlNyA2nshBFCNm9H0AJazHg.png', 'https://framerusercontent.com/images/z2u0R0RRYwd21eWZVgIoKGwLTEA.png'],
       inspoCollage: ['https://framerusercontent.com/images/NKHxKDsDqigwIbLhyKKXMO6qXo.jpeg', 'https://framerusercontent.com/images/Ltb9P7ZCzVhKond18GaIQn0rpgc.jpg', 'https://framerusercontent.com/images/66J27ZiCdOmOc37aY0ZrZ1KC7E.webp'],
       marqueeLine: 'ZERO HOUR. 9 AM.',
     },
@@ -263,8 +306,10 @@ export const SCENT_STORIES = {
     ledeText:
       "It's time to get scentual. A true summer scent that's warm and tropical with undertones of feral musk and wood.\nOur 5th scent represents a revolutionary initiative that pays homage to the trailblazing heritage of the 1970s-era Hollywood Hills — a legendary time that altered the artistic spectrum and cultural landscape.\nBeyond merely a scent, Banana Hammock captures that sun-soaked collision of counterculture and glamour: the Sunset Strip's neon pulse, Malibu's cocaine sunsets, and the bright-red Ferrari fantasies that defined an era of shedding inhibitions and embracing the beautiful excess of reinvention.",
     editionMeta: 'OUR 5TH SCENT · EAU DE PARFUM · 50ML',
-    notes: {top: 'Dew-Kissed Bergamot', heart: 'Sunbaked Teak', base: 'Whipped Coconut'},
-    heroChips: ['DEW-KISSED BERGAMOT', 'SUNBAKED TEAK', 'WHIPPED COCONUT'],
+    // Heart/base per David 2026-07-19 (note 9): heart = Whipped Coconut,
+    // base = Sunbaked Teak.
+    notes: {top: 'Dew-Kissed Bergamot', heart: 'Whipped Coconut', base: 'Sunbaked Teak'},
+    heroChips: ['DEW-KISSED BERGAMOT', 'WHIPPED COCONUT', 'SUNBAKED TEAK'],
     ingredients: 'Olfactive family: Hespèridès. Floral. Each ingredient is sustainably sourced, with upcycled extracts gathered from community-focused projects around the world.',
     story: [
       "It's time to get scentual. A true summer scent that's warm and tropical with undertones of feral musk and wood.",
@@ -284,7 +329,7 @@ export const SCENT_STORIES = {
       inspoImages: [], // 2 era/mood photo URLs → replaces gradient inspo tiles in Act I
       // Explore page hero + bottle are video-only — no still assets published.
       identityLine: "It’s time to get scentual. A true summer scent that's warm/tropical with undertones of feral musk and wood.",
-      noteImages: ['https://framerusercontent.com/images/nsARLVHBD5QpdJU68ulnSr4nbgs.jpg', 'https://framerusercontent.com/images/jWkSEWWdeRH0FM8ECgh4ggLmss.jpg', 'https://framerusercontent.com/images/N8fZZcmf7qkYyvnD9LtdOnvC23A.jpg'],
+      noteImages: ['https://framerusercontent.com/images/nsARLVHBD5QpdJU68ulnSr4nbgs.jpg', 'https://framerusercontent.com/images/N8fZZcmf7qkYyvnD9LtdOnvC23A.jpg', 'https://framerusercontent.com/images/jWkSEWWdeRH0FM8ECgh4ggLmss.jpg'],
       inspoCollage: ['https://framerusercontent.com/images/PObmLJSPT6r6Ao2GlUUCbm2Snc.jpeg', 'https://framerusercontent.com/images/reH1xZIRaCHAGQZgc5w5QINTh4.webp', 'https://framerusercontent.com/images/Urnerdb2QTTeK43PMtRRmicWKo0.jpeg'],
       closerImage: 'https://framerusercontent.com/images/MSw1RjkrddZCKOT7Sd94KrWYAec.jpg',
       marqueeLine: 'Start the Banana Hammock era',
@@ -302,13 +347,13 @@ export const SCENT_STORIES = {
     ingredients: 'Top: Orange, Bergamot. Mid: Sweet Cream, Vanilla, Soft Powders, Jasmine Sambac. Base: Sandalwood, Cedar, Spice, Musk.',
     // Act II lede — full explore first-section copy (verbatim from the locked
     // story below; \n = paragraph breaks). David 2026-07-18.
+    // Magnetic-cap line removed per David 2026-07-19 (note 8).
     ledeText:
-      "Inspired by the accidental late-night nudie film — fuzzy picture, low volume, your finger hovering over the remote… and you just stay.\nJasmine sambac blooms with a warmth that settles into a close musk that clings — floral, yes, but more like the scent of someone close. Your pulse rises from the quiet excitement as the TV radiates.\nIt's a skin scent that hugs so close it reads like your amplified chemistry instead of a perfume — floral and grounded. So fresh it's dirty.\nFeaturing our newest magnetic cap for a deeper tactile connection.",
+      "Inspired by the accidental late-night nudie film — fuzzy picture, low volume, your finger hovering over the remote… and you just stay.\nJasmine sambac blooms with a warmth that settles into a close musk that clings — floral, yes, but more like the scent of someone close. Your pulse rises from the quiet excitement as the TV radiates.\nIt's a skin scent that hugs so close it reads like your amplified chemistry instead of a perfume — floral and grounded. So fresh it's dirty.",
     story: [
       'Inspired by the accidental late-night nudie film — fuzzy picture, low volume, your finger hovering over the remote… and you just stay.',
       'Jasmine sambac blooms with a warmth that settles into a close musk that clings — floral, yes, but more like the scent of someone close. Your pulse rises from the quiet excitement as the TV radiates.',
       "It's a skin scent that hugs so close it reads like your amplified chemistry instead of a perfume — floral and grounded. So fresh it's dirty.",
-      'Featuring our newest magnetic cap for a deeper tactile connection.',
     ],
     kicker: 'Innocent, seductive, and hard to turn off.',
     founderProse:
@@ -321,6 +366,9 @@ export const SCENT_STORIES = {
       // Probed live from explore/nudie: coral note names, black roman lede.
       noteAccent: '#ef6477',
       ledeColor: '#111111',
+      // Act II ground — explore/nudie page cream (gradient top color #f4e6d0),
+      // David 2026-07-19 (note 7).
+      actBg: '#f4e6d0',
       gradient: 'linear-gradient(150deg,#2a2018 0%,#5c4a38 55%,#c9b090 100%)',
       videoSrc: '',
       // VHS title-card still (577×450 — low-res, flagged; grain aesthetic tolerates
@@ -344,9 +392,15 @@ export const SCENT_STORIES = {
     title: 'Après Ski',
     feelsLike: 'The glittering leisure of the 70s jet set, whiskey-warm',
     editionMeta: 'OUR 8TH SCENT · EAU DE WINTER · EAU DE PARFUM · 50ML',
-    notes: {top: 'Whiskey & Clove', heart: 'Cold Musk', base: 'Maraschino Cherry'},
-    heroChips: ['WHISKEY', 'COLD MUSK', 'MARASCHINO CHERRY'],
+    // Heart/base per David 2026-07-19 (notes 26/32): heart = Maraschino
+    // Cherry, base = Cold Musk. Hero chips in strict T/H/B order.
+    notes: {top: 'Whiskey & Clove', heart: 'Maraschino Cherry', base: 'Cold Musk'},
+    heroChips: ['WHISKEY', 'MARASCHINO CHERRY', 'COLD MUSK'],
     ingredients: 'Olfactive family: Gourmand.',
+    // Act II lede — full explore-page copy, VERBATIM per David 2026-07-19
+    // (note 27). \n = paragraph break.
+    ledeText:
+      'Our 8th scent. A tribute to the glittering leisure of the 70s jet set.\nWe left Los Angeles for the Swiss Alps, 1979. The crisp cold bite of fresh snow drifting through the bustling lodge bar. Whiskey tumblers held in fur-lined gloves, maraschino cherries gleaming like rubies on ice.',
     story: [
       'Our 8th scent. A tribute to the glittering leisure of the 70s jet set.',
       'We left Los Angeles for the Swiss Alps, 1979. The crisp cold bite of fresh snow drifting through the bustling lodge bar. Whiskey tumblers held in fur-lined gloves, maraschino cherries gleaming like rubies on ice.',
@@ -369,9 +423,18 @@ export const SCENT_STORIES = {
       inspoImages: ['https://framerusercontent.com/images/niP1HX6i6nVR6UN8Fmv9VuHzX2E.png', 'https://framerusercontent.com/images/YSOgDDToBEg4ORKwKEsEjgLYE8s.png'],
       heroBackground: 'https://framerusercontent.com/images/Y9mxDGj6bG7MyLFFS7gsIr6B6Rw.png',
       bottleImage: 'https://framerusercontent.com/images/NAqAJP1kr1bf1VeMmh3YsJRo.jpg',
-      identityLine: 'It’s time to get scentual. A winter scent that’s cold',
+      // Identity line — David 2026-07-19 (note 29), verbatim.
+      identityLine:
+        'The scent of a sweet & woody fine vintage whiskey hitting chilled ice cubes. Topped with a perfectly candied cherry and a hint of clove.',
       marqueeLine: 'ATOP THE MOUNTAIN. WHERE EVERYTHING MAKES SENSE.',
-      noteImages: ['https://framerusercontent.com/images/A0a8KepphjmIrv1RdAcMEBOEkc.png', 'https://framerusercontent.com/images/kARzVM0I1rmzdv2o188TqOaRFWg.png', 'https://framerusercontent.com/images/GukMfSVy4OJEbHW4W5C9jcEGt0s.png'],
+      // Act II palette probed from explore.laurelbathhouse.com/fragrance/apres-ski
+      // (2026-07-19): cream #f2ece0 page, ink #2c2d31 body, red #ab2806 display.
+      actBg: '#f2ece0',
+      actInk: '#2c2d31',
+      ledeColor: '#ab2806',
+      // Note images re-paired to the corrected heart/base order (cherry = heart,
+      // cold musk = base).
+      noteImages: ['https://framerusercontent.com/images/A0a8KepphjmIrv1RdAcMEBOEkc.png', 'https://framerusercontent.com/images/GukMfSVy4OJEbHW4W5C9jcEGt0s.png', 'https://framerusercontent.com/images/kARzVM0I1rmzdv2o188TqOaRFWg.png'],
       inspoCollage: ['https://framerusercontent.com/images/5hb4yvHeROiq1ikm430e2a1rcOM.jpeg', 'https://framerusercontent.com/images/xWE6FoZTqpOT2zpAGmj3P9dXVD4.png', 'https://framerusercontent.com/images/DRRq5bBQcFAG7D2WTRUaxgf8idU.jpg', 'https://framerusercontent.com/images/8gA16mzVzUSGPMETB7hgMIcBrk.webp'],
       closerImage: 'https://framerusercontent.com/images/a61SDU2lh04MI6UJi9dGQYbtHo.png',
     },
@@ -382,10 +445,10 @@ export const SCENT_STORIES = {
     title: 'Mourning Wood',
     feelsLike: 'The morning after a special night — dark floral, woody, original',
     editionMeta: 'EAU DE PARFUM · 50ML',
-    // Notes per the explore page tiles (TOP Oud Wood / HEART Upcycled Cedar /
-    // BASE Black Rose) — heart/base swap corrected 2026-07-18 vs explore.
-    notes: {top: 'Oud Wood', heart: 'Upcycled Cedar', base: 'Black Rose'},
-    heroChips: ['OUD WOOD', 'UPCYCLED CEDAR', 'BLACK ROSE'],
+    // Heart/base per David 2026-07-19 (notes 20/21): heart = Black Rose,
+    // base = Upcycled Cedar (supersedes the 07-18 explore-tile order).
+    notes: {top: 'Oud Wood', heart: 'Black Rose', base: 'Upcycled Cedar'},
+    heroChips: ['OUD WOOD', 'BLACK ROSE', 'UPCYCLED CEDAR'],
     story: [
       'The original. The scent that started Laurel Bath House — a quiet, woody composition built for the morning after the long night.',
       'Mourning Wood opens with a snap of black pepper, settles into warm sandalwood, and grounds itself in a vetiver that holds on like good company.',
@@ -442,6 +505,9 @@ export const SCENT_STORIES = {
       noteAccent: '#dfd80b',
       // Lede on explore/hayyy is BLACK type on the light ground.
       ledeColor: '#111111',
+      // Act II ground — the explore/hayyy page gradient (terracotta → pale
+      // peach), David 2026-07-19 (note 28).
+      actBg: 'linear-gradient(rgb(211, 137, 100) 0%, rgb(254, 230, 218) 100%)',
       // [top, heart, base] — reordered with the heart/base swap: aged-paper
       // macro now heart, red-cedar macro now base.
       noteImages: ['https://framerusercontent.com/images/QRW4yctXQKMqq15jI5SlWVyuApY.png', 'https://framerusercontent.com/images/FYlXwqJiruDomVlYBWsDJH0E.png', 'https://framerusercontent.com/images/OH4a1WayZFf0XXmoJMA42qiJE.png'],
@@ -503,9 +569,11 @@ export const SCENT_HANDLE_ALIASES = {
   'eau-de-parfum-preorder-1': 'cannoli-edp',
 };
 
-// Scent-story handle → live Shopify product handle for in-PDP world switching.
-// CHANNEL-VERIFIED live handles; araki-40 / rocket-man / banana-hammock EDPs
-// intentionally excluded — their products currently 404 on the storefront.
+// Scent-story handle → live Shopify product handle for in-PDP world switching
+// and the wash "Complete the scent" duo. CHANNEL-VERIFIED live handles.
+// 2026-07-19: araki-40 / rocket-man / banana-hammock re-ADDED — their channel
+// products render now (David reviewed all three PDPs today); this also lights
+// up the Araki wash → Araki 40 EDP duo card (David note).
 export const REAL_PRODUCT_HANDLES = {
   'cannoli-edp': 'cannoli-edp',
   'e-mochi-edp': 'e-mochi-edp',
@@ -515,6 +583,9 @@ export const REAL_PRODUCT_HANDLES = {
   'nudie-edp': 'nudie-eau-de-parfum',
   'mourning-wood-edp': 'adaptive-eau-de-parfum',
   'hayyy-edp': 'hayyy-eau-de-parfum-pre-release',
+  'araki-40-edp': 'adaptive-eau-de-parfum-1',
+  'rocket-man-edp': 'adaptive-eau-de-parfum-2',
+  'banana-hammock-edp': 'eau-de-parfum-preorder',
 };
 
 // Ritual upsell fallbacks: canonical scent-story handle → real same-scent

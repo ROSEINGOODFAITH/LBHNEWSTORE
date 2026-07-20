@@ -3093,3 +3093,262 @@ video.cream-gallery__slide { flex: 0 0 100%; scroll-snap-align: center; border-r
   .bnd-grid { grid-template-columns: repeat(4, 1fr); }
   .bnd-tray { left: auto; right: var(--s6); bottom: var(--s6); width: 380px; }
 }
+
+/* ============ 2026-07-19 review pass (32 notes: home + e-Mochi + Après) ============ */
+/* Note 1 — rail rhythm: equal top/bottom breathing. */
+.home .rail { padding: 44px 0; }
+
+/* Note 2 — samplers banner ~20% taller. */
+.home .samplers { padding: 40px 18px 44px; }
+.home .samplers__row { grid-template-columns: 1fr 132px; }
+.home .samplers__img { width: 132px; height: 132px; }
+
+/* Note 9 — ritual rows read as ONE SET: stacked/overlapped like an
+   accordion, spreading apart as the section reveals on scroll. Per-row
+   stagger + z-order come inline from the route. */
+.rithome__row { position: relative; box-shadow: 0 10px 22px rgba(42, 36, 24, 0.1); }
+.rithome.reveal .rithome__row {
+  transition:
+    margin-top 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rithome.reveal .rithome__row + .rithome__row { margin-top: -30px; transform: scale(0.985); }
+.rithome.reveal.in .rithome__row + .rithome__row { margin-top: 6px; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rithome.reveal .rithome__row + .rithome__row { margin-top: 6px; transform: none; transition: none; }
+}
+/* Notes 6–8 — struck compare-at beside the live price. */
+.rithome__pr { display: inline-flex; align-items: baseline; gap: 6px; }
+.rithome__pr s { color: rgba(42, 36, 24, 0.45); font-weight: 400; }
+/* Notes 10–11 — bundle total in conversion green, 30% larger. */
+.rithome__total b { color: #19d25f; font-size: 16px; }
+
+/* Notes 13/14/23/30 — staged review strip (scrolls left→right; Klaviyo
+   live feed replaces the placeholder quotes at launch). */
+.revstrip__scroll {
+  display: flex; gap: 12px; overflow-x: auto; padding: 0 var(--px) 16px;
+  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.revstrip__scroll::-webkit-scrollbar { display: none; }
+.revstrip__card {
+  flex: 0 0 78%; max-width: 300px; scroll-snap-align: start;
+  background: var(--paper); border: 1px solid rgba(42, 36, 24, 0.14);
+  border-radius: 14px; padding: 16px; margin: 0;
+}
+.revstrip__stars { color: #ab8103; font-size: 12px; letter-spacing: 2px; display: block; margin-bottom: 8px; }
+.revstrip__card blockquote { margin: 0 0 10px; font: italic 400 15.5px/1.45 var(--serif); color: var(--ink); }
+.revstrip__card figcaption {
+  font: 500 10.5px/1.4 var(--sans); letter-spacing: 0.08em;
+  text-transform: uppercase; color: rgba(42, 36, 24, 0.6);
+}
+.revstrip__vrf { font-weight: 400; }
+.revs-wrap .revstrip { padding-top: 4px; }
+/* Dark (fragrance PDP) variant. */
+.revstrip--dark { padding-top: 24px; }
+.revstrip--dark .revstrip__card { background: rgba(250, 246, 239, 0.06); border-color: rgba(250, 246, 239, 0.18); }
+.revstrip--dark .revstrip__card blockquote { color: var(--cream); }
+.revstrip--dark .revstrip__card figcaption { color: rgba(245, 236, 220, 0.6); }
+.revstrip--dark .revstrip__stars { color: #e8c98a; }
+
+/* Note 15 — global return-to-top (appears past 10% scroll, clears the
+   sticky ATC / mini-shop bars). */
+.to-top {
+  position: fixed; right: 14px; bottom: calc(92px + var(--safe-bottom, 0px));
+  z-index: 39; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--ink); color: var(--cream);
+  border: 1px solid rgba(250, 246, 239, 0.25);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 20px rgba(42, 36, 24, 0.28);
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.to-top--show { opacity: 1; transform: none; pointer-events: auto; }
+
+/* Note 25 — gift-shop section: calmer top spacing (bottom keeps sticky-ATC
+   clearance). */
+.buy-final.gift-shop { padding-top: 44px; margin-top: 44px; }
+
+/* ---- 2026-07-19 round 2 (4 notes) ---- */
+/* Note 1 — samplers quick-add: copy centered. */
+.home .samplers .qadd { display: inline-flex; align-items: center; justify-content: center; text-align: center; }
+/* Notes 2–4 — strip lives inside the reviews section: full-bleed scroll lane
+   within the section's padding. */
+.reviews .revstrip { margin: 14px 0 4px; }
+.reviews .revstrip__scroll { margin: 0 calc(-1 * var(--px)); padding: 0 var(--px) 14px; }
+.reviews--dark .revstrip { padding-top: 0; }
+/* "Add Review" — proxies the Klaviyo widget's write-review control. */
+.revs-add {
+  display: block; margin: 2px auto 20px; min-height: 44px; padding: 0 26px;
+  border-radius: 999px; border: 1px solid var(--ink);
+  background: var(--ink); color: var(--cream);
+  font: 600 10.5px/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase;
+  cursor: pointer;
+}
+.reviews--dark .revs-add { background: transparent; border-color: rgba(245, 236, 220, 0.5); color: var(--cream); }
+
+/* 2026-07-19 — header "Menu" text → hamburger icon (global). */
+.header__link--icon { display: inline-flex; align-items: center; justify-content: center; padding: 6px; }
+
+/* 2026-07-19 — per-scent Act II theming: on themed grounds the marquee and
+   eyebrow follow the section's ink instead of the hardcoded defaults. */
+.wpdp .act--story.act--themed .act-marquee__track { color: inherit; }
+.wpdp .act--story.act--themed .eyebrow { color: inherit; opacity: 0.72; }
+
+/* ============ 2026-07-19 cream PDP 17-note pass ============ */
+/* Notes 4/13/15 — cream ATCs adopt the global green ruling: label + price
+   together, centered, 14px gap. */
+.cream .cream-atc {
+  background: #19d25f; border-color: #19d25f; color: #fff;
+  justify-content: space-between; padding: 0 22px;
+  font-size: 12.5px; letter-spacing: 0.1em; min-height: 60px;
+}
+.cream .cream-atc .cream-atc__price { font-size: 15px; }
+.cream .cream-atc--compact { min-height: 54px; padding: 0 18px; width: auto; }
+.cream .cream-atc__price s { opacity: 0.75; }
+/* Note 16 — live stock counter in conversion green. */
+.cream-stock { font: 600 12px/1.4 var(--sans); color: #19d25f; margin: 0 0 var(--s3); text-align: center; }
+/* Note 1 (rev 2026-07-19b) — notes hug the stars above, breathe below. */
+.cream-notes { margin: 4px 0 12px; }
+/* Note 2 — "9 actives" bold + ink against the muted spec line. */
+.cream-spec-line b { color: var(--ink); font-weight: 800; }
+/* Notes 3+6 — plain price row: air before the strike, always ONE line. */
+.cream-plainprice { gap: 14px; flex-wrap: nowrap; white-space: nowrap; }
+.cream-plainprice s { white-space: nowrap; }
+/* Note 6 — melt captions ON the image (translucent paper chip, top-left). */
+.cream-melt__frame { position: relative; }
+.cream-melt__frame figcaption {
+  position: absolute; top: 8px; left: 8px; right: auto;
+  border-top: 0; padding: 6px 9px; border-radius: 8px;
+  background: rgba(250, 246, 239, 0.85); backdrop-filter: blur(2px);
+}
+/* Note 7 — what's-inside stage: full-bleed image ground, callouts overlaid. */
+.cream-inside { max-width: none; padding-left: 0; padding-right: 0; }
+.cream-inside .eyebrow, .cream-inside .cream-h2 { padding: 0 var(--px); }
+.cream-inside__stage { max-width: none; margin: 0; }
+.cream-inside__jar {
+  max-width: 100%; width: 100%; height: 100%; object-fit: cover;
+}
+.cream-inside__callouts { padding: var(--s8) var(--px); }
+/* Note 9 — Clairscent gif: capped at native 540px, ratio reserved (no
+   stretch, no lazy-load collapse). */
+.cream-dark__gif { width: min(100%, 540px); height: auto; aspect-ratio: 540 / 675; display: block; margin: 0 auto; }
+/* Note 11 — explore PRODUCT DETAILS checklist. */
+.cream-details {
+  list-style: none; margin: var(--s4) 0 0; padding: 0;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px;
+}
+.cream-details li { font: 400 12.5px/1.5 var(--sans); color: rgba(42, 36, 24, 0.8); display: flex; gap: 7px; align-items: baseline; }
+.cream-details li span { color: #19d25f; font-weight: 600; }
+/* Note 12 — space between accordion paragraphs. */
+.cream-acc__body p + p { margin-top: 12px; }
+
+/* 2026-07-19b — TOP/HEART/BASE ledger visible below The Scent dropdown. */
+.cream-rows--notes { margin-top: var(--s3); }
+
+/* 2026-07-19 — two-row header (David): centered logo on top, then
+   menu · Samplers · Bundles · Search · Cart spread beneath. Also retires
+   the ≤400px cart-pill overflow (nav now owns the full row width). */
+.header--stack {
+  flex-direction: column; align-items: stretch; justify-content: center;
+  height: auto; padding: 8px var(--px) 0; gap: 0;
+}
+.header__row--logo { display: flex; justify-content: center; }
+.header__row--nav {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 0 0 6px;
+}
+@media (max-width: 400px) {
+  .header__row--nav { gap: 8px; }
+}
+
+/* ============ 2026-07-19 wash/qadd/home 16-note pass ============ */
+/* Notes 1/9/14 — small quick-add pills: tighter, never cramped or wrapping. */
+.qadd--sm { min-width: 0; padding: 0 13px; }
+.qadd--sm .qadd__inner { gap: 5px; font-size: 10px; white-space: nowrap; }
+.qadd__inner s { margin-left: 1px; }
+/* Note 6 — wash stars: even vertical rhythm. */
+.wash-stars { min-height: 20px; margin: 8px 0 12px; }
+/* Note 12 — scent notes under the cinema line. */
+.wash-cinema__notes {
+  position: relative; padding: 0 var(--px) var(--s8); margin-top: -18px;
+  font: 500 11px/1.6 var(--sans); letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(245, 236, 220, 0.85); text-align: center; max-width: 640px;
+}
+
+/* ============ 2026-07-19 cart drawer 5-note pass ============ */
+/* Note 2 — gift card code row: much smaller, quiet. */
+.cart-code-row--gift { margin-top: 4px; }
+.cart-code-row--gift input {
+  min-height: 30px; padding: 4px 10px; font-size: 11px; max-width: 150px;
+}
+.cart-code-row--gift .btn { min-height: 30px; padding: 4px 12px; font-size: 10px; }
+/* Note 3 — checkout math disclosure. */
+.cart-taxnote {
+  font: 500 10px/1.5 var(--sans); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted); margin: 10px 0 12px; text-align: center;
+}
+/* Notes 4/5 — upsell rows inside the summary + tier upgrade framing. */
+.cart-summary-aside .cart-xsell { margin: 10px 0 0; }
+.cart-xsell .qadd { flex: none; min-width: 0; padding: 0 14px; }
+.cart-upgrade { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+.cart-upgrade__eyebrow {
+  display: block; font: 600 10px/1 var(--sans); letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--sage); margin-bottom: 2px;
+}
+.cart-upgrade__link {
+  display: block; margin-top: 8px; font: 600 11px/1.4 var(--sans);
+  letter-spacing: 0.06em; color: var(--ink); text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 2026-07-19 — cart round 2: estimated total, savings, Shipsurance, Shop Pay. */
+.cart-esttotal { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.cart-esttotal dt { font-weight: 600; }
+.cart-esttotal dd { font: 600 16px/1 var(--sans); }
+.cart-saved { font: 600 11.5px/1.4 var(--sans); color: #19d25f; margin: 4px 0 2px; text-align: right; }
+.cart-insure {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  font: 500 10.5px/1.5 var(--sans); letter-spacing: 0.04em; color: var(--muted);
+  margin-top: 14px;
+}
+.cart-insure svg { flex: none; color: var(--sage); }
+.cart-shoppay { margin-top: 8px; }
+.cart-shoppay shop-pay-button { --shop-pay-button-width: 100%; width: 100%; display: block; }
+
+/* ============ 2026-07-19 cart round 3 ============ */
+/* Note 2 — summary a bit bigger. */
+.cart-summary-aside h4 { font-size: 15px; }
+.cart-subtotal { font-size: 14px; }
+.cart-subtotal dd { font-size: 20px; }
+.cart-esttotal dd { font-size: 20px; }
+/* Note 3 — savings line larger. */
+.cart-saved { font-size: 14px; }
+/* Note 1 — saved amount beside the applied code chip. */
+.cart-discount__save { font: 600 12px/1 var(--sans); color: #19d25f; }
+/* Note 4 — discount code input 50% smaller (matches the gift-card slim row). */
+.cart-code-row--slim input { min-height: 30px; padding: 4px 10px; font-size: 11px; max-width: 50%; }
+.cart-code-row--slim .btn { min-height: 30px; padding: 4px 12px; font-size: 10px; }
+/* Note 5 — tier progress bar (free-shipping bar family). */
+.cart-tierbar { height: 6px; background: var(--cream-deep); border-radius: 99px; overflow: hidden; margin: 10px 0 4px; }
+.cart-tierbar i { display: block; height: 100%; background: #19d25f; border-radius: 99px; transition: width 0.5s ease; }
+.cart-tierbar__label { font: 500 11px/1.4 var(--sans); color: var(--ink); }
+
+/* 2026-07-19 — mobile menu Best Sellers one-tap upsell. */
+.menu-upsell { margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+.menu-upsell__eyebrow {
+  display: block; font: 600 10px/1 var(--sans); letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--sage); margin-bottom: 8px;
+}
+
+/* 2026-07-19 — cart round 4: savings row above subtotal. */
+.cart-savingsrow { padding: 12px 0 0; }
+.cart-savingsrow dt { color: #19d25f; font-weight: 600; }
+.cart-savingsrow dd { font: 600 15px/1 var(--sans); color: #19d25f; }
+/* line strike (product-price-on-sale inside cart lines) */
+.cart-line__price .product-price-on-sale { display: inline-flex; gap: 6px; align-items: baseline; }
+.cart-line__price .product-price-on-sale s { opacity: 0.5; font-size: 0.85em; }
+.cart-line__price .product-price-on-sale div { display: inline; }
+
+/* 2026-07-19 — ritual row images 45% larger (David). */
+.rithome__row img, .rithome__blank { width: 58px; height: 70px; }

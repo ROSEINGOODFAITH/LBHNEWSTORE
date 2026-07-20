@@ -10,6 +10,8 @@ export type CartLayout = 'page' | 'aside';
 export type CartMainProps = {
   cart: CartApiQueryFragment | null;
   layout: CartLayout;
+  /** Deferred upsell products ({samplers, wash, deo}) for the drawer summary. */
+  crossSell?: Promise<any>;
 };
 
 export type LineItemChildrenMap = {[parentId: string]: CartLine[]};
@@ -36,7 +38,7 @@ function getLineItemChildrenMap(lines: CartLine[]): LineItemChildrenMap {
  * The main cart component that displays the cart items and summary.
  * It is used by both the /cart route and the cart aside dialog.
  */
-export function CartMain({layout, cart: originalCart}: CartMainProps) {
+export function CartMain({layout, cart: originalCart, crossSell}: CartMainProps) {
   // The useOptimisticCart hook applies pending actions to the cart
   // so the user immediately sees feedback when they modify the cart.
   const cart = useOptimisticCart(originalCart);
@@ -83,7 +85,9 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
         {/* Text upsell on the cart page only — the drawer gets the one-tap
             cross-sell row (PageLayout CartCrossSellRow) instead. */}
         {cartHasItems && layout === 'page' && <CartUpsell />}
-        {cartHasItems && <CartSummary cart={cart} layout={layout} />}
+        {cartHasItems && (
+          <CartSummary cart={cart} layout={layout} crossSell={crossSell} />
+        )}
       </div>
     </section>
   );
@@ -98,7 +102,7 @@ function CartUpsell() {
   return (
     <Link
       className="cart-upsell"
-      to="/products/fine-fragrance-discovery-set"
+      to="/products/fine-fragrance-discovery-set-pre-order"
       onClick={close}
       prefetch="intent"
     >
@@ -130,12 +134,30 @@ function CartEmpty({
       </Link>
       <Link
         className="cart-empty__alt"
-        to="/products/fine-fragrance-discovery-set"
+        to="/products/fine-fragrance-discovery-set-pre-order"
         onClick={close}
         prefetch="intent"
       >
         Or start with the Samplers →
       </Link>
+      {/* David 2026-07-19: Shipsurance assurance line under the button. */}
+      <p className="cart-insure">
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z" />
+          <path d="M9 12l2 2 4-4" />
+        </svg>
+        Free Shipping Insurance applied, provided by SHIPSURANCE
+      </p>
     </div>
   );
 }

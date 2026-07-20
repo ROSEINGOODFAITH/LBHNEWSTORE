@@ -188,10 +188,19 @@ export function WashPdp({
               <span>{subOn ? 'Add subscription' : 'Add to cart'}</span>
               {displayPrice ? (
                 <span className="wash-atc__price">
-                  <Money data={displayPrice} />
+                  <Money as="span" data={displayPrice} />
                   {subOn && selectedVariant.price ? (
                     <s>
-                      <Money data={selectedVariant.price} />
+                      <Money as="span" data={selectedVariant.price} />
+                    </s>
+                  ) : null}
+                  {/* One-time on sale → struck compare-at (David notes 8/16). */}
+                  {!subOn &&
+                  selectedVariant.compareAtPrice &&
+                  parseFloat(selectedVariant.compareAtPrice.amount) >
+                    parseFloat(selectedVariant.price?.amount ?? '0') ? (
+                    <s>
+                      <Money as="span" data={selectedVariant.compareAtPrice} />
                     </s>
                   ) : null}
                 </span>
@@ -367,10 +376,10 @@ export function WashPdp({
                 <b>Subscribe &amp; Save {activePct || bestPct}%</b>
                 {subPrice ? (
                   <span className="wash-option__price">
-                    <Money data={subPrice} />
+                    <Money as="span" data={subPrice} />
                     {selectedVariant.price ? (
                       <s>
-                        <Money data={selectedVariant.price} />
+                        <Money as="span" data={selectedVariant.price} />
                       </s>
                     ) : null}
                   </span>
@@ -389,7 +398,10 @@ export function WashPdp({
                       </option>
                     ))}
                   </select>
-                  <small>Skip, pause, or cancel anytime</small>
+                  <small>
+                    Minimum of 2 deliveries required, then skip, pause, or
+                    cancel anytime.
+                  </small>
                 </span>
               ) : null}
             </label>
@@ -406,7 +418,18 @@ export function WashPdp({
                 <b>One-time purchase</b>
                 {selectedVariant.price ? (
                   <span className="wash-option__price">
-                    <Money data={selectedVariant.price} />
+                    <Money as="span" data={selectedVariant.price} />
+                    {/* On sale → struck compare-at (David note 7). */}
+                    {selectedVariant.compareAtPrice &&
+                    parseFloat(selectedVariant.compareAtPrice.amount) >
+                      parseFloat(selectedVariant.price?.amount ?? '0') ? (
+                      <s>
+                        <Money
+                          as="span"
+                          data={selectedVariant.compareAtPrice}
+                        />
+                      </s>
+                    ) : null}
                   </span>
                 ) : null}
               </span>
@@ -430,7 +453,11 @@ export function WashPdp({
           <div className="shoppay-wrap">
             <ShopPayButton
               variantIds={[selectedVariant.id]}
-              storeDomain={publicStoreDomain}
+              storeDomain={
+                publicStoreDomain.startsWith('http')
+                  ? publicStoreDomain
+                  : `https://${publicStoreDomain}`
+              }
             />
           </div>
         ) : null}
@@ -582,6 +609,48 @@ export function WashPdp({
             </div>
           ))}
         </div>
+        {/* "Can't pick a scent?" upsell — moved up here from the bottom
+            safety net per David 2026-07-19 ("Add the upsale here"); copy
+            his, verbatim. Discovery = Body Wash Discovery Set (live). */}
+        <Suspense fallback={null}>
+          <Await resolve={washExtras}>
+            {(extras: WashExtras) => {
+              const d = extras?.discovery;
+              const v = d?.variants?.nodes?.[0];
+              if (!d || !v?.availableForSale) return null;
+              return (
+                <div className="wash-duo wash-safety">
+                  <span className="eyebrow">Can&rsquo;t pick a scent?</span>
+                  <div className="wash-duo__card">
+                    {d.featuredImage ? (
+                      <img
+                        src={d.featuredImage.url}
+                        alt={d.featuredImage.altText ?? d.title}
+                        loading="lazy"
+                        width={64}
+                        height={80}
+                      />
+                    ) : null}
+                    <span className="wash-duo__copy">
+                      <b>{d.title}</b>
+                      <small>
+                        Try the bodywash discovery set with 2 of our most
+                        popular scents.
+                      </small>
+                    </span>
+                    <QuickAdd
+                      variantId={v.id}
+                      available={v.availableForSale}
+                      small
+                      price={v.price}
+                      compareAt={v.compareAtPrice}
+                    />
+                  </div>
+                </div>
+              );
+            }}
+          </Await>
+        </Suspense>
       </Reveal>
 
       {/* ============ 5 · ENTER A SMARTER LATHER — pour panel ============ */}
@@ -665,7 +734,7 @@ export function WashPdp({
         </h2>
         <p className="wash-dark__body">{clairscent.body}</p>
         <p className="wash-dark__line">
-          The same technology powers our deodorant.
+          The same technology that powers our deodorant.
         </p>
         {(WASH_SHARED.clairscentGif || clairscent.gif) ? (
           <img
@@ -690,6 +759,14 @@ export function WashPdp({
             {scentLine ? (
               <p className="wash-cinema__line">
                 <em>{scentLine}</em>
+              </p>
+            ) : null}
+            {/* Scent notes under the line — David 2026-07-19 (note 12). */}
+            {story ? (
+              <p className="wash-cinema__notes">
+                {[story.notes.top, story.notes.heart, story.notes.base].join(
+                  ' · ',
+                )}
               </p>
             ) : null}
           </Reveal>
@@ -820,42 +897,6 @@ export function WashPdp({
 
       {/* ============ 11 · SAFETY NET ============ */}
       <section className="wash-sec">
-        <Suspense fallback={null}>
-          <Await resolve={washExtras}>
-            {(extras: WashExtras) => {
-              const d = extras?.discovery;
-              const v = d?.variants?.nodes?.[0];
-              if (!d || !v?.availableForSale) return null;
-              return (
-                <div className="wash-duo wash-safety">
-                  <span className="eyebrow">Can&rsquo;t pick a scent?</span>
-                  <div className="wash-duo__card">
-                    {d.featuredImage ? (
-                      <img
-                        src={d.featuredImage.url}
-                        alt={d.featuredImage.altText ?? d.title}
-                        loading="lazy"
-                        width={64}
-                        height={80}
-                      />
-                    ) : null}
-                    <span className="wash-duo__copy">
-                      <b>{d.title}</b>
-                      <small>Try the Samplers before you commit</small>
-                    </span>
-                    <QuickAdd
-                      variantId={v.id}
-                      available={v.availableForSale}
-                      small
-                      price={v.price}
-                      compareAt={v.compareAtPrice}
-                    />
-                  </div>
-                </div>
-              );
-            }}
-          </Await>
-        </Suspense>
         {edu.faqs ? (
           <>
           <h2 className="wash-faq-h">Body Wash FAQ</h2>
@@ -919,16 +960,24 @@ function CountUp({value}: {value: string}) {
     const io = new IntersectionObserver(
       ([e]) => {
         if (!e.isIntersecting) return;
+        // Root cause (David 2026-07-19 "add animation"): during initial load,
+        // pre-image layout puts the proof band inside the viewport for a
+        // moment, the observer fires, and the count-up finishes before the
+        // user ever scrolls there. Ignore intersections in the settle window.
+        if (performance.now() < 1800) return;
         io.disconnect();
-        const t0 = performance.now();
-        const dur = 900;
-        const step = (t: number) => {
-          const p = Math.min(1, (t - t0) / dur);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = `${pre}${(target * eased).toFixed(decimals)}${suf}`;
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
+        setTimeout(() => {
+          const t0 = performance.now();
+          const dur = 1100;
+          const step = (t: number) => {
+            const p = Math.min(1, (t - t0) / dur);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = `${pre}${(target * eased).toFixed(decimals)}${suf}`;
+            if (p < 1) requestAnimationFrame(step);
+          };
+          el.textContent = `${pre}${(0).toFixed(decimals)}${suf}`;
+          requestAnimationFrame(step);
+        }, 300);
       },
       {threshold: 0.4},
     );

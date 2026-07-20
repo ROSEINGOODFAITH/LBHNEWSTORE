@@ -467,7 +467,11 @@ export function DeoPdp({
           <div className="shoppay-wrap">
             <ShopPayButton
               variantIds={[selectedVariant.id]}
-              storeDomain={publicStoreDomain}
+              storeDomain={
+                publicStoreDomain.startsWith('http')
+                  ? publicStoreDomain
+                  : `https://${publicStoreDomain}`
+              }
             />
           </div>
         ) : null}

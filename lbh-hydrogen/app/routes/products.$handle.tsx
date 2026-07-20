@@ -143,11 +143,12 @@ function loadDeferredData({context, params}: Route.LoaderArgs) {
       const storyHandle = resolveScentStory(params.handle)?.handle;
       const fallbackHandles: string[] =
         (RITUAL_FALLBACKS as Record<string, string[]>)[storyHandle ?? ''] ?? [];
-      // Last-resort universal upsell: the Samplers — always on-brand, always
-      // in stock — so no world PDP ever renders without an upsell path.
-      const handlesToTry = fallbackHandles.length
-        ? [...fallbackHandles, 'fine-fragrance-discovery-set']
-        : ['fine-fragrance-discovery-set'];
+      // Last-resort universal upsell: the Best Sellers Samplers — always
+      // on-brand, always in stock — so no world PDP ever renders without an
+      // upsell path. (Best Sellers pack per David 2026-07-19.)
+      const handlesToTry = [
+        ...new Set([...fallbackHandles, 'fine-fragrance-discovery-set-pre-order']),
+      ];
       try {
         const data: any = await storefront.query(
           buildRitualFallbackQuery(handlesToTry),
@@ -158,6 +159,24 @@ function loadDeferredData({context, params}: Route.LoaderArgs) {
       } catch {
         return [];
       }
+    })
+    // DEDUPE across every source (David 2026-07-19 BUG: the Samplers resolved
+    // twice — near-identical ritual rows, and shared ids made one tap toggle
+    // both). Rules: unique product ids AND at most ONE sampler/discovery-type
+    // product in the list.
+    .then((list: any[]) => {
+      const seen = new Set<string>();
+      let samplerKept = false;
+      return (list ?? []).filter((p: any) => {
+        if (!p?.id || seen.has(p.id)) return false;
+        const isSampler = /sampler|discovery/i.test(
+          `${p.handle ?? ''} ${p.title ?? ''}`,
+        );
+        if (isSampler && samplerKept) return false;
+        if (isSampler) samplerKept = true;
+        seen.add(p.id);
+        return true;
+      });
     });
 
   // Wash PDP extras — swatch siblings, pack SKU, same-scent EDP duo,
@@ -540,16 +559,24 @@ export default function Product() {
         <div className="shoppay-wrap">
           <ShopPayButton
             variantIds={[selectedVariant.id]}
-            storeDomain={publicStoreDomain}
+            storeDomain={
+                publicStoreDomain.startsWith('http')
+                  ? publicStoreDomain
+                  : `https://${publicStoreDomain}`
+              }
           />
         </div>
       ) : null}
 
-      {/* Published claims only — compact benefit bullets. */}
+      {/* Published claims only — compact benefit bullets. The returns line
+          is hidden on Sampler PDPs (David 2026-07-19: "Remove this for
+          SAMPLERS only"). */}
       <ul className="buy-benefits">
         <li>Hand-filled in Los Angeles.</li>
         <li>Ships within 12 hours.</li>
-        <li>30-day returns — return it if it&rsquo;s not the right fit.</li>
+        {!/sampler|discovery/i.test(`${product.handle} ${product.title}`) ? (
+          <li>30-day returns — return it if it&rsquo;s not the right fit.</li>
+        ) : null}
       </ul>
 
       <Suspense fallback={null}>
@@ -806,7 +833,27 @@ export default function Product() {
           {/* Act II — explore.laurelbathhouse.com breakdown: full-bleed
               marquee headline → notes columns → image → lede → mood →
               one focus-animated sentence. */}
-          <Reveal as="section" className="act act--story">
+          {/* Per-scent Act II palette (worldMeta.actBg/actInk) — probed from
+              the scent's explore page; falls back to the global #fafaed/ink.
+              `act--themed` lets the marquee/eyebrow inherit the custom ink
+              (the defaults hardcode var(--ink)/sage, unreadable on dark
+              grounds like Cannoli green or Cuffed tobacco). */}
+          <Reveal
+            as="section"
+            className={`act act--story${
+              (story.worldMeta as any)?.actBg || (story.worldMeta as any)?.actInk
+                ? ' act--themed'
+                : ''
+            }`}
+            style={{
+              ...((story.worldMeta as any)?.actBg
+                ? {background: (story.worldMeta as any).actBg}
+                : {}),
+              ...((story.worldMeta as any)?.actInk
+                ? {color: (story.worldMeta as any).actInk}
+                : {}),
+            }}
+          >
             <span className="eyebrow">Act II — The story</span>
             {(() => {
               const marqueeText =
@@ -1008,6 +1055,8 @@ export default function Product() {
 
           
 
+          {/* Staged strip + Add Review render inside KlaviyoProductReviews
+              (David 2026-07-19: "Place this in REVIEWS section below"). */}
           <KlaviyoProductReviews productId={product.id} dark />
 
           <GiftShopFinal
@@ -1277,7 +1326,7 @@ function GiftShopFinal({
             if (!valid.length) return null;
             return (
               <div className="gs-ritual">
-                <span className="eyebrow">Wear it longer</span>
+                {/* "Wear it longer" eyebrow removed — David 2026-07-19 (notes 24/31). */}
                 <h3>Complete the ritual.</h3>
                 {valid.map((rec) => {
                   const v = rec.variants.nodes[0];

@@ -50,13 +50,32 @@ const MELT_FRAMES: Array<[string, string]> = [
   ['—', 'absorbed'],
 ];
 
-/* What's inside — 5 approved callouts around the jar. */
+/* What's inside — callouts around the jar. Niacinamide copy = David verbatim
+   2026-07-19 (note 10); PGA + Retinol added per the same note (names from the
+   product label — descriptor lines are drafts, David can edit). */
 const INSIDE_CALLOUTS: Array<[string, string]> = [
-  ['Niacinamide', 'brighter, more even tone & texture'],
+  [
+    'Niacinamide',
+    'a multifaceted vitamin B3 compound that helps reduce the appearance of fine lines and pores for brighter, more even skin tone and texture',
+  ],
   ['Hyaluronic Acid Complex', 'pulls water in, holds it there'],
+  ['(PGA) Polyglutamic Acid', 'a humectant that seals hydration at the surface'],
+  ['Retinol', 'vitamin A — supports smoother, renewed-looking skin'],
   ['Sake Rice Ferment', 'the mild renewal, gently resurfaces'],
-  ['Vitamins A·C·E', 'retinyl palmitate + antioxidants'],
   ['Calming botanicals', 'calendula · chamomile · lavender (certified organic)'],
+];
+
+/* Product details — verbatim from the explore body-cream PRODUCT DETAILS
+   icon list (probed 2026-07-19). */
+const PRODUCT_DETAILS: string[] = [
+  'EWG Verified',
+  'No Parabens',
+  'Recyclable Packaging',
+  'No Artificial Fragrance',
+  'Cruelty Free & Vegan',
+  'No Baking Soda',
+  'No Junk',
+  'No Gluten',
 ];
 
 /* Results — 3 approved ledger rows. */
@@ -199,10 +218,16 @@ export function CreamPdp({
               <span>{subOn ? 'Add subscription' : 'Add to cart'}</span>
               {displayPrice ? (
                 <span className="cream-atc__price">
-                  <Money data={displayPrice} />
+                  <Money as="span" data={displayPrice} />
                   {subOn && selectedVariant.price ? (
                     <s>
-                      <Money data={selectedVariant.price} />
+                      <Money as="span" data={selectedVariant.price} />
+                    </s>
+                  ) : null}
+                  {/* One-time on sale → struck compare-at (David note 13). */}
+                  {!subOn && compareAt ? (
+                    <s>
+                      <Money as="span" data={compareAt} />
                     </s>
                   ) : null}
                 </span>
@@ -259,7 +284,7 @@ export function CreamPdp({
           <em>{scentTitle}</em>
         </h1>
         <div className="cream-spec-line">
-          350 ml · body + hand · day + night · 9 actives
+          350 ml · body + hand · day + night · <b>9 actives</b>
         </div>
         <div className="cream-stars">
           <KlaviyoStars productId={product.id} />
@@ -386,25 +411,40 @@ export function CreamPdp({
           </div>
         ) : (
           <div className="cream-plainprice">
-            {selectedVariant.price ? <Money data={selectedVariant.price} /> : null}
+            {selectedVariant.price ? (
+              <Money as="span" data={selectedVariant.price} />
+            ) : null}
             {compareAt ? (
               <s>
-                reg. <Money data={compareAt} />
+                reg. <Money as="span" data={compareAt} />
               </s>
             ) : null}
           </div>
         )}
 
+        {/* Live stock counter (David note 16) — real quantityAvailable only,
+            mirroring the explore page's "In stock, Ready To Ship Now." line. */}
+        {typeof selectedVariant.quantityAvailable === 'number' &&
+        selectedVariant.quantityAvailable > 0 &&
+        selectedVariant.availableForSale ? (
+          <p className="cream-stock">
+            ● {selectedVariant.quantityAvailable} in stock, ready to ship now.
+          </p>
+        ) : null}
         {atc()}
         {publicStoreDomain && selectedVariant.availableForSale ? (
           <div className="shoppay-wrap">
             <ShopPayButton
               variantIds={[selectedVariant.id]}
-              storeDomain={publicStoreDomain}
+              storeDomain={
+                publicStoreDomain.startsWith('http')
+                  ? publicStoreDomain
+                  : `https://${publicStoreDomain}`
+              }
             />
           </div>
         ) : null}
-        <p className="cream-micro">30-day returns · keep the jar</p>
+        <p className="cream-micro">30-day Returns</p>
         <ul className="cream-trust">
           <li>⚡ Ships in less than 8 hours</li>
           <li>🧴 Facial-grade actives</li>
@@ -484,7 +524,9 @@ export function CreamPdp({
       {/* ============ 3 · WHAT'S INSIDE ============ */}
       <Reveal as="section" className="cream-inside">
         <span className="eyebrow">Powered by nature</span>
-        <h2 className="cream-h2">Nine actives. One workhorse.</h2>
+        <h2 className="cream-h2">
+          <em className="cream-h2__u">Nine actives.</em> One workhorse.
+        </h2>
         <div className="cream-inside__stage">
           <img
             className="cream-inside__jar"
@@ -529,11 +571,19 @@ export function CreamPdp({
         <h2 className="cream-h2">
           Your skin&rsquo;s microbiome is <em>the missing link.</em>
         </h2>
+        {/* Copy starts at "No harsh…" — David 2026-07-19 (note 3). */}
         <p className="cream-body">
-          Probiotics delivered directly to skin for a healthy balance. And no
-          harsh bleach in our ingredient sourcing — most moisturizers bleach
-          their raw ingredients scentless. We keep the natural essence.
+          No harsh bleach in our ingredient sourcing — most moisturizers
+          bleach their raw ingredients scentless. We keep the natural essence.
         </p>
+        {/* Product details — explore-page icon list, verbatim (David note 11). */}
+        <ul className="cream-details">
+          {PRODUCT_DETAILS.map((x) => (
+            <li key={x}>
+              <span aria-hidden="true">✓</span> {x}
+            </li>
+          ))}
+        </ul>
       </Reveal>
 
       {/* ============ 6 · CLAIRSCENT ============ */}
@@ -555,17 +605,19 @@ export function CreamPdp({
           </p>
         ) : (
           <>
+            {/* David 2026-07-19 (note 8), verbatim. */}
             <p className="cream-dark__body">
-              Clairscent — bio-based scent technology. The cream is step 3 of
-              the ritual: lock in the moisture, and your signature scent, for
-              24 hours+.
+              Our proprietary bio-derived scent technology. Lock in moisture
+              and your signature scent for +24 Hours.
             </p>
+            {/* Native 540×675 (probed) — capped at native width, ratio
+                reserved so lazy-load never collapses to 0 (David note 9). */}
             <img
               className="cream-dark__gif"
               src={CREAM_SHARED.clairscentGif}
               alt="Clairscent bio-based scent technology"
-              width={1500}
-              height={1125}
+              width={540}
+              height={675}
               loading="lazy"
             />
           </>
@@ -593,24 +645,26 @@ export function CreamPdp({
                 {(story.story as string[]).map((p: string) => (
                   <p key={p.slice(0, 32)}>{p}</p>
                 ))}
-                <div className="cream-rows">
-                  {(
-                    [
-                      ['Top', story.notes.top],
-                      ['Heart', story.notes.heart],
-                      ['Base', story.notes.base],
-                    ] as const
-                  ).map(([label, note]) => (
-                    <div className="cream-row" key={label}>
-                      <b>{label}</b>
-                      <span>
-                        <em>{note}</em>
-                      </span>
-                    </div>
-                  ))}
-                </div>
               </div>
             </details>
+            {/* TOP/HEART/BASE always visible below the dropdown —
+                David 2026-07-19 (note 4). */}
+            <div className="cream-rows cream-rows--notes">
+              {(
+                [
+                  ['Top', story.notes.top],
+                  ['Heart', story.notes.heart],
+                  ['Base', story.notes.base],
+                ] as const
+              ).map(([label, note]) => (
+                <div className="cream-row" key={label}>
+                  <b>{label}</b>
+                  <span>
+                    <em>{note}</em>
+                  </span>
+                </div>
+              ))}
+            </div>
           </section>
         </>
       ) : cfg?.textureImage ? (
@@ -734,61 +788,7 @@ export function CreamPdp({
       {/* ============ 10 · REVIEWS ============ */}
       <KlaviyoProductReviews productId={product.id} />
 
-      {/* ============ 11 · ROUTINE ============ */}
-      <Suspense fallback={null}>
-        <Await resolve={creamExtras}>
-          {(extras: CreamExtras) => {
-            const wash = extras?.duoWash;
-            const washV = wash?.variants?.nodes?.[0];
-            return (
-              <section className="cream-sec cream-routine">
-                <span className="eyebrow">
-                  Adding Daily Drench to your routine
-                </span>
-                <ol className="cream-steps">
-                  <li>
-                    <b>01</b>
-                    <div>
-                      <span className="cream-steps__t">
-                        Cleanse —{' '}
-                        {wash && washV?.availableForSale
-                          ? wash.title
-                          : `${unscented ? 'Hydrating' : scentTitle} Body Wash`}
-                      </span>
-                      {wash && washV?.availableForSale ? (
-                        <QuickAdd
-                          variantId={washV.id}
-                          available={washV.availableForSale}
-                          small
-                          price={washV.price}
-                          compareAt={washV.compareAtPrice}
-                        />
-                      ) : null}
-                    </div>
-                  </li>
-                  <li>
-                    <b>02</b>
-                    <div>
-                      <span className="cream-steps__t">
-                        Prep — pat dry with a thick terry towel
-                      </span>
-                    </div>
-                  </li>
-                  <li className="cream-steps__here">
-                    <b>03</b>
-                    <div>
-                      <span className="cream-steps__t">
-                        Lock in the moisture{' '}
-                        <em className="cream-steps__you">← you are here</em>
-                      </span>
-                    </div>
-                  </li>
-                </ol>
-              </section>
-            );
-          }}
-        </Await>
-      </Suspense>
+      {/* Routine section REMOVED — David 2026-07-19 (note 14). */}
 
       {/* ============ 12 · SAFETY NET ============ */}
       <section className="cream-sec">

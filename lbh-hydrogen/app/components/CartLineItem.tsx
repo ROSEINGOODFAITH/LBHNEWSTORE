@@ -66,7 +66,34 @@ export function CartLineItem({
             <p className="cart-line__title">{product.title}</p>
           </Link>
           <span className="cart-line__price">
-            <ProductPrice price={line?.cost?.totalAmount} />
+            {/* Discounted line total + struck compare-at full price
+                (David 2026-07-19). Compare-at = per-qty compare × quantity;
+                falls back to the pre-discount line subtotal when a code has
+                reduced the total. */}
+            {(() => {
+              const total = line?.cost?.totalAmount;
+              const perQty = parseFloat(
+                line?.cost?.amountPerQuantity?.amount ?? '0',
+              );
+              const comparePerQty = parseFloat(
+                line?.cost?.compareAtAmountPerQuantity?.amount ?? '0',
+              );
+              const qty = line?.quantity ?? 1;
+              const currency =
+                line?.cost?.totalAmount?.currencyCode ?? 'USD';
+              const fullBefore = Math.max(
+                comparePerQty > perQty ? comparePerQty * qty : 0,
+                perQty * qty,
+              );
+              const compareAt =
+                total && fullBefore > parseFloat(total.amount) + 0.009
+                  ? {
+                      amount: fullBefore.toFixed(2),
+                      currencyCode: currency as any,
+                    }
+                  : null;
+              return <ProductPrice price={total} compareAtPrice={compareAt} />;
+            })()}
           </span>
         </div>
         {variantLabel ? (

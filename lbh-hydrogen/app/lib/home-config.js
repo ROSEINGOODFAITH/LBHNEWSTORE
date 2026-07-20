@@ -38,10 +38,13 @@ export const HOME_FALLBACK_HANDLES = {
 // brand ingredient tiles from category-education.js.
 import {BRAND_EDUCATION} from './category-education';
 
+// Handles verified against live admin collections 2026-07-19 (David: tiles
+// were falling back to /collections/all because `fragrance` and `deodorant`
+// don't exist as collections).
 export const CATEGORY_TILES = [
-  {title: 'Fine Fragrance', handle: 'fragrance', img: BRAND_EDUCATION.ingredientTiles[1].img},
+  {title: 'Fine Fragrance', handle: 'functional-fragrance', img: BRAND_EDUCATION.ingredientTiles[1].img},
   {title: 'Body Wash', handle: 'body-wash', img: BRAND_EDUCATION.ingredientTiles[0].img},
-  {title: 'Serum Deodorant', handle: 'deodorant', img: BRAND_EDUCATION.ingredientTiles[2].img},
+  {title: 'Serum Deodorant', handle: 'solid-serum-deodorant', img: BRAND_EDUCATION.ingredientTiles[2].img},
   {title: 'Body Cream', handle: 'body-cream', img: BRAND_EDUCATION.ingredientTiles[3].img},
 ];
 
